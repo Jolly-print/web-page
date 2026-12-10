@@ -3,18 +3,12 @@ import { Link } from 'react-router-dom';
 import { Search, MapPin, ArrowRight } from 'lucide-react';
 import { estados, REGIONES } from '../data/estados';
 import { CtaBand } from '../components/Sections';
-import { usePageMeta } from '../hooks/usePageMeta';
 import './Estados.css';
 
-const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const normalize = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 const Estados = () => {
   const [query, setQuery] = useState('');
-
-  usePageMeta(
-    'Playeras personalizadas en los 32 estados de México | Jolly Print',
-    'Personalizamos playeras, sudaderas, gorras y uniformes con envío a los 32 estados de México. Encuentra tu estado y cotiza por WhatsApp.'
-  );
 
   const q = normalize(query.trim());
   const matches = (e) => !q || normalize(`${e.name} ${e.capital} ${e.cities.join(' ')}`).includes(q);

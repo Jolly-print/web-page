@@ -1,7 +1,7 @@
 export const BUSINESS = {
   name: 'Jolly Print',
-  whatsapp: '528130792643',
-  whatsappDisplay: '81 3079 2643',
+  whatsapp: '528119901732',
+  whatsappDisplay: '81 1990 1732',
   facebook: 'https://www.facebook.com/JollyPrintDTF',
   instagram: 'https://www.instagram.com/jolly_print/',
   address: ['C. Julian Villagran #469, Col. Centro', 'Monterrey, N.L., México. C.P. 64000'],

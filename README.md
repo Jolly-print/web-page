@@ -49,6 +49,12 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 - `/servicios` DTF por metro (59 cm), estampado DTF y bordado en prenda del cliente (datos en `src/data/services.js`)
 - `/estados` índice de estados · `/estados/:slug` landing por estado (ej. `/estados/jalisco`)
 
+## SEO y build
+
+- `npm run build` compila el sitio, genera el HTML de cada ruta (`scripts/prerender.js` + `src/entry-server.jsx`), `sitemap.xml`, `robots.txt` y `404.html`.
+- Títulos, descripciones y la lista de rutas viven en `src/seo.js`. **Al conectar el dominio propio, cambia `SITE_URL` ahí** (y el `canonical`/`og:url` de `index.html`).
+- Google Ads / Analytics: define `VITE_GOOGLE_TAG_ID` y `VITE_GOOGLE_ADS_CONVERSION` en las variables de entorno de Vercel; cada clic a WhatsApp se registra como lead (`src/analytics.js`).
+
 ## Notas
 
 - El mensaje de WhatsApp siempre inicia con "Vi tu página en internet y quiero cotizar…" (ver `QUOTE_INTRO` en `src/config.js`).

@@ -16,17 +16,28 @@ const loadStored = () => {
 };
 
 export const CartProvider = ({ children }) => {
-  const [initial] = useState(loadStored);
-  const [cart, setCart] = useState(initial.cart);
-  const [estado, setEstado] = useState(initial.estado);
+  const [cart, setCart] = useState([]);
+  const [estado, setEstado] = useState('');
+  const [loaded, setLoaded] = useState(false);
+
+  // Read storage after mount so the first client render matches the prerendered HTML.
+  useEffect(() => {
+    const stored = loadStored();
+    /* eslint-disable react/set-state-in-effect */
+    setCart(stored.cart);
+    setEstado(stored.estado);
+    setLoaded(true);
+    /* eslint-enable react/set-state-in-effect */
+  }, []);
 
   useEffect(() => {
+    if (!loaded) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, estado }));
     } catch {
       // storage unavailable (private mode); cart still works in memory
     }
-  }, [cart, estado]);
+  }, [cart, estado, loaded]);
 
   const addToCart = ({ id, name, img, unit = 'pzas' }, options, quantity = 1) => {
     const key = `${id}|${JSON.stringify(options)}`;

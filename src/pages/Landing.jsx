@@ -7,7 +7,6 @@ import { HowItWorks, Services, Faq, CtaBand } from '../components/Sections';
 import { productsData } from '../data/products';
 import { estados } from '../data/estados';
 import { QUOTE_INTRO } from '../config';
-import { usePageMeta } from '../hooks/usePageMeta';
 import { faqGeneral } from '../data/faq';
 import './Landing.css';
 
@@ -28,13 +27,7 @@ const categories = [
 
 const useCases = ['Empresas y uniformes', 'Eventos y despedidas', 'Escuelas y graduaciones', 'Equipos deportivos', 'Marcas y emprendedores', 'Regalos personalizados'];
 
-
 const Landing = () => {
-  usePageMeta(
-    'Jolly Print | Playeras personalizadas con DTF, bordado y sublimación',
-    'Personaliza playeras, sudaderas, gorras y uniformes con DTF, bordado y sublimación. Cotiza gratis por WhatsApp. Envíos a los 32 estados de México.'
-  );
-
   return (
     <div className="landing">
       <Hero

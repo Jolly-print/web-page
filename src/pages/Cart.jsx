@@ -4,15 +4,12 @@ import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, AlertCircle, ChevronDown }
 import { useCart } from '../context/CartContext';
 import { buildCartMessage, cartTotals, formatQty, whatsappUrl } from '../config';
 import { estados } from '../data/estados';
-import { usePageMeta } from '../hooks/usePageMeta';
 import './Cart.css';
 
 const Cart = () => {
   const { cart, removeFromCart, updateQuantity, estado, setEstado } = useCart();
   const totals = cartTotals(cart);
   const [showPreview, setShowPreview] = useState(false);
-
-  usePageMeta('Mi cotización | Jolly Print', 'Revisa tus prendas y envía tu cotización por WhatsApp.');
 
   const message = buildCartMessage(cart, estado);
 

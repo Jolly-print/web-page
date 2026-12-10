@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom';
-import { usePageMeta } from '../hooks/usePageMeta';
 import './NotFound.css';
 
 const NotFound = () => {
-  usePageMeta('Página no encontrada | Jolly Print');
-
   return (
     <div className="not-found container">
       <p className="not-found-code text-gradient">404</p>

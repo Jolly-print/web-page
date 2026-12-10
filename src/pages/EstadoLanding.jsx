@@ -11,7 +11,6 @@ import { findEstado, estados } from '../data/estados';
 import { productsData } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { QUOTE_INTRO } from '../config';
-import { usePageMeta } from '../hooks/usePageMeta';
 import './EstadoLanding.css';
 
 const useCaseIcons = [Briefcase, PartyPopper, GraduationCap, Trophy, Store, Building2];
@@ -24,8 +23,6 @@ const buildContent = (estado) => {
 
   return {
     isLocal,
-    title: `Playeras personalizadas en ${name} | Jolly Print`,
-    description: `Playeras, sudaderas, gorras y uniformes personalizados con DTF, bordado y sublimación en ${name}. DTF por metro de 59 cm. ${isLocal ? 'Recolección en Monterrey' : `Envíos a ${cities.slice(0, 3).join(', ')}`} y todo el estado. Cotiza gratis por WhatsApp.`,
     subtitle: isLocal
       ? `Personalizamos desde el Centro de Monterrey para todo ${name}: ${cityList}. Recoge en nuestro punto o recíbelo en tu domicilio.`
       : `Personalizamos tus prendas en Monterrey y las enviamos por paquetería a ${cityList} y cualquier municipio de ${name}.`,
@@ -73,8 +70,6 @@ const EstadoLanding = () => {
   const estado = findEstado(slug);
   const { estado: cartEstado, setEstado } = useCart();
   const content = estado ? buildContent(estado) : null;
-
-  usePageMeta(content?.title || 'Página no encontrada | Jolly Print', content?.description);
 
   useEffect(() => {
     if (estado && !cartEstado) setEstado(estado.name);

@@ -2,18 +2,12 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { productsData, CATEGORIES } from '../data/products';
-import { usePageMeta } from '../hooks/usePageMeta';
 import './Catalog.css';
 
 const Catalog = () => {
   const [params, setParams] = useSearchParams();
   const requested = params.get('categoria');
   const active = CATEGORIES.includes(requested) ? requested : 'Todos';
-
-  usePageMeta(
-    `Catálogo${active !== 'Todos' ? ` de ${active}` : ''} personalizables | Jolly Print`,
-    'Playeras, sudaderas, gorras, camisas y uniformes listos para personalizar con DTF, bordado o sublimación.'
-  );
 
   const products = active === 'Todos' ? productsData : productsData.filter((p) => p.category === active);
 

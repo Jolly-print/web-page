@@ -5,7 +5,7 @@ import { estados, REGIONES } from '../data/estados';
 import { useCart } from '../context/CartContext';
 import './StatesMenu.css';
 
-const normalize = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const normalize = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const canHover = () => window.matchMedia('(hover: hover) and (min-width: 961px)').matches;
 
 const StatesMenu = () => {

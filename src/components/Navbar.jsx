@@ -36,7 +36,7 @@ const Navbar = () => {
       <nav className="navbar">
         <div className="container navbar-inner">
           <Link to="/" className="navbar-logo" aria-label="Jolly Print, inicio">
-            <img src="/logo.png" alt="Jolly Print" width="59" height="52" />
+            <img src="/logo-sm.png" alt="Jolly Print" width="59" height="52" />
           </Link>
 
           <div className={`navbar-links ${open ? 'is-open' : ''}`} onClick={(e) => e.target.closest('a') && setOpen(false)}>

@@ -4,7 +4,6 @@ import ServiceConfigurator from '../components/ServiceConfigurator';
 import { Faq, CtaBand } from '../components/Sections';
 import { SERVICES } from '../data/services';
 import { QUOTE_INTRO } from '../config';
-import { usePageMeta } from '../hooks/usePageMeta';
 import './Servicios.css';
 
 const jumpIcons = [Ruler, Shirt, Sparkles];
@@ -18,11 +17,6 @@ const faq = [
 ];
 
 const Servicios = () => {
-  usePageMeta(
-    'DTF por metro, estampado y bordado en tu prenda | Jolly Print',
-    'Venta de DTF por metro de 59 cm de ancho y personalización de tus propias prendas con estampado DTF o bordado. Cotiza por WhatsApp, envíos a todo México.'
-  );
-
   return (
     <div className="servicios">
       <header className="servicios-hero">

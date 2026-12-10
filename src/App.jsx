@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollManager from './components/ScrollManager';
@@ -9,34 +9,41 @@ import Cart from './pages/Cart';
 import Servicios from './pages/Servicios';
 import Estados from './pages/Estados';
 import EstadoLanding from './pages/EstadoLanding';
+import AvisoPrivacidad from './pages/AvisoPrivacidad';
 import NotFound from './pages/NotFound';
 import { CartProvider } from './context/CartContext';
+import { useRouteMeta } from './hooks/usePageMeta';
+
+const RouteMeta = () => {
+  useRouteMeta();
+  return null;
+};
 
 function App() {
   return (
     <CartProvider>
-      <Router>
-        <ScrollManager />
-        <div className="app-container">
-          <Navbar />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/catalogo" element={<Catalog />} />
-              <Route path="/servicios" element={<Servicios />} />
-              <Route path="/dtf-por-metro" element={<Navigate to="/servicios#dtf-por-metro" replace />} />
-              <Route path="/carrito" element={<Cart />} />
-              <Route path="/estados" element={<Estados />} />
-              <Route path="/estados/:slug" element={<EstadoLanding />} />
-              <Route path="/catalog" element={<Navigate to="/catalogo" replace />} />
-              <Route path="/cart" element={<Navigate to="/carrito" replace />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
-          </main>
-          <Footer />
-          <WhatsAppFloat />
-        </div>
-      </Router>
+      <ScrollManager />
+      <RouteMeta />
+      <div className="app-container">
+        <Navbar />
+        <main className="main-content">
+          <Routes>
+            <Route path="/" element={<Landing />} />
+            <Route path="/catalogo" element={<Catalog />} />
+            <Route path="/servicios" element={<Servicios />} />
+            <Route path="/carrito" element={<Cart />} />
+            <Route path="/estados" element={<Estados />} />
+            <Route path="/estados/:slug" element={<EstadoLanding />} />
+            <Route path="/aviso-de-privacidad" element={<AvisoPrivacidad />} />
+            <Route path="/dtf-por-metro" element={<Navigate to="/servicios#dtf-por-metro" replace />} />
+            <Route path="/catalog" element={<Navigate to="/catalogo" replace />} />
+            <Route path="/cart" element={<Navigate to="/carrito" replace />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+        <WhatsAppFloat />
+      </div>
     </CartProvider>
   );
 }

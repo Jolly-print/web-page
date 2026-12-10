@@ -9,7 +9,7 @@ const Footer = () => (
     <div className="container">
       <div className="footer-grid">
         <div className="footer-brand">
-          <img src="/logo.png" alt="Jolly Print" className="footer-logo" loading="lazy" />
+          <img src="/logo-sm.png" alt="Jolly Print" className="footer-logo" loading="lazy" />
           <p>
             Personalización textil con impresión DTF, bordado computarizado y sublimación.
             Hecho en Monterrey, enviado a todo México.
@@ -66,7 +66,8 @@ const Footer = () => (
       </div>
 
       <div className="footer-bottom">
-        © {new Date().getFullYear()} Jolly Print. Todos los derechos reservados.
+        © {new Date().getFullYear()} Jolly Print. Todos los derechos reservados. ·{' '}
+        <Link to="/aviso-de-privacidad">Aviso de privacidad</Link>
       </div>
     </div>
   </footer>
