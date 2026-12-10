@@ -6,6 +6,12 @@
       "destination": "https://jollyprint.com.mx/:path",
       "permanent": true
     },
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "jolly-print.vercel.app" }],
+      "destination": "https://jollyprint.com.mx/:path",
+      "permanent": true
+    },
     { "source": "/catalog", "destination": "/catalogo", "permanent": true },
     { "source": "/cart", "destination": "/carrito", "permanent": true }
   ]
