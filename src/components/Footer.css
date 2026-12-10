@@ -1,0 +1,76 @@
+.footer {
+  background: var(--ink);
+  color: #b9bccd;
+  padding: 72px 0 32px;
+  margin-top: auto;
+}
+
+.footer h4 {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 16px;
+  letter-spacing: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.3fr;
+  gap: 48px;
+}
+
+.footer-logo {
+  height: 64px;
+  width: auto;
+  margin-bottom: 16px;
+}
+
+.footer-brand p { max-width: 380px; }
+
+.footer-social { display: flex; gap: 10px; margin-top: 20px; }
+
+.footer-social a {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: background 0.2s;
+}
+
+.footer-social a:hover { background: var(--pink); }
+
+.footer ul { list-style: none; display: grid; gap: 10px; }
+.footer ul a:hover { color: #fff; }
+
+.footer-address { display: flex; gap: 8px; align-items: flex-start; }
+.footer-address svg { flex-shrink: 0; margin-top: 4px; color: var(--orange); }
+
+.footer-states {
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-states-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.9rem;
+}
+
+.footer-states-list a:hover { color: #fff; }
+
+.footer-bottom {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+  text-align: center;
+  opacity: 0.7;
+}
+
+@media (max-width: 860px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+}

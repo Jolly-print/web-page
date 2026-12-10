@@ -1,116 +1,111 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Trash2, ArrowRight, Minus, Plus } from 'lucide-react';
+import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, AlertCircle, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { buildCartMessage, whatsappUrl } from '../config';
+import { estados } from '../data/estados';
+import { usePageMeta } from '../hooks/usePageMeta';
 import './Cart.css';
 
 const Cart = () => {
-  const { cart, removeFromCart, updateQuantity, cartBaseSubtotal } = useCart();
+  const { cart, removeFromCart, updateQuantity, cartCount, estado, setEstado } = useCart();
+  const [showPreview, setShowPreview] = useState(false);
 
-  const handleDecrement = (index, currentVal) => {
-    updateQuantity(index, currentVal - 1);
-  };
+  usePageMeta('Mi cotización | Jolly Print', 'Revisa tus prendas y envía tu cotización por WhatsApp.');
 
-  const handleIncrement = (index, currentVal) => {
-    updateQuantity(index, currentVal + 1);
-  };
+  const message = buildCartMessage(cart, estado);
 
-  const handleQuantityChange = (index, val) => {
-    updateQuantity(index, parseInt(val) || 1);
-  };
-
-  const handleWhatsAppCheckout = () => {
-    // México lada 52 + número proporcionado
-    const phoneNumber = "528130792643"; 
-    
-    let message = "¡Hola Jolly-print! 👋\nMe gustaría solicitar una cotización para los siguientes artículos:\n\n";
-    
-    cart.forEach(item => {
-      message += `🛒 *${item.quantity}x ${item.name}*\n`;
-      message += `   • Talla: ${item.size} | Color: ${item.color}\n`;
-      message += `   • Técnica: ${item.technique}\n\n`;
-    });
-    
-    message += `⚠️ *Nota:* Estoy consciente de que las impresiones requieren un cobro extra y único por concepto de digitalización / ponchado / matriz.\n\n`;
-    message += `Quedo a la espera de la cotización final personalizada. ¡Muchas gracias!`;
-    
-    const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-    window.open(url, '_blank');
-  };
+  if (cart.length === 0) {
+    return (
+      <div className="cart container">
+        <div className="cart-empty">
+          <div className="cart-empty-icon"><ShoppingBag size={40} /></div>
+          <h1>Tu cotización está vacía</h1>
+          <p>Agrega playeras, sudaderas, gorras o uniformes y te enviamos el precio por WhatsApp.</p>
+          <Link to="/catalogo" className="btn btn-primary btn-lg">Explorar catálogo</Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="cart-page">
-      <h1 className="cart-title">Tu Carrito de Cotización</h1>
-      
-      <div className="cart-content">
-        <div className="cart-items">
-          {cart.length > 0 ? (
-            cart.map((item, index) => (
-              <div key={`${item.id}-${index}`} className="cart-item glass-panel">
-                <img src={item.img} alt={item.name} className="cart-item-img" />
-                
-                <div className="cart-item-details">
-                  <h3 className="cart-item-name">{item.name}</h3>
-                  <div className="text-sm text-secondary mb-1">
-                    Talla: <strong className="text-primary">{item.size}</strong> | Color: <strong className="text-primary">{item.color}</strong> | Técnica: <strong className="text-cyan">{item.technique}</strong>
-                  </div>
-                </div>
+    <div className="cart container">
+      <Link to="/catalogo" className="cart-back"><ArrowLeft size={18} /> Seguir agregando prendas</Link>
+      <h1 className="cart-title">Mi cotización</h1>
 
-                <div className="cart-item-quantity">
-                  <button className="qty-btn" onClick={() => handleDecrement(index, item.quantity)}><Minus size={16} /></button>
-                  <input 
-                    type="number" 
-                    value={item.quantity} 
-                    onChange={(e) => handleQuantityChange(index, e.target.value)} 
-                    className="qty-input"
-                    min="1"
-                    style={{
-                      width: '40px', textAlign: 'center', background: 'var(--bg-primary)', 
-                      color: 'var(--text-primary)', border: '1px solid var(--border-color)', 
-                      borderRadius: '4px', padding: '0.25rem', appearance: 'textfield',
-                    }}
-                  />
-                  <button className="qty-btn" onClick={() => handleIncrement(index, item.quantity)}><Plus size={16} /></button>
+      <div className="cart-layout">
+        <ul className="cart-items">
+          {cart.map((item, index) => (
+            <li key={`${item.id}-${item.size}-${item.color}-${item.technique}`} className="cart-item">
+              <img src={item.img} alt={item.name} className="cart-item-img" />
+              <div className="cart-item-info">
+                <h3>{item.name}</h3>
+                <div className="cart-item-tags">
+                  <span>Talla {item.size}</span>
+                  <span>{item.color}</span>
+                  <span className="tag-technique">{item.technique}</span>
                 </div>
-
-                <button className="remove-btn" onClick={() => removeFromCart(index)}>
-                  <Trash2 size={20} />
-                </button>
               </div>
-            ))
-          ) : (
-            <div className="empty-cart flex flex-col items-center">
-              <p style={{fontSize: '1.25rem', marginBottom: '1rem'}}>Tu carrito está vacío</p>
-              <Link to="/catalog" className="btn btn-primary mt-4">Explorar Productos</Link>
-            </div>
-          )}
-        </div>
+              <div className="qty" aria-label="Cantidad">
+                <button onClick={() => updateQuantity(index, item.quantity - 1)} aria-label="Quitar una"><Minus size={16} /></button>
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min="1"
+                  value={item.quantity}
+                  onChange={(e) => updateQuantity(index, e.target.value)}
+                  aria-label={`Cantidad de ${item.name}`}
+                />
+                <button onClick={() => updateQuantity(index, item.quantity + 1)} aria-label="Agregar una"><Plus size={16} /></button>
+              </div>
+              <button className="cart-remove" onClick={() => removeFromCart(index)} aria-label={`Eliminar ${item.name}`}>
+                <Trash2 size={18} />
+              </button>
+            </li>
+          ))}
+        </ul>
 
-        <div className="cart-summary glass-panel">
-          <h2 className="summary-title">Resumen</h2>
-          <div className="summary-row border-bottom" style={{ marginBottom: '1rem', paddingBottom: '1rem', borderBottom: '1px solid var(--border-color)' }}>
-            <span>Prendas en Carrito</span>
-            <span>{cart.reduce((tot, i) => tot + i.quantity, 0)} unidades</span>
+        <aside className="cart-summary">
+          <h2>Resumen</h2>
+          <div className="summary-row">
+            <span>Productos distintos</span>
+            <strong>{cart.length}</strong>
           </div>
-          
-          <p className="cart-disclaimer" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', marginTop: '1.5rem', lineHeight: '1.4' }}>
-            * Enviaremos estos datos a nuestro WhatsApp para calcular los costos precisos en base a tu requerimiento.
-          </p>
-          
-          <div style={{ background: 'rgba(255, 0, 255, 0.1)', border: '1px solid rgba(255, 0, 255, 0.3)', padding: '1rem', borderRadius: 'var(--radius-md)', marginTop: '1rem' }}>
-            <p className="text-secondary" style={{ fontSize: '0.85rem', margin: 0, color: '#e5e7eb' }}>
-              <strong>⚠️ IMPORTANTE:</strong> Cualquier técnica de personalización (Bordado, DTF, Sublimación) requiere un cobro adicional <strong>único</strong> indispensable por concepto de <strong>digitalización / ponchado</strong> de tu diseño, el cual se verá reflejado en la cotización.
+          <div className="summary-row">
+            <span>Total de piezas</span>
+            <strong>{cartCount}</strong>
+          </div>
+
+          <label className="summary-field">
+            <span>Estado de envío (opcional)</span>
+            <select value={estado} onChange={(e) => setEstado(e.target.value)}>
+              <option value="">Selecciona tu estado</option>
+              {estados.map((e) => <option key={e.slug} value={e.name}>{e.name}</option>)}
+            </select>
+          </label>
+
+          <div className="summary-alert">
+            <AlertCircle size={18} />
+            <p>
+              Toda personalización (DTF, bordado o sublimación) lleva un <strong>cobro único de digitalización / ponchado</strong> de tu diseño, incluido en la cotización.
             </p>
           </div>
-          
-          <button 
-            className="btn btn-primary w-full mt-6 flex-center" 
-            disabled={cart.length === 0} 
-            style={{ opacity: cart.length === 0 ? 0.5 : 1, background: '#25D366', color: '#fff' }}
-            onClick={handleWhatsAppCheckout}
+
+          <a
+            href={whatsappUrl(message)}
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-whatsapp btn-lg btn-block"
           >
-            Solicitar Cotización <ArrowRight size={18} className="ml-2" />
+            Enviar cotización por WhatsApp
+          </a>
+          <p className="summary-hint">Se abrirá WhatsApp con tu pedido listo para enviar.</p>
+
+          <button className="preview-toggle" onClick={() => setShowPreview((s) => !s)} aria-expanded={showPreview}>
+            {showPreview ? 'Ocultar' : 'Ver'} mensaje <ChevronDown size={16} className={showPreview ? 'rot' : ''} />
           </button>
-        </div>
+          {showPreview && <pre className="message-preview">{message}</pre>}
+        </aside>
       </div>
     </div>
   );

@@ -1,94 +1,87 @@
 import { useState } from 'react';
-import { ShoppingBag, Check } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { SIZES, TECHNIQUES, COLORS } from '../data/products';
+import './ProductCard.css';
 
 const ProductCard = ({ product }) => {
   const { addToCart } = useCart();
   const [size, setSize] = useState('M');
-  const [technique, setTechnique] = useState('Sin Personalizar (Lisa)');
-  const [color, setColor] = useState('Blanco');
+  const [technique, setTechnique] = useState(TECHNIQUES[1].value);
+  const [color, setColor] = useState(COLORS[0].name);
   const [added, setAdded] = useState(false);
 
-  const handleAddToCart = () => {
+  const handleAdd = () => {
     addToCart(product, size, technique, color, 1);
     setAdded(true);
-    setTimeout(() => setAdded(false), 2000);
+    setTimeout(() => setAdded(false), 1800);
   };
 
   return (
-    <div className="product-card glass-panel flex flex-col">
-      <div className="product-image-container">
-        <img src={product.img} alt={product.name} className="product-img" />
-        <div className="category-badge">{product.category}</div>
+    <article className="product-card">
+      <div className="product-media">
+        <img src={product.img} alt={product.name} loading="lazy" />
+        <span className="product-badge">{product.category}</span>
       </div>
-      <div className="product-info flex flex-col" style={{ flex: 1, padding: '1.25rem' }}>
+
+      <div className="product-body">
         <h3 className="product-name">{product.name}</h3>
-        <p className="text-secondary text-sm">Sujeto a cotización de mayoreo/menudeo</p>
-        
-        <div className="options-container mt-4" style={{ marginTop: '1rem', display: 'flex', gap: '0.5rem', flexDirection: 'column' }}>
-          <div>
-            <label className="text-sm text-secondary" style={{display: 'block', marginBottom: '0.25rem'}}>Talla:</label>
-            <select 
-              className="product-select" 
-              value={size} 
-              onChange={(e) => setSize(e.target.value)}
-              style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', background: 'var(--bg-primary)', color: 'white', border: '1px solid var(--border-color)'}}
-            >
-              <option value="XS">XS (Extra Chico)</option>
-              <option value="S">S (Chico)</option>
-              <option value="M">M (Mediano)</option>
-              <option value="L">L (Grande)</option>
-              <option value="XL">XL (Extra Grande)</option>
-              <option value="XXL">XXL (Doble XL)</option>
-            </select>
-          </div>
-          <div>
-            <label className="text-sm text-secondary" style={{display: 'block', marginBottom: '0.25rem'}}>Técnica:</label>
-            <select 
-              className="product-select" 
-              value={technique} 
-              onChange={(e) => setTechnique(e.target.value)}
-              style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', background: 'var(--bg-primary)', color: 'white', border: '1px solid var(--border-color)'}}
-            >
-              <option value="Sin Personalizar (Lisa)">Ninguna (Prenda Lisa)</option>
-              <option value="DTF">Impresión DTF</option>
-              <option value="Bordado">Bordado Computarizado</option>
-              <option value="Sublimación">Sublimación</option>
-            </select>
-          </div>
-          <div>
-            <label className="text-sm text-secondary" style={{display: 'block', marginBottom: '0.25rem'}}>Color:</label>
-            <select 
-              className="product-select" 
-              value={color} 
-              onChange={(e) => setColor(e.target.value)}
-              style={{ width: '100%', padding: '0.4rem', borderRadius: '4px', background: 'var(--bg-primary)', color: 'white', border: '1px solid var(--border-color)'}}
-            >
-              <option value="Blanco">Blanco</option>
-              <option value="Negro">Negro</option>
-              <option value="Verde">Verde</option>
-              <option value="Rojo">Rojo</option>
-              <option value="Azul">Azul</option>
-              <option value="Amarillo">Amarillo</option>
-            </select>
+        <p className="product-desc">{product.description}</p>
+
+        <div className="product-field">
+          <span className="product-label">Color: <strong>{color}</strong></span>
+          <div className="swatches" role="radiogroup" aria-label="Color">
+            {COLORS.map((c) => (
+              <button
+                key={c.name}
+                type="button"
+                role="radio"
+                aria-checked={color === c.name}
+                aria-label={c.name}
+                title={c.name}
+                className={`swatch ${color === c.name ? 'is-active' : ''}`}
+                style={{ background: c.hex }}
+                onClick={() => setColor(c.name)}
+              />
+            ))}
           </div>
         </div>
 
-        <div className="product-bottom" style={{ marginTop: 'auto', paddingTop: '1rem', display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
-          <button 
-            className={`add-to-cart-btn ${added ? 'added' : ''}`} 
-            onClick={handleAddToCart}
-            title="Configurar y añadir"
-            style={{ 
-              background: added ? 'var(--brand-cyan)' : 'var(--bg-surface-elevated)',
-              color: added ? '#000' : 'var(--text-primary)'
-            }}
-          >
-            {added ? <Check size={20} /> : <ShoppingBag size={20} />}
+        <div className="product-field">
+          <span className="product-label">Talla</span>
+          <div className="sizes">
+            {SIZES.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={`size ${size === s ? 'is-active' : ''}`}
+                onClick={() => setSize(s)}
+                aria-pressed={size === s}
+              >
+                {s}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <label className="product-field">
+          <span className="product-label">Técnica</span>
+          <select value={technique} onChange={(e) => setTechnique(e.target.value)} className="product-select">
+            {TECHNIQUES.map((t) => (
+              <option key={t.value} value={t.value}>{t.label}</option>
+            ))}
+          </select>
+        </label>
+
+        <div className="product-actions">
+          <button className={`btn ${added ? 'btn-whatsapp' : 'btn-dark'} btn-block`} onClick={handleAdd}>
+            {added ? <><Check size={18} /> Agregado</> : <><Plus size={18} /> Agregar a cotización</>}
           </button>
+          {added && <Link to="/carrito" className="product-go-cart">Ver mi cotización →</Link>}
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

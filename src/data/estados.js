@@ -1,0 +1,38 @@
+export const REGIONES = ['Norte', 'Noroeste', 'Occidente y Bajío', 'Centro', 'Sur', 'Golfo y Sureste'];
+
+export const estados = [
+  { slug: 'aguascalientes', name: 'Aguascalientes', capital: 'Aguascalientes', region: 'Occidente y Bajío', cities: ['Aguascalientes', 'Jesús María', 'Calvillo', 'Rincón de Romos'] },
+  { slug: 'baja-california', name: 'Baja California', capital: 'Mexicali', region: 'Noroeste', cities: ['Tijuana', 'Mexicali', 'Ensenada', 'Tecate', 'Rosarito'] },
+  { slug: 'baja-california-sur', name: 'Baja California Sur', capital: 'La Paz', region: 'Noroeste', cities: ['La Paz', 'Los Cabos', 'Comondú', 'Loreto'] },
+  { slug: 'campeche', name: 'Campeche', capital: 'San Francisco de Campeche', region: 'Golfo y Sureste', cities: ['Campeche', 'Ciudad del Carmen', 'Champotón', 'Escárcega'] },
+  { slug: 'chiapas', name: 'Chiapas', capital: 'Tuxtla Gutiérrez', region: 'Sur', cities: ['Tuxtla Gutiérrez', 'Tapachula', 'San Cristóbal de las Casas', 'Comitán'] },
+  { slug: 'chihuahua', name: 'Chihuahua', capital: 'Chihuahua', region: 'Norte', cities: ['Ciudad Juárez', 'Chihuahua', 'Delicias', 'Cuauhtémoc', 'Parral'] },
+  { slug: 'ciudad-de-mexico', name: 'Ciudad de México', capital: 'Ciudad de México', region: 'Centro', cities: ['Cuauhtémoc', 'Benito Juárez', 'Coyoacán', 'Miguel Hidalgo', 'Iztapalapa', 'Gustavo A. Madero'] },
+  { slug: 'coahuila', name: 'Coahuila', capital: 'Saltillo', region: 'Norte', cities: ['Saltillo', 'Torreón', 'Monclova', 'Piedras Negras', 'Ramos Arizpe'] },
+  { slug: 'colima', name: 'Colima', capital: 'Colima', region: 'Occidente y Bajío', cities: ['Colima', 'Manzanillo', 'Villa de Álvarez', 'Tecomán'] },
+  { slug: 'durango', name: 'Durango', capital: 'Durango', region: 'Norte', cities: ['Durango', 'Gómez Palacio', 'Lerdo', 'Santiago Papasquiaro'] },
+  { slug: 'estado-de-mexico', name: 'Estado de México', capital: 'Toluca', region: 'Centro', cities: ['Toluca', 'Naucalpan', 'Ecatepec', 'Tlalnepantla', 'Nezahualcóyotl', 'Metepec'] },
+  { slug: 'guanajuato', name: 'Guanajuato', capital: 'Guanajuato', region: 'Occidente y Bajío', cities: ['León', 'Irapuato', 'Celaya', 'Salamanca', 'Guanajuato'] },
+  { slug: 'guerrero', name: 'Guerrero', capital: 'Chilpancingo', region: 'Sur', cities: ['Acapulco', 'Chilpancingo', 'Iguala', 'Zihuatanejo', 'Taxco'] },
+  { slug: 'hidalgo', name: 'Hidalgo', capital: 'Pachuca', region: 'Centro', cities: ['Pachuca', 'Tulancingo', 'Tula', 'Tizayuca'] },
+  { slug: 'jalisco', name: 'Jalisco', capital: 'Guadalajara', region: 'Occidente y Bajío', cities: ['Guadalajara', 'Zapopan', 'Tlaquepaque', 'Tonalá', 'Puerto Vallarta'] },
+  { slug: 'michoacan', name: 'Michoacán', capital: 'Morelia', region: 'Occidente y Bajío', cities: ['Morelia', 'Uruapan', 'Zamora', 'Lázaro Cárdenas'] },
+  { slug: 'morelos', name: 'Morelos', capital: 'Cuernavaca', region: 'Centro', cities: ['Cuernavaca', 'Jiutepec', 'Cuautla', 'Temixco'] },
+  { slug: 'nayarit', name: 'Nayarit', capital: 'Tepic', region: 'Occidente y Bajío', cities: ['Tepic', 'Bahía de Banderas', 'Santiago Ixcuintla', 'Compostela'] },
+  { slug: 'nuevo-leon', name: 'Nuevo León', capital: 'Monterrey', region: 'Norte', cities: ['Monterrey', 'San Pedro Garza García', 'San Nicolás de los Garza', 'Guadalupe', 'Apodaca', 'Santa Catarina', 'Escobedo'] },
+  { slug: 'oaxaca', name: 'Oaxaca', capital: 'Oaxaca de Juárez', region: 'Sur', cities: ['Oaxaca de Juárez', 'Salina Cruz', 'Juchitán', 'Tuxtepec', 'Puerto Escondido'] },
+  { slug: 'puebla', name: 'Puebla', capital: 'Puebla', region: 'Centro', cities: ['Puebla', 'Tehuacán', 'San Martín Texmelucan', 'Atlixco', 'Cholula'] },
+  { slug: 'queretaro', name: 'Querétaro', capital: 'Santiago de Querétaro', region: 'Occidente y Bajío', cities: ['Querétaro', 'San Juan del Río', 'Corregidora', 'El Marqués'] },
+  { slug: 'quintana-roo', name: 'Quintana Roo', capital: 'Chetumal', region: 'Golfo y Sureste', cities: ['Cancún', 'Playa del Carmen', 'Chetumal', 'Tulum', 'Cozumel'] },
+  { slug: 'san-luis-potosi', name: 'San Luis Potosí', capital: 'San Luis Potosí', region: 'Occidente y Bajío', cities: ['San Luis Potosí', 'Soledad de Graciano Sánchez', 'Ciudad Valles', 'Matehuala'] },
+  { slug: 'sinaloa', name: 'Sinaloa', capital: 'Culiacán', region: 'Noroeste', cities: ['Culiacán', 'Mazatlán', 'Los Mochis', 'Guasave'] },
+  { slug: 'sonora', name: 'Sonora', capital: 'Hermosillo', region: 'Noroeste', cities: ['Hermosillo', 'Ciudad Obregón', 'Nogales', 'San Luis Río Colorado', 'Navojoa'] },
+  { slug: 'tabasco', name: 'Tabasco', capital: 'Villahermosa', region: 'Golfo y Sureste', cities: ['Villahermosa', 'Cárdenas', 'Comalcalco', 'Paraíso'] },
+  { slug: 'tamaulipas', name: 'Tamaulipas', capital: 'Ciudad Victoria', region: 'Norte', cities: ['Reynosa', 'Matamoros', 'Nuevo Laredo', 'Tampico', 'Ciudad Victoria'] },
+  { slug: 'tlaxcala', name: 'Tlaxcala', capital: 'Tlaxcala', region: 'Centro', cities: ['Tlaxcala', 'Apizaco', 'Huamantla', 'Chiautempan'] },
+  { slug: 'veracruz', name: 'Veracruz', capital: 'Xalapa', region: 'Golfo y Sureste', cities: ['Veracruz', 'Xalapa', 'Coatzacoalcos', 'Córdoba', 'Poza Rica', 'Boca del Río'] },
+  { slug: 'yucatan', name: 'Yucatán', capital: 'Mérida', region: 'Golfo y Sureste', cities: ['Mérida', 'Valladolid', 'Progreso', 'Tizimín'] },
+  { slug: 'zacatecas', name: 'Zacatecas', capital: 'Zacatecas', region: 'Norte', cities: ['Zacatecas', 'Fresnillo', 'Guadalupe', 'Jerez'] },
+];
+
+export const findEstado = (slug) => estados.find((e) => e.slug === slug);

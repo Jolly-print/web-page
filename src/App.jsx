@@ -1,27 +1,37 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import ScrollManager from './components/ScrollManager';
+import { WhatsAppFloat } from './components/Sections';
 import Landing from './pages/Landing';
 import Catalog from './pages/Catalog';
 import Cart from './pages/Cart';
+import Estados from './pages/Estados';
+import EstadoLanding from './pages/EstadoLanding';
 import NotFound from './pages/NotFound';
-import Footer from './components/Footer';
 import { CartProvider } from './context/CartContext';
 
 function App() {
   return (
     <CartProvider>
       <Router>
+        <ScrollManager />
         <div className="app-container">
           <Navbar />
           <main className="main-content">
             <Routes>
               <Route path="/" element={<Landing />} />
-              <Route path="/catalog" element={<Catalog />} />
-              <Route path="/cart" element={<Cart />} />
+              <Route path="/catalogo" element={<Catalog />} />
+              <Route path="/carrito" element={<Cart />} />
+              <Route path="/estados" element={<Estados />} />
+              <Route path="/estados/:slug" element={<EstadoLanding />} />
+              <Route path="/catalog" element={<Navigate to="/catalogo" replace />} />
+              <Route path="/cart" element={<Navigate to="/carrito" replace />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           <Footer />
+          <WhatsAppFloat />
         </div>
       </Router>
     </CartProvider>

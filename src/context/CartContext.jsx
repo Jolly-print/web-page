@@ -1,49 +1,60 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 
 const CartContext = createContext();
+const STORAGE_KEY = 'jolly-print-cart-v1';
 
-export const useCart = () => {
-  return useContext(CartContext);
+// eslint-disable-next-line react/only-export-components
+export const useCart = () => useContext(CartContext);
+
+const loadStored = () => {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return { cart: Array.isArray(data?.cart) ? data.cart : [], estado: data?.estado || '' };
+  } catch {
+    return { cart: [], estado: '' };
+  }
 };
 
 export const CartProvider = ({ children }) => {
-  const [cart, setCart] = useState([]);
+  const [initial] = useState(loadStored);
+  const [cart, setCart] = useState(initial.cart);
+  const [estado, setEstado] = useState(initial.estado);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ cart, estado }));
+    } catch {
+      // storage unavailable (private mode); cart still works in memory
+    }
+  }, [cart, estado]);
 
   const addToCart = (product, size, technique, color, quantity = 1) => {
-    setCart(prevCart => {
-      // Check if same product, size, technique, and color is already in cart
-      const existingItemIndex = prevCart.findIndex(
-        item => item.id === product.id && item.size === size && item.technique === technique && item.color === color
+    setCart((prev) => {
+      const idx = prev.findIndex(
+        (item) => item.id === product.id && item.size === size && item.technique === technique && item.color === color
       );
-
-      if (existingItemIndex >= 0) {
-        const updatedCart = [...prevCart];
-        updatedCart[existingItemIndex].quantity += quantity;
-        return updatedCart;
+      if (idx >= 0) {
+        return prev.map((item, i) => (i === idx ? { ...item, quantity: item.quantity + quantity } : item));
       }
-
-      return [...prevCart, { ...product, size, technique, color, quantity }];
+      return [...prev, { ...product, size, technique, color, quantity }];
     });
   };
 
-  const removeFromCart = (indexToRemove) => {
-    setCart(prevCart => prevCart.filter((_, idx) => idx !== indexToRemove));
+  const removeFromCart = (index) => setCart((prev) => prev.filter((_, i) => i !== index));
+
+  const updateQuantity = (index, value) => {
+    const quantity = Math.max(1, parseInt(value, 10) || 1);
+    setCart((prev) => prev.map((item, i) => (i === index ? { ...item, quantity } : item)));
   };
 
-  const updateQuantity = (indexToUpdate, newQuantity) => {
-    setCart(prevCart => {
-      const updatedCart = [...prevCart];
-      if (newQuantity < 1) newQuantity = 1; // Minimum 1
-      updatedCart[indexToUpdate].quantity = parseInt(newQuantity) || 1;
-      return updatedCart;
-    });
-  };
+  const clearCart = () => setCart([]);
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
-  const cartBaseSubtotal = cart.reduce((total, item) => total + (item.basePrice * item.quantity), 0);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, cartCount, cartBaseSubtotal }}>
+    <CartContext.Provider
+      value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, estado, setEstado }}
+    >
       {children}
     </CartContext.Provider>
   );
