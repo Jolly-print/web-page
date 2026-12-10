@@ -4,7 +4,7 @@ import { guias, findGuia, GUIAS_PUBLISHED } from './data/guias';
 import { BUSINESS } from './config';
 
 // Change this single value when the custom domain is connected.
-export const SITE_URL = 'https://jolly-print.vercel.app';
+export const SITE_URL = 'https://jollyprint.com.mx';
 
 const DEFAULT = {
   title: 'Jolly Print | Playeras personalizadas en todo México',

@@ -1,5 +1,11 @@
 {
   "redirects": [
+    {
+      "source": "/:path(.*)",
+      "has": [{ "type": "host", "value": "www.jollyprint.com.mx" }],
+      "destination": "https://jollyprint.com.mx/:path",
+      "permanent": true
+    },
     { "source": "/catalog", "destination": "/catalogo", "permanent": true },
     { "source": "/cart", "destination": "/carrito", "permanent": true }
   ]
