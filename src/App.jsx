@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Landing from './pages/Landing';
 import Catalog from './pages/Catalog';
 import Cart from './pages/Cart';
+import NotFound from './pages/NotFound';
 import Footer from './components/Footer';
 import { CartProvider } from './context/CartContext';
 
@@ -17,6 +18,7 @@ function App() {
               <Route path="/" element={<Landing />} />
               <Route path="/catalog" element={<Catalog />} />
               <Route path="/cart" element={<Cart />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           <Footer />

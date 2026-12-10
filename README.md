@@ -1,16 +1,46 @@
-# React + Vite
+# Jolly Print
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sitio web de catálogo para Jolly Print, un taller de personalización textil (impresión DTF, bordado computarizado y sublimación) ubicado en Monterrey, N.L., México.
 
-Currently, two official plugins are available:
+Los usuarios exploran el catálogo, configuran talla / técnica / color por prenda, arman una "cotización" en el carrito y la envían por WhatsApp para recibir un precio final — no hay checkout ni pagos en línea, ya que los costos de personalización varían por diseño y cantidad.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Stack
 
-## React Compiler
+- [React 19](https://react.dev/) + [React Router](https://reactrouter.com/)
+- [Vite](https://vite.dev/) (con Rolldown) como build tool
+- [Oxlint](https://oxc.rs/) para linting
+- [lucide-react](https://lucide.dev/) para iconos
+- CSS plano por componente/página (sin framework de UI)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Requisitos
 
-## Expanding the Oxlint configuration
+- Node.js 18+
+- npm
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Uso
+
+```bash
+npm install      # instalar dependencias
+npm run dev      # servidor de desarrollo con HMR
+npm run build    # build de producción en dist/
+npm run preview  # previsualizar el build de producción
+npm run lint      # correr Oxlint
+```
+
+## Estructura del proyecto
+
+```
+public/               # imágenes de productos, logo, favicon
+src/
+  components/          # Navbar, Hero, Footer, ProductCard
+  context/CartContext.jsx  # estado global del carrito (React Context)
+  data/products.js     # catálogo de productos (estático)
+  pages/               # Landing, Catalog, Cart, NotFound
+  App.jsx              # rutas de la app
+  main.jsx             # entry point
+```
+
+## Notas
+
+- El carrito no calcula precios finales: solo arma un mensaje de WhatsApp con los artículos y opciones seleccionadas para que el equipo de Jolly Print cotice manualmente (la personalización tiene un costo único de digitalización/ponchado que depende del diseño).
+- El catálogo de productos vive en `src/data/products.js`; para agregar o editar prendas se edita ese archivo y se colocan las imágenes correspondientes en `public/`.
