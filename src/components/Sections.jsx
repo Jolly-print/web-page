@@ -37,6 +37,7 @@ const services = [
   {
     icon: ImageIcon,
     tone: 'cyan',
+    to: '/impresion-dtf',
     title: 'Impresión DTF',
     text: 'Colores vibrantes, degradados y detalle fino sobre algodón y poliéster, sin fondo ni bordes.',
     best: ['Logos a todo color', 'Diseños con foto', 'Pedidos chicos y grandes'],
@@ -44,6 +45,7 @@ const services = [
   {
     icon: Scissors,
     tone: 'pink',
+    to: '/bordado-computarizado',
     title: 'Bordado computarizado',
     text: 'Acabado premium con textura que dura años. La opción favorita para uniformes y gorras.',
     best: ['Uniformes empresariales', 'Gorras y polos', 'Imagen corporativa'],
@@ -51,6 +53,7 @@ const services = [
   {
     icon: Layers,
     tone: 'orange',
+    to: '/sublimacion',
     title: 'Sublimación',
     text: 'La tinta se funde con la tela: no se siente, no se cuartea y la prenda sigue respirando.',
     best: ['Playeras deportivas', 'Equipos y ligas', 'Prendas claras de poliéster'],
@@ -66,15 +69,16 @@ export const Services = () => (
         <p className="section-subtitle">Te asesoramos para que tu prenda se vea increíble y dure.</p>
       </div>
       <div className="grid-3">
-        {services.map(({ icon: Icon, tone, title, text, best }) => (
-          <article key={title} className={`service-card tone-${tone}`}>
+        {services.map(({ icon: Icon, tone, to, title, text, best }) => (
+          <Link key={title} to={to} className={`service-card tone-${tone}`}>
             <div className="service-icon"><Icon size={28} /></div>
             <h3>{title}</h3>
             <p>{text}</p>
             <ul>
               {best.map((b) => <li key={b}>{b}</li>)}
             </ul>
-          </article>
+            <span className="service-more">Conocer más <ArrowRight size={16} /></span>
+          </Link>
         ))}
       </div>
     </div>

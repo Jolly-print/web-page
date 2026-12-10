@@ -1,4 +1,6 @@
 import { estados, findEstado } from './data/estados';
+import { servicePages, findServicePage } from './data/servicePages';
+import { guias, findGuia, GUIAS_PUBLISHED } from './data/guias';
 import { BUSINESS } from './config';
 
 // Change this single value when the custom domain is connected.
@@ -29,6 +31,10 @@ const STATIC = {
     description: 'Revisa tus prendas y servicios y envía tu cotización por WhatsApp.',
     noindex: true,
   },
+  '/guias': {
+    title: 'Guías de personalización textil: DTF, bordado y sublimación | Jolly Print',
+    description: 'Aprende a elegir entre DTF, sublimación, serigrafía y bordado, a preparar tus archivos para impresión y a cuidar tus prendas personalizadas.',
+  },
   '/aviso-de-privacidad': {
     title: 'Aviso de privacidad | Jolly Print',
     description: 'Aviso de privacidad de Jolly Print: qué datos recabamos, para qué los usamos y cómo ejercer tus derechos ARCO.',
@@ -46,23 +52,94 @@ const estadoMeta = (estado) => {
   };
 };
 
+const breadcrumbs = (items) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name,
+    item: SITE_URL + path,
+  })),
+});
+
+const provider = { '@type': 'LocalBusiness', name: BUSINESS.name, url: SITE_URL };
+
 export const routeMeta = (pathname) => {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  if (path === '/') return { ...STATIC['/'], path, jsonLd: [localBusinessJsonLd()] };
   if (STATIC[path]) return { ...STATIC[path], path };
+
+  const service = findServicePage(path.slice(1));
+  if (service) {
+    return {
+      title: service.title,
+      description: service.description,
+      path,
+      jsonLd: [
+        breadcrumbs([['Inicio', '/'], ['Servicios', '/servicios'], [service.nav, path]]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: service.nav,
+          serviceType: service.nav,
+          description: service.description,
+          provider,
+          areaServed: { '@type': 'Country', name: 'México' },
+          url: SITE_URL + path,
+        },
+      ],
+    };
+  }
+
+  const guiaMatch = path.match(/^\/guias\/([^/]+)$/);
+  const guia = guiaMatch && findGuia(guiaMatch[1]);
+  if (guia) {
+    return {
+      title: guia.title,
+      description: guia.description,
+      path,
+      ogType: 'article',
+      jsonLd: [
+        breadcrumbs([['Inicio', '/'], ['Guías', '/guias'], [guia.h1, path]]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Article',
+          headline: guia.h1,
+          description: guia.description,
+          datePublished: GUIAS_PUBLISHED,
+          dateModified: GUIAS_PUBLISHED,
+          author: { '@type': 'Organization', name: BUSINESS.name, url: SITE_URL },
+          publisher: { '@type': 'Organization', name: BUSINESS.name, logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` } },
+          image: `${SITE_URL}/og-image.jpg`,
+          mainEntityOfPage: SITE_URL + path,
+        },
+      ],
+    };
+  }
+
   const match = path.match(/^\/estados\/([^/]+)$/);
   const estado = match && findEstado(match[1]);
-  if (estado) return { ...estadoMeta(estado), path };
+  if (estado) {
+    return {
+      ...estadoMeta(estado),
+      path,
+      jsonLd: [breadcrumbs([['Inicio', '/'], ['Envíos por estado', '/estados'], [estado.name, path]])],
+    };
+  }
   return { ...NOT_FOUND, path, notFound: true };
 };
 
 export const PRERENDER_PATHS = [
   ...Object.keys(STATIC),
+  ...servicePages.map((p) => `/${p.slug}`),
+  ...guias.map((g) => `/guias/${g.slug}`),
   ...estados.map((e) => `/estados/${e.slug}`),
 ];
 
 export const SITEMAP_PATHS = PRERENDER_PATHS.filter((p) => !STATIC[p]?.noindex);
 
-export const localBusinessJsonLd = () => ({
+const localBusinessJsonLd = () => ({
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: BUSINESS.name,

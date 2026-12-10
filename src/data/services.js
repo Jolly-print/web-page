@@ -1,6 +1,7 @@
 export const SERVICES = [
   {
     id: 'dtf-por-metro',
+    page: 'dtf-por-metro',
     name: 'DTF por metro',
     cartName: 'DTF por metro (59 cm de ancho)',
     tagline: 'Para emprendedores y talleres',
@@ -22,6 +23,7 @@ export const SERVICES = [
   },
   {
     id: 'estampado-dtf-tu-prenda',
+    page: 'impresion-dtf',
     name: 'Estampado DTF en tu prenda',
     cartName: 'Estampado DTF en prenda del cliente',
     tagline: 'Tú traes la prenda',
@@ -45,6 +47,7 @@ export const SERVICES = [
   },
   {
     id: 'bordado-tu-prenda',
+    page: 'bordado-computarizado',
     name: 'Bordado en tu prenda',
     cartName: 'Bordado en prenda del cliente',
     tagline: 'Tú traes la prenda',

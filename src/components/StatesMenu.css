@@ -107,6 +107,36 @@
 
 .mega-empty { color: var(--muted); padding: 12px 0; }
 
+.services-mega {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr;
+  gap: 32px;
+}
+
+.services-mega-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-warm);
+}
+
+.services-mega-cta strong { font-size: 1.1rem; }
+.services-mega-cta span { font-size: 0.9rem; color: var(--ink-soft); margin-bottom: 6px; }
+.services-mega-cta .btn { padding: 12px 18px; font-size: 0.92rem; }
+
+.services-mega-guides {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--pink);
+}
+
 @media (max-width: 1100px) {
   .mega-grid { grid-template-columns: repeat(3, 1fr); }
 }
@@ -137,5 +167,6 @@
   .mega-links { justify-content: stretch; }
   .mega-saved, .mega-all { flex: 1; justify-content: center; }
   .mega-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 12px; }
+  .services-mega { grid-template-columns: 1fr; gap: 20px; }
   .mega-col a { font-size: 1rem; padding: 7px 8px; }
 }

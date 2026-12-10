@@ -3,12 +3,12 @@ import { Link, NavLink } from 'react-router-dom';
 import { ShoppingBag, Menu, X, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import StatesMenu from './StatesMenu';
+import ServicesMenu from './ServicesMenu';
 import './Navbar.css';
 
 const links = [
   { to: '/', label: 'Inicio', end: true },
   { to: '/catalogo', label: 'Prendas' },
-  { to: '/servicios', label: 'DTF y servicios' },
 ];
 
 const Navbar = () => {
@@ -43,6 +43,7 @@ const Navbar = () => {
             {links.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">{l.label}</NavLink>
             ))}
+            <ServicesMenu />
             <StatesMenu />
             <Link to="/catalogo" className="btn btn-primary nav-cta">Personalizar ahora</Link>
           </div>

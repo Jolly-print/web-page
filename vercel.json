@@ -1,7 +1,6 @@
 {
   "redirects": [
     { "source": "/catalog", "destination": "/catalogo", "permanent": true },
-    { "source": "/cart", "destination": "/carrito", "permanent": true },
-    { "source": "/dtf-por-metro", "destination": "/servicios#dtf-por-metro", "permanent": true }
+    { "source": "/cart", "destination": "/carrito", "permanent": true }
   ]
 }

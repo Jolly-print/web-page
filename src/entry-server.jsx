@@ -3,7 +3,7 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import App from './App.jsx';
 
-export { routeMeta, PRERENDER_PATHS, SITEMAP_PATHS, SITE_URL, localBusinessJsonLd } from './seo';
+export { routeMeta, PRERENDER_PATHS, SITEMAP_PATHS, SITE_URL } from './seo';
 
 export const render = (url) =>
   renderToString(

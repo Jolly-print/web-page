@@ -10,6 +10,10 @@ import Servicios from './pages/Servicios';
 import Estados from './pages/Estados';
 import EstadoLanding from './pages/EstadoLanding';
 import AvisoPrivacidad from './pages/AvisoPrivacidad';
+import ServicePage from './pages/ServicePage';
+import Guias from './pages/Guias';
+import GuiaPage from './pages/GuiaPage';
+import { servicePages } from './data/servicePages';
 import NotFound from './pages/NotFound';
 import { CartProvider } from './context/CartContext';
 import { useRouteMeta } from './hooks/usePageMeta';
@@ -35,7 +39,11 @@ function App() {
             <Route path="/estados" element={<Estados />} />
             <Route path="/estados/:slug" element={<EstadoLanding />} />
             <Route path="/aviso-de-privacidad" element={<AvisoPrivacidad />} />
-            <Route path="/dtf-por-metro" element={<Navigate to="/servicios#dtf-por-metro" replace />} />
+            {servicePages.map((p) => (
+              <Route key={p.slug} path={`/${p.slug}`} element={<ServicePage key={p.slug} page={p} />} />
+            ))}
+            <Route path="/guias" element={<Guias />} />
+            <Route path="/guias/:slug" element={<GuiaPage />} />
             <Route path="/catalog" element={<Navigate to="/catalogo" replace />} />
             <Route path="/cart" element={<Navigate to="/carrito" replace />} />
             <Route path="*" element={<NotFound />} />

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Truck, BadgeCheck, MessagesSquare, Shirt } from 'lucide-react';
+import { ArrowRight, MapPin, Truck, BadgeCheck, MessagesSquare, Shirt, BookOpen } from 'lucide-react';
+import { guias } from '../data/guias';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
 import ServiceCards from '../components/ServiceCards';
@@ -125,6 +126,25 @@ const Landing = () => {
           </div>
           <div className="center-cta">
             <Link to="/estados" className="btn btn-outline">Ver todos los estados <ArrowRight size={16} /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <span className="eyebrow">Aprende</span>
+            <h2 className="section-title">Guías para personalizar tu ropa</h2>
+            <p className="section-subtitle">Resolvemos las dudas más comunes antes de que hagas tu pedido.</p>
+          </div>
+          <div className="home-guides">
+            {guias.map((g) => (
+              <Link key={g.slug} to={`/guias/${g.slug}`} className="home-guide">
+                <BookOpen size={20} />
+                <span>{g.h1}</span>
+                <ArrowRight size={18} />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

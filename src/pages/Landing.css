@@ -131,7 +131,32 @@
 
 .state-pill:hover svg { color: #fff; }
 
+.home-guides {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.home-guide {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+  background: #fff;
+  font-weight: 700;
+  transition: all 0.2s var(--ease);
+}
+
+.home-guide span { flex: 1; }
+.home-guide > svg:first-child { color: var(--cyan); flex-shrink: 0; }
+.home-guide > svg:last-child { color: var(--muted); flex-shrink: 0; transition: transform 0.2s var(--ease); }
+.home-guide:hover { border-color: var(--ink); box-shadow: var(--shadow-md); }
+.home-guide:hover > svg:last-child { transform: translateX(4px); color: var(--pink); }
+
 @media (max-width: 960px) {
+  .home-guides { grid-template-columns: 1fr; }
   .perks-grid { grid-template-columns: repeat(2, 1fr); }
   .perk:nth-child(3) { border-left: none; }
   .perk:nth-child(n + 3) { border-top: 1px solid var(--line); }

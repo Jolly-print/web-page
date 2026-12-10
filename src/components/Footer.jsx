@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { MapPin, MessageCircle } from 'lucide-react';
 import { BUSINESS, QUOTE_INTRO, whatsappUrl } from '../config';
 import { estados } from '../data/estados';
+import { servicePages } from '../data/servicePages';
 import './Footer.css';
 
 const Footer = () => (
@@ -28,14 +29,21 @@ const Footer = () => (
         </div>
 
         <div>
+          <h4>Servicios</h4>
+          <ul>
+            {servicePages.map((p) => (
+              <li key={p.slug}><Link to={`/${p.slug}`}>{p.nav}</Link></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
           <h4>Tienda</h4>
           <ul>
             <li><Link to="/catalogo">Prendas personalizadas</Link></li>
-            <li><Link to="/servicios#dtf-por-metro">DTF por metro</Link></li>
-            <li><Link to="/servicios#estampado-dtf-tu-prenda">Estampado en tu prenda</Link></li>
-            <li><Link to="/servicios#bordado-tu-prenda">Bordado en tu prenda</Link></li>
+            <li><Link to="/servicios">Cotizar servicios en línea</Link></li>
             <li><Link to="/carrito">Mi cotización</Link></li>
-            <li><Link to="/#como-funciona">Cómo funciona</Link></li>
+            <li><Link to="/guias">Guías</Link></li>
             <li><Link to="/#preguntas">Preguntas frecuentes</Link></li>
           </ul>
         </div>

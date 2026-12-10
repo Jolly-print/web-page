@@ -7,7 +7,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 const ssrDir = join(root, 'dist-ssr');
 
-const { render, routeMeta, PRERENDER_PATHS, SITEMAP_PATHS, SITE_URL, localBusinessJsonLd } = await import(
+const { render, routeMeta, PRERENDER_PATHS, SITEMAP_PATHS, SITE_URL } = await import(
   join(ssrDir, 'entry-server.js')
 );
 
@@ -37,9 +37,11 @@ const page = (path) => {
   html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${url}" />`);
   html = setTag(html, /<meta property="og:image" content="[^"]*" \/>/, `<meta property="og:image" content="${absolute('/og-image.jpg')}" />`);
 
-  const jsonLd = path === '/'
-    ? `<script type="application/ld+json">${JSON.stringify(localBusinessJsonLd()).replace(/</g, '\\u003c')}</script>`
-    : '';
+  html = setTag(html, /<meta property="og:type" content="[^"]*" \/>/, `<meta property="og:type" content="${meta.ogType || 'website'}" />`);
+
+  const jsonLd = (meta.jsonLd || [])
+    .map((data) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`)
+    .join('');
   html = html.replace('<!--app-head-->', jsonLd);
   html = html.replace('<!--app-html-->', render(path));
   return html;

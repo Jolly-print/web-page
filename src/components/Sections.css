@@ -44,6 +44,7 @@
 
 /* Services */
 .service-card {
+  display: block;
   background: #fff;
   border-radius: var(--radius-lg);
   padding: 32px;
@@ -52,6 +53,7 @@
 }
 
 .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.service-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 18px; font-weight: 800; color: var(--pink); }
 
 .service-icon {
   width: 60px;

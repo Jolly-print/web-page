@@ -15,7 +15,7 @@ const ServiceCards = ({ title = '¿Ya tienes tus prendas o solo necesitas DTF?',
       </div>
       <div className="grid-3">
         {SERVICES.map((s) => (
-          <Link key={s.id} to={`/servicios#${s.id}`} className={`svc-card tone-${s.tone}`}>
+          <Link key={s.id} to={`/${s.page}`} className={`svc-card tone-${s.tone}`}>
             <div className="svc-card-img"><img src={s.img} alt={s.name} loading="lazy" /></div>
             <div className="svc-card-body">
               <span className="svc-card-tag">{s.tagline}</span>
