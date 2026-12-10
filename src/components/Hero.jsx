@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Sparkles, MessageCircle, MapPin } from 'lucide-react';
+import { ArrowRight, Check, Sparkles, MessageCircle } from 'lucide-react';
 import { whatsappUrl } from '../config';
 import './Hero.css';
 
-const Hero = ({ badge, title, subtitle, bullets, waMessage, location }) => (
+const Hero = ({ badge, title, subtitle, bullets, waMessage }) => (
   <section className="hero">
     <div className="hero-bg" aria-hidden="true">
       <span className="blob blob-1" />
@@ -13,10 +13,12 @@ const Hero = ({ badge, title, subtitle, bullets, waMessage, location }) => (
 
     <div className="container hero-grid">
       <div className="hero-copy">
-        <span className="hero-badge">
-          {location ? <MapPin size={15} /> : <Sparkles size={15} />}
-          {badge}
-        </span>
+        {typeof badge === 'string' ? (
+          <span className="hero-badge">
+            <Sparkles size={15} />
+            {badge}
+          </span>
+        ) : badge}
         <h1 className="hero-title">{title}</h1>
         <p className="hero-subtitle">{subtitle}</p>
 

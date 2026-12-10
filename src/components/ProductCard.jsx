@@ -13,7 +13,7 @@ const ProductCard = ({ product }) => {
   const [added, setAdded] = useState(false);
 
   const handleAdd = () => {
-    addToCart(product, size, technique, color, 1);
+    addToCart(product, { Talla: size, Color: color, Técnica: technique }, 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
   };

@@ -46,6 +46,7 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 ## Rutas
 
 - `/` inicio · `/catalogo` catálogo (`?categoria=Gorras`) · `/carrito` cotización
+- `/servicios` DTF por metro (59 cm), estampado DTF y bordado en prenda del cliente (datos en `src/data/services.js`)
 - `/estados` índice de estados · `/estados/:slug` landing por estado (ej. `/estados/jalisco`)
 
 ## Notas

@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 
 const CartContext = createContext();
-const STORAGE_KEY = 'jolly-print-cart-v1';
+const STORAGE_KEY = 'jolly-print-cart-v2';
 
 // eslint-disable-next-line react/only-export-components
 export const useCart = () => useContext(CartContext);
@@ -28,15 +28,14 @@ export const CartProvider = ({ children }) => {
     }
   }, [cart, estado]);
 
-  const addToCart = (product, size, technique, color, quantity = 1) => {
+  const addToCart = ({ id, name, img, unit = 'pzas' }, options, quantity = 1) => {
+    const key = `${id}|${JSON.stringify(options)}`;
     setCart((prev) => {
-      const idx = prev.findIndex(
-        (item) => item.id === product.id && item.size === size && item.technique === technique && item.color === color
-      );
+      const idx = prev.findIndex((item) => item.key === key);
       if (idx >= 0) {
         return prev.map((item, i) => (i === idx ? { ...item, quantity: item.quantity + quantity } : item));
       }
-      return [...prev, { ...product, size, technique, color, quantity }];
+      return [...prev, { key, id, name, img, unit, options, quantity }];
     });
   };
 
@@ -49,7 +48,7 @@ export const CartProvider = ({ children }) => {
 
   const clearCart = () => setCart([]);
 
-  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+  const cartCount = cart.length;
 
   return (
     <CartContext.Provider

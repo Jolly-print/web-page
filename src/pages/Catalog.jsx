@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Info } from 'lucide-react';
 import ProductCard from '../components/ProductCard';
 import { productsData, CATEGORIES } from '../data/products';
@@ -51,7 +51,8 @@ const Catalog = () => {
           <Info size={20} />
           <p>
             El precio depende de la técnica, el tamaño del diseño y la cantidad. Toda personalización incluye un
-            <strong> cobro único de digitalización o ponchado</strong> de tu diseño.
+            <strong> cobro único de digitalización o ponchado</strong> de tu diseño. ¿Ya tienes tus prendas o solo
+            necesitas DTF? <Link to="/servicios">Ve DTF por metro y servicios →</Link>
           </p>
         </div>
 

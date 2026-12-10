@@ -2,13 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, AlertCircle, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { buildCartMessage, whatsappUrl } from '../config';
+import { buildCartMessage, cartTotals, formatQty, whatsappUrl } from '../config';
 import { estados } from '../data/estados';
 import { usePageMeta } from '../hooks/usePageMeta';
 import './Cart.css';
 
 const Cart = () => {
-  const { cart, removeFromCart, updateQuantity, cartCount, estado, setEstado } = useCart();
+  const { cart, removeFromCart, updateQuantity, estado, setEstado } = useCart();
+  const totals = cartTotals(cart);
   const [showPreview, setShowPreview] = useState(false);
 
   usePageMeta('Mi cotización | Jolly Print', 'Revisa tus prendas y envía tu cotización por WhatsApp.');
@@ -21,8 +22,11 @@ const Cart = () => {
         <div className="cart-empty">
           <div className="cart-empty-icon"><ShoppingBag size={40} /></div>
           <h1>Tu cotización está vacía</h1>
-          <p>Agrega playeras, sudaderas, gorras o uniformes y te enviamos el precio por WhatsApp.</p>
-          <Link to="/catalogo" className="btn btn-primary btn-lg">Explorar catálogo</Link>
+          <p>Agrega prendas, DTF por metro o personalización para tus propias prendas, y te enviamos el precio por WhatsApp.</p>
+          <div className="cart-empty-actions">
+            <Link to="/catalogo" className="btn btn-primary btn-lg">Ver prendas</Link>
+            <Link to="/servicios" className="btn btn-outline btn-lg">DTF y servicios</Link>
+          </div>
         </div>
       </div>
     );
@@ -36,15 +40,18 @@ const Cart = () => {
       <div className="cart-layout">
         <ul className="cart-items">
           {cart.map((item, index) => (
-            <li key={`${item.id}-${item.size}-${item.color}-${item.technique}`} className="cart-item">
+            <li key={item.key} className="cart-item">
               <img src={item.img} alt={item.name} className="cart-item-img" />
               <div className="cart-item-info">
                 <h3>{item.name}</h3>
                 <div className="cart-item-tags">
-                  <span>Talla {item.size}</span>
-                  <span>{item.color}</span>
-                  <span className="tag-technique">{item.technique}</span>
+                  {Object.entries(item.options).map(([k, v]) => (
+                    <span key={k} className={k === 'Técnica' ? 'tag-technique' : ''} title={k}>
+                      {k === 'Talla' ? `Talla ${v}` : v}
+                    </span>
+                  ))}
                 </div>
+                <span className="cart-item-unit">{item.unit === 'm' ? 'Cantidad en metros' : 'Cantidad en piezas'}</span>
               </div>
               <div className="qty" aria-label="Cantidad">
                 <button onClick={() => updateQuantity(index, item.quantity - 1)} aria-label="Quitar una"><Minus size={16} /></button>
@@ -68,13 +75,21 @@ const Cart = () => {
         <aside className="cart-summary">
           <h2>Resumen</h2>
           <div className="summary-row">
-            <span>Productos distintos</span>
+            <span>Artículos</span>
             <strong>{cart.length}</strong>
           </div>
-          <div className="summary-row">
-            <span>Total de piezas</span>
-            <strong>{cartCount}</strong>
-          </div>
+          {totals.piezas > 0 && (
+            <div className="summary-row">
+              <span>Total de piezas</span>
+              <strong>{totals.piezas}</strong>
+            </div>
+          )}
+          {totals.metros > 0 && (
+            <div className="summary-row">
+              <span>DTF por metro</span>
+              <strong>{formatQty(totals.metros, 'm')}</strong>
+            </div>
+          )}
 
           <label className="summary-field">
             <span>Estado de envío (opcional)</span>

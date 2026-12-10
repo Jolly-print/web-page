@@ -2,13 +2,13 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ShoppingBag, Menu, X, Truck } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import StatesMenu from './StatesMenu';
 import './Navbar.css';
 
 const links = [
   { to: '/', label: 'Inicio', end: true },
-  { to: '/catalogo', label: 'Catálogo' },
-  { to: '/estados', label: 'Envíos por estado' },
-  { to: '/#como-funciona', label: 'Cómo funciona', hash: true },
+  { to: '/catalogo', label: 'Prendas' },
+  { to: '/servicios', label: 'DTF y servicios' },
 ];
 
 const Navbar = () => {
@@ -40,18 +40,15 @@ const Navbar = () => {
           </Link>
 
           <div className={`navbar-links ${open ? 'is-open' : ''}`} onClick={(e) => e.target.closest('a') && setOpen(false)}>
-            {links.map((l) =>
-              l.hash ? (
-                <Link key={l.to} to={l.to} className="nav-link">{l.label}</Link>
-              ) : (
-                <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">{l.label}</NavLink>
-              )
-            )}
+            {links.map((l) => (
+              <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">{l.label}</NavLink>
+            ))}
+            <StatesMenu />
             <Link to="/catalogo" className="btn btn-primary nav-cta">Personalizar ahora</Link>
           </div>
 
           <div className="navbar-actions">
-            <Link to="/carrito" className="cart-link" aria-label={`Carrito, ${cartCount} piezas`}>
+            <Link to="/carrito" className="cart-link" aria-label={`Mi cotización, ${cartCount} artículos`}>
               <ShoppingBag size={22} />
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
             </Link>

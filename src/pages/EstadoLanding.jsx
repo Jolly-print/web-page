@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { MapPin, Building2, PartyPopper, GraduationCap, Trophy, Store, Briefcase, ArrowRight } from 'lucide-react';
 import Hero from '../components/Hero';
+import StateSwitcher from '../components/StateSwitcher';
+import ServiceCards from '../components/ServiceCards';
 import ProductCard from '../components/ProductCard';
 import { HowItWorks, Services, Faq, CtaBand } from '../components/Sections';
 import NotFound from './NotFound';
@@ -23,7 +25,7 @@ const buildContent = (estado) => {
   return {
     isLocal,
     title: `Playeras personalizadas en ${name} | Jolly Print`,
-    description: `Playeras, sudaderas, gorras y uniformes personalizados con DTF, bordado y sublimación en ${name}. ${isLocal ? 'Recolección en Monterrey' : `Envíos a ${cities.slice(0, 3).join(', ')}`} y todo el estado. Cotiza gratis por WhatsApp.`,
+    description: `Playeras, sudaderas, gorras y uniformes personalizados con DTF, bordado y sublimación en ${name}. DTF por metro de 59 cm. ${isLocal ? 'Recolección en Monterrey' : `Envíos a ${cities.slice(0, 3).join(', ')}`} y todo el estado. Cotiza gratis por WhatsApp.`,
     subtitle: isLocal
       ? `Personalizamos desde el Centro de Monterrey para todo ${name}: ${cityList}. Recoge en nuestro punto o recíbelo en tu domicilio.`
       : `Personalizamos tus prendas en Monterrey y las enviamos por paquetería a ${cityList} y cualquier municipio de ${name}.`,
@@ -85,8 +87,7 @@ const EstadoLanding = () => {
   return (
     <div className="estado-page">
       <Hero
-        location
-        badge={`${estado.name}, México`}
+        badge={<StateSwitcher current={estado} />}
         title={<>Playeras personalizadas en <span className="text-gradient">{estado.name}</span></>}
         subtitle={content.subtitle}
         bullets={content.bullets}
@@ -150,6 +151,11 @@ const EstadoLanding = () => {
           </div>
         </div>
       </section>
+
+      <ServiceCards
+        title={`DTF por metro y personalización en ${estado.name}`}
+        subtitle={`Te enviamos DTF por metro de 59 cm a ${estado.name}, y personalizamos con estampado DTF o bordado las prendas que ya tienes.`}
+      />
 
       <Services />
 

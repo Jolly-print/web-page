@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Truck, BadgeCheck, MessagesSquare, Shirt } from 'lucide-react';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
+import ServiceCards from '../components/ServiceCards';
 import { HowItWorks, Services, Faq, CtaBand } from '../components/Sections';
 import { productsData } from '../data/products';
 import { estados } from '../data/estados';
@@ -39,7 +40,7 @@ const Landing = () => {
       <Hero
         badge="Personalización textil · Hecho en Monterrey"
         title={<>Tu diseño, en prendas que <span className="text-gradient">sí se notan</span></>}
-        subtitle="Playeras, sudaderas, gorras y uniformes personalizados con impresión DTF, bordado computarizado y sublimación. Arma tu pedido y cotiza en minutos."
+        subtitle="Playeras, sudaderas, gorras y uniformes personalizados con impresión DTF, bordado computarizado y sublimación. También vendemos DTF por metro y personalizamos tus propias prendas."
         bullets={['Cotización gratis', 'Envíos a todo México', 'Asesoría personalizada']}
         waMessage={`${QUOTE_INTRO} playeras personalizadas.`}
       />
@@ -75,6 +76,8 @@ const Landing = () => {
           </div>
         </div>
       </section>
+
+      <ServiceCards />
 
       <Services />
 

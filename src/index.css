@@ -197,6 +197,30 @@ button { border: none; background: none; cursor: pointer; }
   gap: 24px;
 }
 
+.qty {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.qty button { width: 40px; height: 46px; display: grid; place-items: center; }
+.qty button:hover { background: var(--bg-soft); }
+
+.qty input {
+  width: 56px;
+  height: 46px;
+  border: none;
+  text-align: center;
+  font-weight: 700;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.qty input::-webkit-outer-spin-button,
+.qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
 .center-cta { text-align: center; margin-top: 48px; }
 
 .app-container { display: flex; flex-direction: column; min-height: 100vh; }

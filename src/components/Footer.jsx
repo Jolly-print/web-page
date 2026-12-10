@@ -30,7 +30,10 @@ const Footer = () => (
         <div>
           <h4>Tienda</h4>
           <ul>
-            <li><Link to="/catalogo">Catálogo</Link></li>
+            <li><Link to="/catalogo">Prendas personalizadas</Link></li>
+            <li><Link to="/servicios#dtf-por-metro">DTF por metro</Link></li>
+            <li><Link to="/servicios#estampado-dtf-tu-prenda">Estampado en tu prenda</Link></li>
+            <li><Link to="/servicios#bordado-tu-prenda">Bordado en tu prenda</Link></li>
             <li><Link to="/carrito">Mi cotización</Link></li>
             <li><Link to="/#como-funciona">Cómo funciona</Link></li>
             <li><Link to="/#preguntas">Preguntas frecuentes</Link></li>

@@ -55,35 +55,9 @@
 
 .cart-item-tags .tag-technique { background: var(--pink-soft); color: var(--pink); }
 
-.qty {
-  display: flex;
-  align-items: center;
-  border: 1.5px solid var(--line);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-}
+.cart-item-unit { display: block; margin-top: 6px; font-size: 0.78rem; color: var(--muted); }
 
-.qty button {
-  width: 38px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-}
-
-.qty button:hover { background: var(--bg-soft); }
-
-.qty input {
-  width: 48px;
-  height: 40px;
-  border: none;
-  text-align: center;
-  font-weight: 700;
-  -moz-appearance: textfield;
-  appearance: textfield;
-}
-
-.qty input::-webkit-outer-spin-button,
-.qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.cart-empty-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
 
 .cart-remove {
   width: 40px;

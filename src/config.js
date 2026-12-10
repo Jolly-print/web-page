@@ -12,14 +12,25 @@ export const QUOTE_INTRO = 'Vi tu página en internet y quiero cotizar';
 export const whatsappUrl = (message) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 
+export const formatQty = (quantity, unit) =>
+  unit === 'm' ? `${quantity} ${quantity === 1 ? 'metro' : 'metros'}` : `${quantity} ${quantity === 1 ? 'pieza' : 'piezas'}`;
+
+export const cartTotals = (cart) => ({
+  piezas: cart.filter((i) => i.unit !== 'm').reduce((sum, i) => sum + i.quantity, 0),
+  metros: cart.filter((i) => i.unit === 'm').reduce((sum, i) => sum + i.quantity, 0),
+});
+
 export const buildCartMessage = (cart, estado) => {
-  const lines = [`${QUOTE_INTRO} los siguientes productos:`, ''];
+  const lines = [`${QUOTE_INTRO} lo siguiente:`, ''];
   cart.forEach((item, i) => {
-    lines.push(`${i + 1}. *${item.quantity}x ${item.name}*`);
-    lines.push(`   Talla: ${item.size} | Color: ${item.color} | Técnica: ${item.technique}`);
+    lines.push(`${i + 1}. *${item.name}* (${formatQty(item.quantity, item.unit)})`);
+    const opts = Object.entries(item.options).map(([k, v]) => `${k}: ${v}`).join(' | ');
+    if (opts) lines.push(`   ${opts}`);
   });
-  const total = cart.reduce((sum, item) => sum + item.quantity, 0);
-  lines.push('', `Total de piezas: ${total}`);
+  const { piezas, metros } = cartTotals(cart);
+  lines.push('');
+  if (piezas) lines.push(`Total de piezas: ${piezas}`);
+  if (metros) lines.push(`Total de DTF: ${formatQty(metros, 'm')}`);
   if (estado) lines.push(`Envío a: ${estado}`);
   lines.push(
     '',

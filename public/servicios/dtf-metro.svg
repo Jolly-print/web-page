@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" role="img" aria-label="Rollo de DTF de 59 cm de ancho">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1f33"/>
+      <stop offset="1" stop-color="#2b3150"/>
+    </linearGradient>
+    <linearGradient id="roll" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f6fb"/>
+      <stop offset="0.5" stop-color="#d9dde9"/>
+      <stop offset="1" stop-color="#aab1c5"/>
+    </linearGradient>
+    <linearGradient id="film" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef1f8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="warm" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb31f"/>
+      <stop offset="0.5" stop-color="#ff7a2f"/>
+      <stop offset="1" stop-color="#ef2f7a"/>
+    </linearGradient>
+    <linearGradient id="cool" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12b4e3"/>
+      <stop offset="1" stop-color="#4f7cff"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <circle cx="560" cy="90" r="160" fill="#12b4e3" opacity="0.12"/>
+  <circle cx="70" cy="590" r="180" fill="#ef2f7a" opacity="0.12"/>
+
+  <g filter="url(#shadow)">
+    <!-- film sheet -->
+    <rect x="150" y="150" width="340" height="400" rx="6" fill="url(#film)"/>
+    <!-- designs printed on the film -->
+    <circle cx="230" cy="240" r="52" fill="url(#warm)"/>
+    <path d="M230 205l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#fff"/>
+    <rect x="310" y="190" width="140" height="100" rx="18" fill="url(#cool)"/>
+    <text x="380" y="252" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="34" fill="#fff">JOLLY</text>
+    <path d="M190 340h120l-60 100z" fill="#ffcf3a"/>
+    <circle cx="250" cy="370" r="16" fill="#1b1f33"/>
+    <rect x="340" y="320" width="110" height="110" rx="55" fill="#ef2f7a"/>
+    <path d="M395 352c-14-20-46-8-38 16 6 18 38 36 38 36s32-18 38-36c8-24-24-36-38-16z" fill="#fff"/>
+    <text x="320" y="510" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="40" fill="#1b1f33" letter-spacing="2">TU DISEÑO</text>
+    <!-- roll at the top -->
+    <rect x="130" y="110" width="380" height="64" rx="32" fill="url(#roll)"/>
+    <ellipse cx="510" cy="142" rx="14" ry="32" fill="#8b93ab"/>
+    <ellipse cx="510" cy="142" rx="6" ry="14" fill="#1b1f33"/>
+  </g>
+
+  <!-- width dimension -->
+  <g stroke="#ffb31f" stroke-width="4" fill="#ffb31f">
+    <line x1="150" y1="80" x2="490" y2="80"/>
+    <line x1="150" y1="66" x2="150" y2="94"/>
+    <line x1="490" y1="66" x2="490" y2="94"/>
+  </g>
+  <rect x="262" y="58" width="116" height="44" rx="22" fill="#ffb31f"/>
+  <text x="320" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="24" fill="#1b1f33">59 cm</text>
+
+  <!-- length dimension -->
+  <g stroke="#12b4e3" stroke-width="4">
+    <line x1="540" y1="174" x2="540" y2="550"/>
+    <line x1="526" y1="174" x2="554" y2="174"/>
+    <line x1="526" y1="550" x2="554" y2="550"/>
+  </g>
+  <rect x="512" y="340" width="56" height="44" rx="22" fill="#12b4e3"/>
+  <text x="540" y="370" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#fff">1 m</text>
+</svg>
