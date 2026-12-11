@@ -39,3 +39,9 @@ export const buildCartMessage = (cart, estado) => {
   );
   return lines.join('\n');
 };
+
+// Tags to configure: the main tag plus the Ads account behind the conversion, so a GA4 tag still reports Ads conversions.
+export const googleTagIds = (tagId, adsConversion) => {
+  const adsId = adsConversion?.split('/')[0];
+  return [...new Set([tagId, adsId].filter(Boolean))];
+};
