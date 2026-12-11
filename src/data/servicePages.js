@@ -3,7 +3,7 @@ export const servicePages = [
   {
     slug: 'bordado-computarizado',
     nav: 'Bordado computarizado',
-    title: 'Bordado computarizado en Monterrey | Logos, gorras y uniformes | Jolly Print',
+    title: 'Bordados en Monterrey | Bordado computarizado de logos y gorras | Jolly Print',
     description:
       'Bordado computarizado de logos en polos, camisas, gorras, chamarras y uniformes en Monterrey. Ponchado de tu diseño, acabado premium y envíos a todo México. Cotiza por WhatsApp.',
     eyebrow: 'Bordado',

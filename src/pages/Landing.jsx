@@ -33,8 +33,8 @@ const Landing = () => {
     <div className="landing">
       <Hero
         badge="Personalización textil · Hecho en Monterrey"
-        title={<>Tu diseño, en prendas que <span className="text-gradient">sí se notan</span></>}
-        subtitle="Playeras, sudaderas, gorras y uniformes personalizados con impresión DTF, bordado computarizado y sublimación. También vendemos DTF por metro y personalizamos tus propias prendas."
+        title={<>Bordados, DTF, DTF UV y <span className="text-gradient">sublimación</span> en Monterrey</>}
+        subtitle="Tu diseño, en prendas que sí se notan. Playeras, sudaderas, gorras y uniformes personalizados con impresión DTF, bordado computarizado y sublimación. También vendemos DTF por metro y personalizamos tus propias prendas."
         bullets={['Cotización gratis', 'Envíos a todo México', 'Asesoría personalizada']}
         waMessage={`${QUOTE_INTRO} playeras personalizadas.`}
       />
