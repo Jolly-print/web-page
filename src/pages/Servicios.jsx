@@ -9,7 +9,7 @@ import './Servicios.css';
 const jumpIcons = [Ruler, Shirt, Sparkles];
 
 const faq = [
-  { q: '¿Qué medida tiene el DTF por metro?', a: 'El film mide 59 cm de ancho y lo vendemos por metro lineal. En un metro puedes acomodar varios diseños de distintos tamaños para aprovecharlo al máximo.' },
+  { q: '¿Qué medida tiene el DTF por metro?', a: 'El film mide 58 cm de ancho y lo vendemos por metro lineal. En un metro puedes acomodar varios diseños de distintos tamaños para aprovecharlo al máximo.' },
   { q: '¿En qué formato mando mi archivo?', a: 'De preferencia PNG con fondo transparente en buena resolución, o PDF / vectorial. Si no tienes tu archivo acomodado, te ayudamos a armar la hoja.' },
   { q: '¿Puedo llevar mis propias prendas?', a: 'Sí. Con los servicios "Estampado DTF en tu prenda" y "Bordado en tu prenda" tú pones las prendas y nosotros las personalizamos. Acordamos la entrega por WhatsApp.' },
   { q: '¿Qué es el ponchado o digitalización?', a: 'Es convertir tu logo en un archivo de puntadas para la máquina de bordar. Es un cobro único por diseño: si vuelves a bordar el mismo logo, ya no se cobra.' },
