@@ -122,23 +122,23 @@ export const servicePages = [
       { q: '¿El DTF se cuartea o se despega?', a: 'Bien aplicado y con los cuidados de lavado adecuados, el DTF es flexible y resistente. Te compartimos las recomendaciones para que tu prenda dure.' },
       { q: '¿Sirve en playeras negras o de color?', a: 'Sí. El DTF lleva una base de tinta blanca, por eso los colores se ven vivos incluso en prendas oscuras.' },
       { q: '¿Desde cuántas piezas puedo pedir?', a: 'Desde una pieza, porque el DTF no necesita pantallas ni moldes. En volumen el precio por pieza mejora.' },
-      { q: '¿Puedo comprar solo el DTF y plancharlo yo?', a: 'Sí, vendemos DTF por metro de 59 cm de ancho para que lo apliques en tu taller.' },
+      { q: '¿Puedo comprar solo el DTF y plancharlo yo?', a: 'Sí, vendemos DTF por metro de 58 cm de ancho para que lo apliques en tu taller.' },
     ],
     related: ['dtf-por-metro', 'sublimacion', 'gorras-personalizadas'],
   },
   {
     slug: 'dtf-por-metro',
     nav: 'DTF por metro',
-    title: 'DTF por metro 59 cm en Monterrey | Film DTF listo para planchar | Jolly Print',
+    title: 'DTF por metro 58 cm en Monterrey | Film DTF listo para planchar | Jolly Print',
     description:
-      'Venta de DTF por metro de 59 cm de ancho en Monterrey. Film DTF impreso listo para planchar en algodón, poliéster y mezclas. Te ayudamos a armar tu hoja. Envíos a todo México.',
+      'Venta de DTF por metro de 58 cm de ancho en Monterrey. Film DTF impreso listo para planchar en algodón, poliéster y mezclas. Te ayudamos a armar tu hoja. Envíos a todo México.',
     eyebrow: 'DTF por metro',
-    h1: ['DTF por metro de', '59 cm de ancho'],
+    h1: ['DTF por metro de', '58 cm de ancho'],
     intro:
-      'Vendemos film DTF impreso por metro lineal, con 59 cm de ancho, listo para que lo planches en tu taller o negocio. Ideal para emprendedores, talleres de personalización y marcas que estampan sus propias prendas.',
-    bullets: ['59 cm de ancho', 'Te ayudamos a armar tu hoja', 'Envíos a todo México'],
+      'Vendemos film DTF impreso por metro lineal, con 58 cm de ancho, listo para que lo planches en tu taller o negocio. Ideal para emprendedores, talleres de personalización y marcas que estampan sus propias prendas.',
+    bullets: ['58 cm de ancho', 'Te ayudamos a armar tu hoja', 'Envíos a todo México'],
     img: '/servicios/dtf-metro.svg',
-    imgAlt: 'Rollo de film DTF de 59 cm de ancho con varios diseños impresos',
+    imgAlt: 'Rollo de film DTF de 58 cm de ancho con varios diseños impresos',
     waTopic: 'DTF por metro',
     configurator: 'dtf-por-metro',
     configuratorFirst: true,
@@ -146,7 +146,7 @@ export const servicePages = [
       {
         h2: 'Aprovecha cada metro',
         p: [
-          'Un metro mide 59 × 100 cm, así que puedes acomodar varios diseños de distintos tamaños en la misma hoja: logos de pecho, diseños de espalda, mangas o etiquetas.',
+          'Un metro mide 58 × 100 cm, así que puedes acomodar varios diseños de distintos tamaños en la misma hoja: logos de pecho, diseños de espalda, mangas o etiquetas.',
           'Si no tienes tu hoja armada, mándanos tus diseños por separado y te ayudamos a acomodarlos para aprovechar el espacio.',
         ],
       },
@@ -172,7 +172,7 @@ export const servicePages = [
       },
     ],
     faq: [
-      { q: '¿Qué medida tiene el DTF por metro?', a: '59 cm de ancho por metro lineal. Puedes pedir varios metros en el mismo pedido.' },
+      { q: '¿Qué medida tiene el DTF por metro?', a: '58 cm de ancho por metro lineal. Puedes pedir varios metros en el mismo pedido.' },
       { q: '¿Manejan medidas especiales?', a: 'Pregúntanos por WhatsApp y te cotizamos la medida que necesites.' },
       { q: '¿Lo puedo aplicar con plancha doméstica?', a: 'Recomendamos plancha térmica para que la temperatura y la presión sean parejas en todo el diseño.' },
       { q: '¿En qué telas funciona?', a: 'Algodón, poliéster y mezclas, en prendas claras y oscuras.' },
