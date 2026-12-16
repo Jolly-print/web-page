@@ -1,15 +1,18 @@
+import { googleTagIds } from './config';
+
 // Set in Vercel → Settings → Environment Variables (inactive until present):
-//   VITE_GOOGLE_TAG_ID          e.g. AW-1234567890 or G-XXXXXXX
+//   VITE_GOOGLE_TAG_ID          e.g. G-XXXXXXX (GA4) or AW-1234567890
 //   VITE_GOOGLE_ADS_CONVERSION  e.g. AW-1234567890/AbCdEfGh (conversion "send_to")
 const TAG_ID = import.meta.env.VITE_GOOGLE_TAG_ID;
 const ADS_CONVERSION = import.meta.env.VITE_GOOGLE_ADS_CONVERSION;
 
 export const initAnalytics = () => {
-  if (!TAG_ID) return;
+  const ids = googleTagIds(TAG_ID, ADS_CONVERSION);
+  if (!ids.length) return;
 
   const script = document.createElement('script');
   script.async = true;
-  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(TAG_ID)}`;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ids[0])}`;
   document.head.appendChild(script);
 
   window.dataLayer = window.dataLayer || [];
@@ -17,7 +20,7 @@ export const initAnalytics = () => {
     window.dataLayer.push(arguments);
   };
   window.gtag('js', new Date());
-  window.gtag('config', TAG_ID);
+  ids.forEach((id) => window.gtag('config', id));
 
   // Every WhatsApp link on the site is a lead (cart checkout, floating button, CTAs).
   document.addEventListener(

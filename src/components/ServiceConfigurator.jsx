@@ -13,7 +13,7 @@ const ServiceConfigurator = ({ service, reverse }) => {
   const [qty, setQty] = useState(service.unit === 'm' ? 1 : 10);
   const [added, setAdded] = useState(false);
 
-  const options = service.unit === 'm' ? { Ancho: '59 cm', ...choices } : choices;
+  const options = service.unit === 'm' ? { Ancho: '58 cm', ...choices } : choices;
 
   const handleAdd = () => {
     addToCart({ id: service.id, name: service.cartName, img: service.img, unit: service.unit }, options, qty);

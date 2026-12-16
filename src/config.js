@@ -1,7 +1,7 @@
 export const BUSINESS = {
   name: 'Jolly Print',
-  whatsapp: '528119901732',
-  whatsappDisplay: '81 1990 1732',
+  whatsapp: '528123955473',
+  whatsappDisplay: '81 2395 5473',
   facebook: 'https://www.facebook.com/JollyPrintDTF',
   instagram: 'https://www.instagram.com/jolly_print/',
   address: ['C. Julian Villagran #469, Col. Centro', 'Monterrey, N.L., México. C.P. 64000'],
@@ -38,4 +38,10 @@ export const buildCartMessage = (cart, estado) => {
     'Quedo atento(a) a la cotización. ¡Gracias!'
   );
   return lines.join('\n');
+};
+
+// Tags to configure: the main tag plus the Ads account behind the conversion, so a GA4 tag still reports Ads conversions.
+export const googleTagIds = (tagId, adsConversion) => {
+  const adsId = adsConversion?.split('/')[0];
+  return [...new Set([tagId, adsId].filter(Boolean))];
 };

@@ -7,9 +7,9 @@ import { BUSINESS } from './config';
 export const SITE_URL = 'https://jollyprint.com.mx';
 
 const DEFAULT = {
-  title: 'Jolly Print | Playeras personalizadas en todo México',
+  title: 'Bordados, DTF, DTF UV y sublimación en Monterrey | Jolly Print',
   description:
-    'Personaliza playeras, sudaderas, gorras y uniformes con DTF, bordado y sublimación. DTF por metro de 59 cm. Cotiza gratis por WhatsApp. Envíos a los 32 estados de México.',
+    'Bordados, impresión DTF, DTF UV y sublimación en playeras, gorras, sudaderas y uniformes. DTF por metro de 58 cm en Monterrey. Cotiza gratis por WhatsApp. Envíos a todo México.',
 };
 
 const STATIC = {
@@ -20,7 +20,7 @@ const STATIC = {
   },
   '/servicios': {
     title: 'DTF por metro, estampado y bordado en tu prenda | Jolly Print',
-    description: 'Venta de DTF por metro de 59 cm de ancho y personalización de tus propias prendas con estampado DTF o bordado. Cotiza por WhatsApp, envíos a todo México.',
+    description: 'Venta de DTF por metro de 58 cm de ancho y personalización de tus propias prendas con estampado DTF o bordado. Cotiza por WhatsApp, envíos a todo México.',
   },
   '/estados': {
     title: 'Playeras personalizadas en los 32 estados de México | Jolly Print',
@@ -47,8 +47,10 @@ const estadoMeta = (estado) => {
   const isLocal = estado.slug === 'nuevo-leon';
   const near = isLocal ? 'Recolección en Monterrey' : `Envíos a ${estado.cities.slice(0, 3).join(', ')}`;
   return {
+    // shortcut: 31 of 32 state pages are near-duplicates, so only the local one is indexed; index each once it has unique content.
+    noindex: !isLocal,
     title: `Playeras personalizadas en ${estado.name} | Jolly Print`,
-    description: `Playeras, sudaderas, gorras y uniformes personalizados con DTF, bordado y sublimación en ${estado.name}. DTF por metro de 59 cm. ${near} y todo el estado. Cotiza gratis por WhatsApp.`,
+    description: `Playeras, sudaderas, gorras y uniformes personalizados con DTF, bordado y sublimación en ${estado.name}. DTF por metro de 58 cm. ${near} y todo el estado. Cotiza gratis por WhatsApp.`,
   };
 };
 
@@ -137,7 +139,6 @@ export const PRERENDER_PATHS = [
   ...estados.map((e) => `/estados/${e.slug}`),
 ];
 
-export const SITEMAP_PATHS = PRERENDER_PATHS.filter((p) => !STATIC[p]?.noindex);
 
 const localBusinessJsonLd = () => ({
   '@context': 'https://schema.org',
@@ -159,3 +160,6 @@ const localBusinessJsonLd = () => ({
   areaServed: { '@type': 'Country', name: 'México' },
   sameAs: [BUSINESS.facebook, BUSINESS.instagram],
 });
+
+// Last: routeMeta relies on helpers defined above.
+export const SITEMAP_PATHS = PRERENDER_PATHS.filter((p) => !routeMeta(p).noindex);
