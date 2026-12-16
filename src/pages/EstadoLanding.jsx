@@ -149,7 +149,7 @@ const EstadoLanding = () => {
 
       <ServiceCards
         title={`DTF por metro y personalización en ${estado.name}`}
-        subtitle={`Te enviamos DTF por metro de 59 cm a ${estado.name}, y personalizamos con estampado DTF o bordado las prendas que ya tienes.`}
+        subtitle={`Te enviamos DTF por metro de 58 cm a ${estado.name}, y personalizamos con estampado DTF o bordado las prendas que ya tienes.`}
       />
 
       <Services />
