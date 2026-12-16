@@ -87,7 +87,7 @@ export const guias = [
       },
       {
         h2: '5. Si armas tu propia hoja de DTF por metro',
-        list: ['El ancho útil es de 59 cm.', 'Deja alrededor de 1 cm entre diseños para poder recortarlos.', 'Acomoda diseños grandes y chicos juntos para aprovechar el metro.'],
+        list: ['El ancho útil es de 58 cm.', 'Deja alrededor de 1 cm entre diseños para poder recortarlos.', 'Acomoda diseños grandes y chicos juntos para aprovechar el metro.'],
         link: 'dtf-por-metro',
       },
       {
