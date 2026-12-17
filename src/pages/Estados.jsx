@@ -37,7 +37,7 @@ const Estados = () => {
       <section className="section estados-list">
         <div className="container">
           {visible.length === 0 && (
-            <p className="estados-empty">No encontramos "{query}". Igual enviamos a toda la República: <Link to="/catalogo">arma tu cotización</Link>.</p>
+            <p className="estados-empty">No encontramos "{query}". Igual enviamos a toda la República: <Link to="/catalogo">arma tu carrito</Link>.</p>
           )}
           {REGIONES.map((region) => {
             const list = visible.filter((e) => e.region === region);

@@ -45,7 +45,7 @@ const Navbar = () => {
           </div>
 
           <div className="navbar-actions">
-            <Link to="/carrito" className="cart-link" aria-label={`Mi cotización, ${cartCount} artículos`}>
+            <Link to="/carrito" className="cart-link" aria-label={`Carrito, ${cartCount} artículos`}>
               <ShoppingBag size={22} />
               {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
             </Link>

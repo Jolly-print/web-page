@@ -43,7 +43,7 @@ export const buildCartMessage = (cart, estado) => {
   lines.push(
     '',
     'Entiendo que la personalización lleva un cobro único de digitalización / ponchado del diseño.',
-    'Quedo atento(a) a la cotización. ¡Gracias!'
+    'Quedo atento(a) al precio. ¡Gracias!'
   );
   return lines.join('\n');
 };

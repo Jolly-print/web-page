@@ -262,7 +262,7 @@ export const servicePages = [
         list: [
           'Nos mandas tu logo y la lista de tallas por persona',
           'Hacemos el ponchado o preparamos el archivo de impresión',
-          'Te enviamos la cotización y la fecha de entrega',
+          'Te enviamos el precio y la fecha de entrega',
           'En reposiciones usamos el mismo diseño: sin volver a pagar el ponchado',
         ],
       },
@@ -272,7 +272,7 @@ export const servicePages = [
       },
     ],
     faq: [
-      { q: '¿Puedo pedir distintas tallas en el mismo pedido?', a: 'Sí. Mándanos la lista de tallas y colores por persona y lo incluimos en la cotización.' },
+      { q: '¿Puedo pedir distintas tallas en el mismo pedido?', a: 'Sí. Mándanos la lista de tallas y colores por persona y lo incluimos en el precio.' },
       { q: '¿Si después necesito más uniformes?', a: 'Reutilizamos el mismo ponchado o archivo, así tus nuevas piezas salen iguales y no vuelves a pagar la digitalización.' },
       { q: '¿Pueden usar las prendas que ya tengo?', a: 'Sí, también bordamos o estampamos las prendas que tú nos traes.' },
     ],

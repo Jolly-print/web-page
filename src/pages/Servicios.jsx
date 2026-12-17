@@ -23,7 +23,7 @@ const Servicios = () => {
         <div className="container">
           <span className="eyebrow">Servicios</span>
           <h1>DTF por metro y personalización de tus prendas</h1>
-          <p>¿Tienes tu propio taller, o ya compraste tus prendas? Elige el servicio, configura y agrégalo a tu cotización.</p>
+          <p>¿Tienes tu propio taller, o ya compraste tus prendas? Elige el servicio, configura y agrégalo al carrito.</p>
           <nav className="servicios-jump" aria-label="Servicios">
             {SERVICES.map((s, i) => {
               const Icon = jumpIcons[i];
@@ -50,7 +50,7 @@ const Servicios = () => {
 
       <CtaBand
         title="¿Tienes un pedido especial?"
-        text="Cuéntanos qué necesitas y te armamos una cotización a la medida."
+        text="Cuéntanos qué necesitas y te damos el precio."
         message={`${QUOTE_INTRO} DTF por metro.`}
       />
     </div>

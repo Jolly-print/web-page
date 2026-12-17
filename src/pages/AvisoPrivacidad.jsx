@@ -21,7 +21,7 @@ const AvisoPrivacidad = () => (
     <p>No recabamos datos personales sensibles ni datos financieros a través de este sitio.</p>
 
     <h2>Para qué usamos tus datos</h2>
-    <p><strong>Finalidades necesarias:</strong> elaborar tu cotización, producir y entregar tu pedido, y comunicarnos contigo sobre él.</p>
+    <p><strong>Finalidades necesarias:</strong> calcular el precio de tu pedido, producir y entregar tu pedido, y comunicarnos contigo sobre él.</p>
     <p>
       <strong>Finalidades secundarias:</strong> medir el desempeño del sitio y de nuestra publicidad, y enviarte promociones.
       Puedes pedirnos en cualquier momento que no usemos tus datos para estas finalidades; esto no afecta tu pedido.
@@ -35,7 +35,7 @@ const AvisoPrivacidad = () => (
 
     <h2>Almacenamiento en tu navegador</h2>
     <p>
-      Tu carrito de cotización se guarda en tu propio navegador (almacenamiento local) para que no se pierda al
+      Tu carrito se guarda en tu propio navegador (almacenamiento local) para que no se pierda al
       recargar la página. Las herramientas de Google pueden usar cookies; puedes borrarlas o bloquearlas desde la
       configuración de tu navegador.
     </p>

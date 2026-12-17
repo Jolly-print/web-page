@@ -94,9 +94,9 @@ const ProductCard = ({ product, plegada = false }) => {
 
         <div className="product-actions">
           <button className={`btn ${added ? 'btn-outline' : 'btn-dark'} btn-block`} onClick={handleAdd}>
-            {added ? <><Check size={18} /> Agregado</> : <><Plus size={18} /> Agregar a cotización</>}
+            {added ? <><Check size={18} /> Agregado</> : <><Plus size={18} /> Agregar al carrito</>}
           </button>
-          {added && <Link to="/carrito" className="product-go-cart">Ver mi cotización</Link>}
+          {added && <Link to="/carrito" className="product-go-cart">Ver carrito</Link>}
         </div>
         </>}
       </div>

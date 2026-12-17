@@ -42,7 +42,7 @@ const Footer = () => (
           <ul>
             <li><Link to="/catalogo">Prendas personalizadas</Link></li>
             <li><Link to="/servicios">Cotizar servicios en línea</Link></li>
-            <li><Link to="/carrito">Mi cotización</Link></li>
+            <li><Link to="/carrito">Carrito</Link></li>
             <li><Link to="/guias">Guías</Link></li>
             <li><Link to="/#preguntas">Preguntas frecuentes</Link></li>
           </ul>

@@ -18,7 +18,7 @@ const Cart = () => {
       <div className="cart container">
         <div className="cart-empty">
           <div className="cart-empty-icon"><ShoppingBag size={40} /></div>
-          <h1>Tu cotización está vacía</h1>
+          <h1>Tu carrito está vacío</h1>
           <p>Agrega prendas, DTF por metro o personalización para tus propias prendas, y te enviamos el precio por WhatsApp.</p>
           <div className="cart-empty-actions">
             <Link to="/catalogo" className="btn btn-primary btn-lg">Ver prendas</Link>
@@ -32,7 +32,7 @@ const Cart = () => {
   return (
     <div className="cart container">
       <Link to="/catalogo" className="cart-back"><ArrowLeft size={18} /> Seguir agregando prendas</Link>
-      <h1 className="cart-title">Mi cotización</h1>
+      <h1 className="cart-title">Carrito</h1>
 
       <div className="cart-layout">
         <ul className="cart-items">
@@ -99,7 +99,7 @@ const Cart = () => {
           <div className="summary-alert">
             <AlertCircle size={18} />
             <p>
-              Toda personalización (DTF, bordado o sublimación) lleva un <strong>cobro único de digitalización / ponchado</strong> de tu diseño, incluido en la cotización.
+              Toda personalización (DTF, bordado o sublimación) lleva un <strong>cobro único de digitalización / ponchado</strong> de tu diseño, incluido en el precio que te damos.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ const Cart = () => {
             rel="noreferrer"
             className="btn btn-primary btn-lg btn-block"
           >
-            Enviar cotización por WhatsApp
+            Enviar carrito por WhatsApp
           </a>
           <p className="summary-hint">Se abrirá WhatsApp con tu pedido listo para enviar.</p>
 

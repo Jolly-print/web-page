@@ -27,8 +27,8 @@ const buildContent = (estado) => {
       ? `Personalizamos desde el Centro de Monterrey para todo ${name}: ${cityList}. Recoge en nuestro punto o recíbelo en tu domicilio.`
       : `Personalizamos tus prendas en Monterrey y las enviamos por paquetería a ${cityList} y cualquier municipio de ${name}.`,
     bullets: isLocal
-      ? ['Recolección en Monterrey', 'Cotización gratis', 'DTF · Bordado · Sublimación']
-      : [`Envíos a todo ${name}`, 'Cotización gratis', 'DTF · Bordado · Sublimación'],
+      ? ['Recolección en Monterrey', 'Precio por WhatsApp', 'DTF · Bordado · Sublimación']
+      : [`Envíos a todo ${name}`, 'Precio por WhatsApp', 'DTF · Bordado · Sublimación'],
     waMessage: `${QUOTE_INTRO} playeras personalizadas para ${name}.`,
     useCases: [
       { title: 'Uniformes para empresas', text: `Polos, camisas y chalecos bordados para negocios de ${mainCity} y todo ${name}.` },
@@ -43,11 +43,11 @@ const buildContent = (estado) => {
         q: `¿Hacen envíos a ${name}?`,
         a: isLocal
           ? `Sí. Puedes recoger tu pedido en nuestro punto en el Centro de Monterrey o pedir envío a cualquier municipio de ${name}.`
-          : `Sí. Enviamos por paquetería a ${capital} y a cualquier municipio de ${name}. El costo y tiempo de envío se incluyen en tu cotización.`,
+          : `Sí. Enviamos por paquetería a ${capital} y a cualquier municipio de ${name}. Junto con el precio te decimos el costo y el tiempo de envío.`,
       },
       {
         q: `¿Cómo cotizo desde ${mainCity}?`,
-        a: 'Agrega las prendas al carrito con su talla, color y técnica, selecciona tu estado y da clic en "Enviar cotización por WhatsApp". Te respondemos con el precio final.',
+        a: 'Agrega las prendas al carrito con su talla, color y técnica, selecciona tu estado y da clic en "Enviar carrito por WhatsApp". Te respondemos con el precio final.',
       },
       {
         q: '¿Puedo pedir pocas piezas?',
@@ -59,7 +59,7 @@ const buildContent = (estado) => {
       },
       {
         q: '¿Hay cobros adicionales?',
-        a: 'La personalización lleva un cobro único de digitalización o ponchado de tu diseño. Se incluye desde la cotización. Los precios no incluyen IVA.',
+        a: 'La personalización lleva un cobro único de digitalización o ponchado de tu diseño. Va incluido en el precio que te damos. Los precios no incluyen IVA.',
       },
     ],
   };
@@ -115,7 +115,7 @@ const EstadoLanding = () => {
           <div className="section-head">
             <span className="eyebrow">Catálogo</span>
             <h2 className="section-title">Lo más pedido en {estado.name}</h2>
-            <p className="section-subtitle">Elige color, talla y técnica y agrégalo a tu cotización.</p>
+            <p className="section-subtitle">Elige color, talla y técnica y agrégalo al carrito.</p>
           </div>
           <div className="products-grid">
             {productsData.slice(0, 8).map((p) => <ProductCard key={p.id} product={p} />)}
@@ -174,7 +174,7 @@ const EstadoLanding = () => {
 
       <CtaBand
         title={`Personaliza tus prendas en ${estado.name}`}
-        text="Arma tu pedido en minutos y recibe tu cotización personalizada por WhatsApp."
+        text="Arma tu pedido en minutos y recibe el precio por WhatsApp."
         message={content.waMessage}
       />
     </div>

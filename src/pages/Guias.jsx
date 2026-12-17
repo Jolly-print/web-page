@@ -31,7 +31,7 @@ const Guias = () => (
       </div>
     </section>
 
-    <CtaBand title="¿Ya sabes qué necesitas?" text="Arma tu pedido y recibe tu cotización personalizada por WhatsApp." />
+    <CtaBand title="¿Ya sabes qué necesitas?" text="Arma tu pedido y recibe el precio por WhatsApp." />
   </div>
 );
 

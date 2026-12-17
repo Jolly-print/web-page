@@ -76,7 +76,7 @@ const ServiceConfigurator = ({ service, reverse }) => {
             {added ? <><Check size={18} /> Agregado</> : <><Plus size={18} /> Agregar {formatQty(qty, service.unit)}</>}
           </button>
         </div>
-        {added && <Link to="/carrito" className="svc-go-cart">Ver mi cotización</Link>}
+        {added && <Link to="/carrito" className="svc-go-cart">Ver carrito</Link>}
 
         <p className="svc-note"><Info size={16} /> {service.note}</p>
       </div>

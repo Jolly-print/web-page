@@ -19,7 +19,7 @@ const Catalog = () => {
         <div className="container">
           <span className="eyebrow">Catálogo</span>
           <h1>Elige tus prendas</h1>
-          <p>Configura color, talla y técnica en cada producto y agrégalo a tu cotización. Al final la enviamos por WhatsApp.</p>
+          <p>Configura color, talla y técnica en cada producto y agrégalo al carrito. Al final lo envías por WhatsApp.</p>
         </div>
       </header>
 

@@ -16,7 +16,7 @@ export const HowItWorks = ({ title = 'Cómo se pide', children }) => (
     <div className="container steps-wrap">
       <div>
         <h2 className="section-title">{title}</h2>
-        <p className="section-subtitle">No pagas en línea: armas tu cotización y te atendemos por WhatsApp.</p>
+        <p className="section-subtitle">No pagas en línea: armas tu carrito y te atendemos por WhatsApp.</p>
         {children}
       </div>
       <ol className="steps">
@@ -114,7 +114,7 @@ export const CtaBand = ({ title, text, message }) => (
         </div>
         <div className="cta-actions">
           <Link to="/catalogo" className="btn btn-lg cta-light">
-            Armar mi cotización
+            Armar mi carrito
           </Link>
           <a href={whatsappUrl(message || `${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-lg btn-primary">
             <MessageCircle size={18} /> Escríbenos

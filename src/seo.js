@@ -16,7 +16,7 @@ const STATIC = {
   '/': DEFAULT,
   '/catalogo': {
     title: 'Catálogo de prendas personalizables | Jolly Print',
-    description: 'Playeras, sudaderas, gorras, camisas y uniformes listos para personalizar con DTF, bordado o sublimación. Arma tu cotización y envíala por WhatsApp.',
+    description: 'Playeras, sudaderas, gorras, camisas y uniformes listos para personalizar con DTF, bordado o sublimación. Arma tu carrito y envíalo por WhatsApp.',
   },
   '/servicios': {
     title: 'DTF por metro, estampado y bordado en tu prenda | Jolly Print',
@@ -27,8 +27,8 @@ const STATIC = {
     description: 'Personalizamos playeras, sudaderas, gorras y uniformes con envío a los 32 estados de México. Encuentra tu estado y cotiza por WhatsApp.',
   },
   '/carrito': {
-    title: 'Mi cotización | Jolly Print',
-    description: 'Revisa tus prendas y servicios y envía tu cotización por WhatsApp.',
+    title: 'Carrito | Jolly Print',
+    description: 'Revisa tus prendas y servicios y envía tu carrito por WhatsApp.',
     noindex: true,
   },
   '/guias': {
