@@ -6,6 +6,7 @@ import { WhatsAppFloat } from './components/Sections';
 import Landing from './pages/Landing';
 import Catalog from './pages/Catalog';
 import Cart from './pages/Cart';
+import Pedido from './pages/Pedido';
 import Servicios from './pages/Servicios';
 import Estados from './pages/Estados';
 import EstadoLanding from './pages/EstadoLanding';
@@ -36,6 +37,7 @@ function App() {
             <Route path="/catalogo" element={<Catalog />} />
             <Route path="/servicios" element={<Servicios />} />
             <Route path="/carrito" element={<Cart />} />
+            <Route path="/pedido" element={<Pedido />} />
             <Route path="/estados" element={<Estados />} />
             <Route path="/estados/:slug" element={<EstadoLanding />} />
             <Route path="/aviso-de-privacidad" element={<AvisoPrivacidad />} />

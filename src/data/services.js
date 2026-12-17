@@ -1,3 +1,5 @@
+import { ARCHIVO_LISTO } from '../utils/pago.js';
+
 export const SERVICES = [
   {
     id: 'dtf-por-metro',
@@ -17,7 +19,7 @@ export const SERVICES = [
       'Para algodón, poliéster y mezclas',
     ],
     fields: [
-      { label: 'Archivo', options: ['Ya tengo mi archivo listo', 'Necesito que acomoden mis diseños'] },
+      { label: 'Archivo', options: [ARCHIVO_LISTO, 'Necesito que acomoden mis diseños'] },
     ],
     note: 'Te pedimos tu archivo por WhatsApp. Si no lo tienes acomodado, te ayudamos a armar tu hoja para aprovechar el metro.',
   },

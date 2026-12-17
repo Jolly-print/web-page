@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, AlertCircle, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { buildCartMessage, cartTotals, formatQty, whatsappUrl } from '../config';
+import PagarEnLinea from '../components/PagarEnLinea';
+import { sePuedePagar } from '../utils/pago';
 import { estados } from '../data/estados';
 import './Cart.css';
 
@@ -10,6 +12,8 @@ const Cart = () => {
   const { cart, removeFromCart, updateQuantity, estado, setEstado } = useCart();
   const totals = cartTotals(cart);
   const [showPreview, setShowPreview] = useState(false);
+
+  const pagable = sePuedePagar(cart, estado);
 
   const message = buildCartMessage(cart, estado);
 
@@ -89,25 +93,25 @@ const Cart = () => {
           )}
 
           <label className="summary-field">
-            <span>Estado de envío (opcional)</span>
+            <span>Entrega</span>
             <select value={estado} onChange={(e) => setEstado(e.target.value)}>
-              <option value="">Selecciona tu estado</option>
-              {estados.map((e) => <option key={e.slug} value={e.name}>{e.name}</option>)}
+              <option value="">Recoger en el taller, Monterrey</option>
+              {estados.map((e) => <option key={e.slug} value={e.name}>Envío a {e.name}</option>)}
             </select>
           </label>
 
-          <div className="summary-alert">
+          {pagable ? <PagarEnLinea metros={totals.metros} /> : <div className="summary-alert">
             <AlertCircle size={18} />
             <p>
               Toda personalización (DTF, bordado o sublimación) lleva un <strong>cobro único de digitalización / ponchado</strong> de tu diseño, incluido en el precio que te damos.
             </p>
-          </div>
+          </div>}
 
           <a
             href={whatsappUrl(message)}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-primary btn-lg btn-block"
+            className={`btn ${pagable ? 'btn-outline' : 'btn-primary'} btn-lg btn-block`}
           >
             Enviar carrito por WhatsApp
           </a>

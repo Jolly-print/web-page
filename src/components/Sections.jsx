@@ -16,7 +16,7 @@ export const HowItWorks = ({ title = 'Cómo se pide', children }) => (
     <div className="container steps-wrap">
       <div>
         <h2 className="section-title">{title}</h2>
-        <p className="section-subtitle">No pagas en línea: armas tu carrito y te atendemos por WhatsApp.</p>
+        <p className="section-subtitle">El DTF por metro lo puedes pagar en línea. Lo demás lo agregas al carrito y te damos el precio por WhatsApp.</p>
         {children}
       </div>
       <ol className="steps">

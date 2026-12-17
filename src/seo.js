@@ -31,6 +31,11 @@ const STATIC = {
     description: 'Revisa tus prendas y servicios y envía tu carrito por WhatsApp.',
     noindex: true,
   },
+  '/pedido': {
+    title: 'Tu pedido | Jolly Print',
+    description: 'Estado del pago de tu pedido de DTF por metro.',
+    noindex: true,
+  },
   '/guias': {
     title: 'Guías de personalización textil: DTF, bordado y sublimación | Jolly Print',
     description: 'Aprende a elegir entre DTF, sublimación, serigrafía y bordado, a preparar tus archivos para impresión y a cuidar tus prendas personalizadas.',

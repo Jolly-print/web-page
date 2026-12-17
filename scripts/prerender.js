@@ -62,7 +62,7 @@ ${SITEMAP_PATHS.map((p) => `  <url><loc>${absolute(p)}</loc><lastmod>${today}</l
 </urlset>
 `;
 await writeFile(join(dist, 'sitemap.xml'), sitemap);
-await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /carrito\n\nSitemap: ${absolute('/sitemap.xml')}\n`);
+await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /carrito\nDisallow: /pedido\nDisallow: /api/\n\nSitemap: ${absolute('/sitemap.xml')}\n`);
 
 await rm(ssrDir, { recursive: true, force: true });
 console.log(`Prerendered ${PRERENDER_PATHS.length} pages + 404, sitemap.xml (${SITEMAP_PATHS.length} URLs), robots.txt`);

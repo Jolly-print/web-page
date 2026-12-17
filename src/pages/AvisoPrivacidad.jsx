@@ -18,7 +18,7 @@ const AvisoPrivacidad = () => (
       <li>Los que nos compartes por WhatsApp para cotizar o hacer un pedido: nombre, teléfono, dirección de envío y los diseños o logotipos que nos envías.</li>
       <li>Datos de navegación de este sitio, como páginas visitadas y clics, mediante herramientas de medición de Google (Google Analytics / Google Ads), cuando están activas.</li>
     </ul>
-    <p>No recabamos datos personales sensibles ni datos financieros a través de este sitio.</p>
+    <p>No recabamos datos personales sensibles ni datos financieros a través de este sitio. Si pagas en línea, los datos de tu tarjeta los capturas en Mercado Pago y nosotros no los vemos; solo recibimos la confirmación de tu pago y tus datos de contacto.</p>
 
     <h2>Para qué usamos tus datos</h2>
     <p><strong>Finalidades necesarias:</strong> calcular el precio de tu pedido, producir y entregar tu pedido, y comunicarnos contigo sobre él.</p>
@@ -29,7 +29,7 @@ const AvisoPrivacidad = () => (
 
     <h2>Con quién los compartimos</h2>
     <p>
-      Solo con empresas de paquetería cuando necesitas envío, y con los proveedores de las herramientas de medición
+      Solo con empresas de paquetería cuando necesitas envío, con Mercado Pago cuando pagas en línea, y con los proveedores de las herramientas de medición
       mencionadas. No vendemos ni rentamos tus datos.
     </p>
 

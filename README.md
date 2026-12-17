@@ -2,7 +2,7 @@
 
 Sitio web de catálogo para Jolly Print, un taller de personalización textil (impresión DTF, bordado computarizado y sublimación) ubicado en Monterrey, N.L., México.
 
-Los usuarios exploran el catálogo, configuran talla / técnica / color por prenda, arman una "cotización" en el carrito y la envían por WhatsApp para recibir un precio final — no hay checkout ni pagos en línea, ya que los costos de personalización varían por diseño y cantidad.
+Los usuarios exploran el catálogo, configuran talla / técnica / color por prenda, arman una "cotización" en el carrito y la envían por WhatsApp para recibir un precio final. El DTF por metro (archivo listo, recogido en el taller) también se paga en línea con Mercado Pago: `api/pagar.js` crea el cobro con `MP_ACCESS_TOKEN` (variable de entorno en Vercel, nunca `VITE_`) y el cliente regresa a `/pedido`. Lo demás se cotiza, porque la personalización varía por diseño y cantidad.
 
 ## Stack
 
