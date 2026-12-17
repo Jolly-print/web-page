@@ -4,10 +4,8 @@
   gap: 48px;
   align-items: center;
   padding: 32px;
-  border-radius: var(--radius-xl);
   background: #fff;
   border: 1px solid var(--line);
-  box-shadow: var(--shadow-sm);
 }
 
 .svc + .svc { margin-top: 32px; }
@@ -15,28 +13,19 @@
 .svc.is-reverse .svc-media { order: 2; }
 
 .svc-media {
-  border-radius: var(--radius-lg);
   overflow: hidden;
   aspect-ratio: 1;
-  box-shadow: var(--shadow-md);
 }
 
 .svc-media img { width: 100%; height: 100%; object-fit: cover; }
 
 .svc-tagline {
   display: inline-block;
-  padding: 6px 12px;
-  border-radius: var(--radius-full);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
+  color: var(--muted);
   margin-bottom: 12px;
 }
 
-.tone-cyan .svc-tagline { background: var(--cyan-soft); color: #0a8db3; }
-.tone-orange .svc-tagline { background: var(--orange-soft); color: #d46500; }
-.tone-pink .svc-tagline { background: var(--pink-soft); color: var(--pink); }
 
 .svc h2 { font-size: clamp(1.9rem, 3.4vw, 2.5rem); margin-bottom: 10px; }
 .svc-short { color: var(--ink-soft); font-size: 1.05rem; margin-bottom: 18px; }
@@ -64,8 +53,8 @@
   width: 20px;
   height: 20px;
   padding: 3px;
-  border-radius: 50%;
-  background: var(--whatsapp);
+  border-radius: var(--radius);
+  background: var(--ink);
   color: #fff;
 }
 
@@ -83,12 +72,11 @@
 
 .svc-option {
   padding: 9px 14px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   border: 1.5px solid var(--line);
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--ink-soft);
-  transition: all 0.15s var(--ease);
 }
 
 .svc-option:hover { border-color: var(--ink-soft); }
@@ -110,7 +98,7 @@
   margin-top: 10px;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--pink);
+  color: var(--ink);
 }
 
 .svc-note {
@@ -118,7 +106,6 @@
   gap: 8px;
   margin-top: 18px;
   padding: 12px 14px;
-  border-radius: var(--radius-md);
   background: var(--bg-soft);
   font-size: 0.86rem;
   color: var(--ink-soft);

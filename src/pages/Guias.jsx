@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Clock } from 'lucide-react';
+import { Clock } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import { CtaBand } from '../components/Sections';
 import { guias } from '../data/guias';
@@ -11,7 +11,7 @@ const Guias = () => (
       <div className="container">
         <Breadcrumbs items={[{ label: 'Inicio', to: '/' }, { label: 'Guías' }]} />
         <span className="eyebrow">Aprende</span>
-        <h1>Guías de <span className="text-gradient">personalización textil</span></h1>
+        <h1>Guías de personalización textil</h1>
         <p>Todo lo que necesitas saber antes de mandar a estampar o bordar tus prendas.</p>
       </div>
     </header>
@@ -24,7 +24,7 @@ const Guias = () => (
               <span className="guia-time"><Clock size={14} /> {g.readMinutes} min de lectura</span>
               <h2>{g.h1}</h2>
               <p>{g.summary}</p>
-              <span className="guia-more">Leer guía <ArrowRight size={16} /></span>
+              <span className="guia-more">Leer guía</span>
             </Link>
           ))}
         </div>

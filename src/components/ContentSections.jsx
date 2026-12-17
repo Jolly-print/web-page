@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { findServicePage } from '../data/servicePages';
 import { findGuia } from '../data/guias';
 import './ContentSections.css';
@@ -37,7 +37,7 @@ const ContentSections = ({ sections }) => (
           )}
           {s.catalog && (
             <Link className="prose-link" to={typeof s.catalog === 'string' ? `/catalogo?categoria=${s.catalog}` : '/catalogo'}>
-              Ver modelos en el catálogo <ArrowRight size={16} />
+              Ver modelos en el catálogo
             </Link>
           )}
           {guide && (
@@ -47,7 +47,7 @@ const ContentSections = ({ sections }) => (
           )}
           {service && (
             <Link className="prose-link" to={`/${service.slug}`}>
-              Conoce nuestro servicio de {lowerFirst(service.nav)} <ArrowRight size={16} />
+              Conoce nuestro servicio de {lowerFirst(service.nav)}
             </Link>
           )}
         </section>

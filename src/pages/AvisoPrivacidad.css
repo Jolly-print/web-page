@@ -4,10 +4,10 @@
   padding-bottom: 96px;
 }
 
-.aviso h1 { font-size: clamp(2.2rem, 4.5vw, 3rem); margin-bottom: 8px; }
+.aviso h1 { font-size: clamp(1.8rem, 4vw, 3.2rem); margin-bottom: 8px; }
 .aviso-date { color: var(--muted); margin-bottom: 32px; }
-.aviso h2 { font-size: 1.35rem; margin: 32px 0 10px; letter-spacing: -0.01em; }
+.aviso h2 { font-size: 1.35rem; margin: 32px 0 10px; }
 .aviso p, .aviso li { color: var(--ink-soft); }
 .aviso p + p { margin-top: 10px; }
 .aviso ul { padding-left: 20px; display: grid; gap: 8px; }
-.aviso a { color: var(--pink); font-weight: 700; }
+.aviso a { color: var(--ink); font-weight: 700; }

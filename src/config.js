@@ -1,10 +1,12 @@
+import { formatMetros } from './utils/film.js';
+
 export const BUSINESS = {
   name: 'Jolly Print',
   whatsapp: '528123955473',
   whatsappDisplay: '81 2395 5473',
   facebook: 'https://www.facebook.com/JollyPrintDTF',
   instagram: 'https://www.instagram.com/jolly_print/',
-  address: ['C. Julian Villagran #469, Col. Centro', 'Monterrey, N.L., México. C.P. 64000'],
+  address: ['Julián Villagrán 469, Col. Centro', 'Monterrey, N.L., México. C.P. 64000'],
 };
 
 export const QUOTE_INTRO = 'Vi tu página en internet y quiero cotizar';
@@ -39,6 +41,17 @@ export const buildCartMessage = (cart, estado) => {
   );
   return lines.join('\n');
 };
+
+export const filmMessage = ({ ancho, alto, piezas }, metros) =>
+  [
+    `${QUOTE_INTRO} DTF por metro:`,
+    '',
+    `Medida: ${ancho} × ${alto} cm`,
+    `Cantidad: ${formatQty(piezas, 'pzas')}`,
+    `Film de 58 cm: ${formatMetros(metros)} (estimado)`,
+    '',
+    'Adjunto mi archivo en este chat.',
+  ].join('\n');
 
 // Tags to configure: the main tag plus the Ads account behind the conversion, so a GA4 tag still reports Ads conversions.
 export const googleTagIds = (tagId, adsConversion) => {

@@ -1,163 +1,167 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MapPin, Truck, BadgeCheck, MessagesSquare, Shirt, BookOpen } from 'lucide-react';
-import { guias } from '../data/guias';
-import Hero from '../components/Hero';
+import FilmCalculator from '../components/FilmCalculator';
+import Foto from '../components/Foto';
 import ProductCard from '../components/ProductCard';
-import ServiceCards from '../components/ServiceCards';
-import { HowItWorks, Services, Faq, CtaBand } from '../components/Sections';
+import { HowItWorks, Faq } from '../components/Sections';
 import { productsData } from '../data/products';
-import { estados } from '../data/estados';
-import { QUOTE_INTRO } from '../config';
+import { guias } from '../data/guias';
 import { faqGeneral } from '../data/faq';
+import { BUSINESS, QUOTE_INTRO, whatsappUrl } from '../config';
 import './Landing.css';
 
-const perks = [
-  { icon: Truck, title: 'Envíos a todo México', text: 'Los 32 estados por paquetería' },
-  { icon: BadgeCheck, title: 'Acabado premium', text: 'DTF, bordado y sublimación' },
-  { icon: MessagesSquare, title: 'Atención directa', text: 'Cotiza y resuelve dudas por WhatsApp' },
-  { icon: MapPin, title: 'Recolección en Monterrey', text: 'Punto físico en el Centro' },
+const PRENDAS_INICIO = [7, 8, 9, 5, 4, 10].map((id) => productsData.find((p) => p.id === id));
+
+const COLUMNAS = ['Para qué sirve', 'En qué telas', 'Cómo se siente', 'Cuándo no conviene'];
+
+const tecnicas = [
+  {
+    nombre: 'DTF',
+    to: '/impresion-dtf',
+    datos: [
+      'Diseños a todo color, fotos y degradados. Sale bien desde una pieza.',
+      'Algodón, poliéster y mezclas, claras u oscuras.',
+      'Suave y flexible, encima de la tela.',
+      'Si quieres textura de hilo.',
+    ],
+  },
+  {
+    nombre: 'Bordado',
+    to: '/bordado-computarizado',
+    datos: [
+      'Logos en polos, camisas, gorras y uniformes.',
+      'Casi todas, claras u oscuras.',
+      'Con relieve de hilo.',
+      'Si tu diseño tiene fotos, degradados o detalle muy fino.',
+    ],
+  },
+  {
+    nombre: 'Sublimación',
+    to: '/sublimacion',
+    datos: [
+      'Jerseys, equipos y playeras deportivas.',
+      'Solo poliéster, blanco o de color claro.',
+      'No se siente: la tinta queda dentro de la fibra.',
+      'En algodón o en prendas oscuras.',
+    ],
+  },
 ];
 
-const categories = [
-  { name: 'Playeras', img: '/playera_basica.png', tone: '#ffe9d6' },
-  { name: 'Sudaderas', img: '/sudadera_capucha.png', tone: '#dff4fb' },
-  { name: 'Gorras', img: '/gorra_snapback.png', tone: '#fde2ec' },
-  { name: 'Camisas', img: '/polo_pique.png', tone: '#e9e7ff' },
-  { name: 'Uniformes', img: '/chaleco_seguridad.png', tone: '#fff4c7' },
-];
+const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address.join(', '))}`;
 
-const useCases = ['Empresas y uniformes', 'Eventos y despedidas', 'Escuelas y graduaciones', 'Equipos deportivos', 'Marcas y emprendedores', 'Regalos personalizados'];
+const Landing = () => (
+  <div className="landing">
+    <FilmCalculator title="Bordados, DTF, DTF UV y sublimación en Monterrey" />
 
-const Landing = () => {
-  return (
-    <div className="landing">
-      <Hero
-        badge="Personalización textil · Hecho en Monterrey"
-        title={<>Bordados, DTF, DTF UV y <span className="text-gradient">sublimación</span> en Monterrey</>}
-        subtitle="Tu diseño, en prendas que sí se notan. Playeras, sudaderas, gorras y uniformes personalizados con impresión DTF, bordado computarizado y sublimación. También vendemos DTF por metro y personalizamos tus propias prendas."
-        bullets={['Cotización gratis', 'Envíos a todo México', 'Asesoría personalizada']}
-        waMessage={`${QUOTE_INTRO} playeras personalizadas.`}
-      />
-
-      <section className="perks">
-        <div className="container perks-grid">
-          {perks.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="perk">
-              <div className="perk-icon"><Icon size={22} /></div>
-              <div>
-                <strong>{title}</strong>
-                <span>{text}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Catálogo</span>
-            <h2 className="section-title">¿Qué quieres personalizar?</h2>
-            <p className="section-subtitle">Prendas de calidad listas para llevar tu logo, frase o diseño.</p>
-          </div>
-          <div className="categories">
-            {categories.map((c) => (
-              <Link key={c.name} to={`/catalogo?categoria=${c.name}`} className="category" style={{ '--tone': c.tone }}>
-                <div className="category-img"><img src={c.img} alt={c.name} loading="lazy" /></div>
-                <span>{c.name} <ArrowRight size={16} /></span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <ServiceCards />
-
-      <Services />
-
-      <HowItWorks />
-
-      <section className="section section-warm">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Más pedidos</span>
-            <h2 className="section-title">Los favoritos de nuestros clientes</h2>
-            <p className="section-subtitle">Elige color, talla y técnica, y agrégalos a tu cotización.</p>
-          </div>
-          <div className="products-grid">
-            {productsData.slice(0, 4).map((p) => <ProductCard key={p.id} product={p} />)}
-          </div>
-          <div className="center-cta">
-            <Link to="/catalogo" className="btn btn-dark btn-lg">Ver catálogo completo <ArrowRight size={18} /></Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container usecases">
+    <section className="section caminos">
+      <div className="container">
+        <h2 className="section-title">¿Qué necesitas?</h2>
+        <div className="camino camino-dtf">
           <div>
-            <span className="eyebrow">Para todos</span>
-            <h2 className="section-title">Ideal para tu negocio, evento o equipo</h2>
-            <p className="section-subtitle">Desde una pieza para regalo hasta uniformes para toda tu empresa.</p>
-            <div className="usecase-chips">
-              {useCases.map((u) => <span key={u} className="chip"><Shirt size={15} /> {u}</span>)}
-            </div>
+            <h3>DTF por metro</h3>
+            <p>Film impreso de 58 cm de ancho, listo para que lo planches en tu taller. Si no tienes tu hoja armada, te ayudamos a acomodar los diseños.</p>
+            <Link to="/dtf-por-metro">Ver DTF por metro</Link>
           </div>
-          <div className="usecase-visual">
-            <img src="/polo_pique.png" alt="Polo corporativo personalizado" loading="lazy" />
-            <img src="/gorra_snapback.png" alt="Gorra bordada" loading="lazy" />
+          <Foto id="film" />
+        </div>
+        <div className="camino">
+          <h3>Estampar o bordar mis prendas</h3>
+          <div>
+            <p>Tú traes las playeras, gorras o polos. Nosotros ponemos el diseño.</p>
+            <Link to="/impresion-dtf">Estampar con DTF</Link>
+            <Link to="/bordado-computarizado">Bordar mi logo</Link>
+          </div>
+          <Foto id="plancha" />
+        </div>
+        <div className="camino">
+          <h3>Prendas ya personalizadas</h3>
+          <div>
+            <p>Nosotros ponemos la prenda y el diseño: playeras, sudaderas, gorras, camisas y chalecos.</p>
+            <Link to="/catalogo">Ver prendas</Link>
+            <Link to="/uniformes-empresariales">Uniformes para empresa</Link>
+            <Link to="/gorras-personalizadas">Gorras con logo</Link>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section className="section section-soft">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Envíos nacionales</span>
-            <h2 className="section-title">Llegamos a los 32 estados</h2>
-            <p className="section-subtitle">Encuentra tu estado y conoce cómo personalizamos y enviamos hasta tu ciudad.</p>
-          </div>
-          <div className="state-pills">
-            {estados.map((e) => (
-              <Link key={e.slug} to={`/estados/${e.slug}`} className="state-pill">
-                <MapPin size={14} /> {e.name}
-              </Link>
+    <section id="servicios" className="section tecnicas">
+      <div className="container">
+        <h2 className="section-title">DTF, bordado o sublimación</h2>
+        {/* Los role conservan la tabla para lectores de pantalla cuando el CSS la apila en celular. */}
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Técnica</th>
+              {COLUMNAS.map((c) => <th key={c} scope="col" role="columnheader">{c}</th>)}
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            {tecnicas.map((t) => (
+              <tr key={t.nombre} role="row">
+                <th scope="row" role="rowheader"><Link to={t.to}>{t.nombre}</Link></th>
+                {t.datos.map((d, i) => (
+                  <td key={COLUMNAS[i]} role="cell"><span className="tecnica-dato" aria-hidden="true">{COLUMNAS[i]}</span>{d}</td>
+                ))}
+              </tr>
             ))}
-          </div>
-          <div className="center-cta">
-            <Link to="/estados" className="btn btn-outline">Ver todos los estados <ArrowRight size={16} /></Link>
+          </tbody>
+        </table>
+        <p className="tecnicas-guia">
+          El bordado lleva un ponchado que se paga una sola vez por diseño. <Link to="/guias/dtf-vs-sublimacion-vs-serigrafia-vs-bordado">Lee la comparación completa</Link>
+        </p>
+        <div className="fotos-par"><Foto id="bordadora" /><Foto id="puntada" /></div>
+      </div>
+    </section>
+
+    <section className="section prendas">
+      <div className="container">
+        <h2 className="section-title">Prendas para personalizar</h2>
+        <div className="prendas-grid">
+          {PRENDAS_INICIO.map((p) => <ProductCard key={p.id} product={p} plegada />)}
+        </div>
+        <Link to="/catalogo" className="btn btn-outline btn-lg">Ver las {productsData.length} prendas</Link>
+      </div>
+    </section>
+
+    <HowItWorks foto={<Foto id="pedido" />} />
+
+    <section className="section taller">
+      <div className="container taller-grid">
+        <h2 className="section-title">El taller</h2>
+        <div>
+          <address>
+            {BUSINESS.address.map((linea) => <span key={linea}>{linea}</span>)}
+          </address>
+          <p>Aquí recoges tu pedido. Si estás fuera de Monterrey, te lo mandamos por paquetería.</p>
+          <div className="taller-links">
+            <a href={mapa} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Abrir en Google Maps</a>
+            <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">WhatsApp {BUSINESS.whatsappDisplay}</a>
           </div>
         </div>
-      </section>
+        <Foto id="fachada" />
+      </div>
+    </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="section-head">
-            <span className="eyebrow">Aprende</span>
-            <h2 className="section-title">Guías para personalizar tu ropa</h2>
-            <p className="section-subtitle">Resolvemos las dudas más comunes antes de que hagas tu pedido.</p>
-          </div>
-          <div className="home-guides">
-            {guias.map((g) => (
-              <Link key={g.slug} to={`/guias/${g.slug}`} className="home-guide">
-                <BookOpen size={20} />
-                <span>{g.h1}</span>
-                <ArrowRight size={18} />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+    <Faq items={faqGeneral} />
 
-      <Faq items={faqGeneral} />
+    <section className="section guias-inicio">
+      <div className="container">
+        <h2 className="section-title">Guías</h2>
+        <ul>
+          {guias.map((g) => <li key={g.slug}><Link to={`/guias/${g.slug}`}>{g.h1}</Link></li>)}
+        </ul>
+      </div>
+    </section>
 
-      <CtaBand
-        title="¿Listo para crear algo increíble?"
-        text="Arma tu pedido en minutos y recibe tu cotización personalizada por WhatsApp."
-        message={`${QUOTE_INTRO} playeras personalizadas.`}
-      />
-    </div>
-  );
-};
+    <section className="section tapete cierre">
+      <div className="container">
+        <h2>Mándanos tu diseño y te decimos cuánto sale</h2>
+        <a href={whatsappUrl(`${QUOTE_INTRO} mi diseño. Lo adjunto en este chat.`)} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">
+          Mandar mi diseño por WhatsApp
+        </a>
+      </div>
+    </section>
+  </div>
+);
 
 export default Landing;

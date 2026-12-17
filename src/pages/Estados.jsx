@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, MapPin, ArrowRight } from 'lucide-react';
+import { Search, MapPin } from 'lucide-react';
 import { estados, REGIONES } from '../data/estados';
 import { CtaBand } from '../components/Sections';
 import './Estados.css';
@@ -19,7 +19,7 @@ const Estados = () => {
       <header className="estados-hero">
         <div className="container">
           <span className="eyebrow"><MapPin size={14} /> Envíos nacionales</span>
-          <h1>Playeras personalizadas en <span className="text-gradient">todo México</span></h1>
+          <h1>Playeras personalizadas en todo México</h1>
           <p>Desde Monterrey a los 32 estados. Elige tu estado para ver cómo personalizamos y enviamos hasta tu ciudad.</p>
           <div className="estados-search">
             <Search size={20} />
@@ -52,7 +52,6 @@ const Estados = () => {
                         <strong>{e.name}</strong>
                         <span>{e.cities.slice(0, 3).join(' · ')}</span>
                       </div>
-                      <ArrowRight size={18} />
                     </Link>
                   ))}
                 </div>

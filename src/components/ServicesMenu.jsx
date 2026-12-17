@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, ArrowRight, BookOpen } from 'lucide-react';
+import { ChevronDown, BookOpen } from 'lucide-react';
 import { servicePages } from '../data/servicePages';
 import { guias } from '../data/guias';
 import { useDropdown } from '../hooks/useDropdown';
@@ -48,7 +48,7 @@ const ServicesMenu = () => {
             <div className="services-mega-cta">
               <strong>Cotiza en línea</strong>
               <span>DTF por metro, estampado o bordado en tus propias prendas.</span>
-              <Link to="/servicios" className="btn btn-dark">Armar mi pedido <ArrowRight size={16} /></Link>
+              <Link to="/servicios" className="btn btn-dark">Armar mi pedido</Link>
               <Link to="/guias" className="services-mega-guides"><BookOpen size={15} /> Todas las guías</Link>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, Clock, MessageCircle } from 'lucide-react';
+import { Clock, MessageCircle } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ContentSections from '../components/ContentSections';
 import { CtaBand } from '../components/Sections';
@@ -38,21 +38,21 @@ const GuiaPage = () => {
               <strong>¿Tienes dudas sobre tu diseño?</strong>
               <span>Mándanoslo por WhatsApp y te asesoramos sin costo.</span>
             </div>
-            <a href={whatsappUrl(`${QUOTE_INTRO}. Tengo una duda sobre mi diseño.`)} target="_blank" rel="noreferrer" className="btn btn-whatsapp">
+            <a href={whatsappUrl(`${QUOTE_INTRO}. Tengo una duda sobre mi diseño.`)} target="_blank" rel="noreferrer" className="btn btn-primary">
               <MessageCircle size={18} /> Escríbenos
             </a>
           </div>
 
           {service && (
             <Link to={`/${service.slug}`} className="prose-link">
-              Ver servicio de {lowerFirst(service.nav)} <ArrowRight size={16} />
+              Ver servicio de {lowerFirst(service.nav)}
             </Link>
           )}
 
           <div className="guia-others">
             <h2>Más guías</h2>
             {others.map((g) => (
-              <Link key={g.slug} to={`/guias/${g.slug}`}>{g.h1} <ArrowRight size={16} /></Link>
+              <Link key={g.slug} to={`/guias/${g.slug}`}>{g.h1}</Link>
             ))}
           </div>
         </div>

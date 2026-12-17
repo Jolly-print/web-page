@@ -10,7 +10,7 @@
 }
 
 .not-found-code {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-stretch: 125%;
   font-size: clamp(6rem, 16vw, 10rem);
   font-weight: 800;
   line-height: 1;

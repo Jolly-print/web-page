@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { SERVICES } from '../data/services';
 import './ServiceCards.css';
 
@@ -21,7 +20,7 @@ const ServiceCards = ({ title = '¿Ya tienes tus prendas o solo necesitas DTF?',
               <span className="svc-card-tag">{s.tagline}</span>
               <h3>{s.name}</h3>
               <p>{s.short}</p>
-              <span className="svc-card-cta">Cotizar <ArrowRight size={16} /></span>
+              <span className="svc-card-cta">Cotizar</span>
             </div>
           </Link>
         ))}

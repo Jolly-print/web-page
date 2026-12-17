@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ChevronDown, Search, MapPin, ArrowRight } from 'lucide-react';
+import { ChevronDown, Search, MapPin } from 'lucide-react';
 import { estados, REGIONES } from '../data/estados';
 import { useCart } from '../context/CartContext';
 import { useDropdown } from '../hooks/useDropdown';
@@ -65,7 +65,7 @@ const StatesMenu = () => {
                     <MapPin size={15} /> Tu estado: <strong>{saved.name}</strong>
                   </Link>
                 )}
-                <Link to="/estados" className="mega-all">Ver los 32 estados <ArrowRight size={15} /></Link>
+                <Link to="/estados" className="mega-all">Ver los 32 estados</Link>
               </div>
             </div>
 

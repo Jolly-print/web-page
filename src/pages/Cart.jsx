@@ -107,7 +107,7 @@ const Cart = () => {
             href={whatsappUrl(message)}
             target="_blank"
             rel="noreferrer"
-            className="btn btn-whatsapp btn-lg btn-block"
+            className="btn btn-primary btn-lg btn-block"
           >
             Enviar cotización por WhatsApp
           </a>

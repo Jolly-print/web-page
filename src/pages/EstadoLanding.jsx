@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { MapPin, Building2, PartyPopper, GraduationCap, Trophy, Store, Briefcase, ArrowRight } from 'lucide-react';
+import { MapPin, Building2, PartyPopper, GraduationCap, Trophy, Store, Briefcase } from 'lucide-react';
 import Hero from '../components/Hero';
 import StateSwitcher from '../components/StateSwitcher';
 import ServiceCards from '../components/ServiceCards';
@@ -83,7 +83,7 @@ const EstadoLanding = () => {
     <div className="estado-page">
       <Hero
         badge={<StateSwitcher current={estado} />}
-        title={<>Playeras personalizadas en <span className="text-gradient">{estado.name}</span></>}
+        title={<>Playeras personalizadas en {estado.name}</>}
         subtitle={content.subtitle}
         bullets={content.bullets}
         waMessage={content.waMessage}
@@ -121,7 +121,7 @@ const EstadoLanding = () => {
             {productsData.slice(0, 8).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>
           <div className="center-cta">
-            <Link to="/catalogo" className="btn btn-dark btn-lg">Ver catálogo completo <ArrowRight size={18} /></Link>
+            <Link to="/catalogo" className="btn btn-dark btn-lg">Ver catálogo completo</Link>
           </div>
         </div>
       </section>
@@ -166,13 +166,11 @@ const EstadoLanding = () => {
               {nearby.map((e) => (
                 <Link key={e.slug} to={`/estados/${e.slug}`} className="chip"><MapPin size={14} /> {e.name}</Link>
               ))}
-              <Link to="/estados" className="chip chip-dark">Ver los 32 estados <ArrowRight size={14} /></Link>
+              <Link to="/estados" className="chip chip-dark">Ver los 32 estados</Link>
             </div>
           </div>
         </section>
       )}
-
-      <div className="section-spacer" />
 
       <CtaBand
         title={`Personaliza tus prendas en ${estado.name}`}

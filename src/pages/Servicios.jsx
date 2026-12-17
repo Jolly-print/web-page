@@ -22,7 +22,7 @@ const Servicios = () => {
       <header className="servicios-hero">
         <div className="container">
           <span className="eyebrow">Servicios</span>
-          <h1>DTF por metro y <span className="text-gradient">personalización de tus prendas</span></h1>
+          <h1>DTF por metro y personalización de tus prendas</h1>
           <p>¿Tienes tu propio taller, o ya compraste tus prendas? Elige el servicio, configura y agrégalo a tu cotización.</p>
           <nav className="servicios-jump" aria-label="Servicios">
             {SERVICES.map((s, i) => {
@@ -41,7 +41,7 @@ const Servicios = () => {
         <div className="container">
           {SERVICES.map((s, i) => <ServiceConfigurator key={s.id} service={s} reverse={i % 2 === 1} />)}
           <p className="servicios-more">
-            ¿Buscas prendas nuevas personalizadas? <Link to="/catalogo">Ve el catálogo de prendas →</Link>
+            ¿Buscas prendas nuevas personalizadas? <Link to="/catalogo">Ve el catálogo de prendas</Link>
           </p>
         </div>
       </section>

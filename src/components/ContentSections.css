@@ -3,7 +3,6 @@
 
 .prose h2 {
   font-size: clamp(1.5rem, 2.6vw, 1.9rem);
-  letter-spacing: -0.015em;
   margin-bottom: 14px;
 }
 
@@ -36,8 +35,8 @@
   top: 0.55em;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
-  background: var(--brand-gradient);
+  border-radius: var(--radius);
+  background: var(--ink);
 }
 
 .prose-link {
@@ -46,11 +45,9 @@
   gap: 6px;
   margin-top: 16px;
   font-weight: 700;
-  color: var(--pink);
+  color: var(--ink);
 }
 
-.prose-link:hover svg { transform: translateX(3px); }
-.prose-link svg { transition: transform 0.2s var(--ease); }
 
 .prose-guide {
   display: flex;
@@ -58,21 +55,19 @@
   gap: 10px;
   margin-top: 18px;
   padding: 14px 18px;
-  border-radius: var(--radius-md);
-  background: var(--cyan-soft);
-  color: #0a7ea0;
+  background: var(--bg-soft);
+  color: var(--ink);
   font-weight: 700;
   transition: background 0.2s;
 }
 
-.prose-guide:hover { background: #d0f1fb; }
+.prose-guide:hover { text-decoration: underline; }
 .prose-guide svg { flex-shrink: 0; }
 
 .prose-table {
   margin-top: 16px;
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
 }
 
 .prose-table table { width: 100%; border-collapse: collapse; min-width: 560px; font-size: 0.92rem; }

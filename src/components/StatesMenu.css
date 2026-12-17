@@ -6,7 +6,6 @@
   font-weight: 600;
 }
 
-.states-trigger svg { transition: transform 0.2s var(--ease); }
 .states-trigger .rot { transform: rotate(180deg); }
 
 .mega {
@@ -16,7 +15,6 @@
   right: 0;
   background: #fff;
   border-top: 1px solid var(--line);
-  box-shadow: 0 30px 60px -30px rgba(20, 23, 41, 0.35);
   animation: mega-in 0.18s var(--ease);
 }
 
@@ -42,7 +40,7 @@
   gap: 10px;
   height: 48px;
   padding: 0 16px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   border: 1.5px solid var(--line);
   background: var(--bg-soft);
 }
@@ -66,12 +64,12 @@
   align-items: center;
   gap: 6px;
   padding: 10px 16px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   font-size: 0.9rem;
   font-weight: 600;
 }
 
-.mega-saved { background: var(--pink-soft); color: var(--pink); }
+.mega-saved { background: var(--bg-soft); color: var(--ink); }
 .mega-all { background: var(--ink); color: #fff; }
 
 .mega-grid {
@@ -81,12 +79,9 @@
 }
 
 .mega-col h4 {
-  font-family: 'Inter', sans-serif;
   font-size: 0.75rem;
   font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--pink);
+  color: var(--ink);
   margin-bottom: 10px;
 }
 
@@ -96,14 +91,13 @@
   display: block;
   padding: 5px 8px;
   margin-left: -8px;
-  border-radius: 8px;
   font-size: 0.93rem;
   font-weight: 500;
   color: var(--ink-soft);
 }
 
 .mega-col a:hover { background: var(--bg-soft); color: var(--ink); }
-.mega-col a.is-current { color: var(--pink); font-weight: 700; }
+.mega-col a.is-current { color: var(--ink); font-weight: 700; }
 
 .mega-empty { color: var(--muted); padding: 12px 0; }
 
@@ -119,8 +113,7 @@
   align-items: flex-start;
   gap: 8px;
   padding: 22px;
-  border-radius: var(--radius-lg);
-  background: var(--bg-warm);
+  background: var(--bg-soft);
 }
 
 .services-mega-cta strong { font-size: 1.1rem; }
@@ -134,7 +127,7 @@
   margin-top: 6px;
   font-weight: 700;
   font-size: 0.9rem;
-  color: var(--pink);
+  color: var(--ink);
 }
 
 @media (max-width: 1100px) {
@@ -154,10 +147,8 @@
   .mega {
     position: static;
     border-top: none;
-    box-shadow: none;
     animation: none;
     background: var(--bg-soft);
-    border-radius: var(--radius-md);
     margin-top: 8px;
   }
 

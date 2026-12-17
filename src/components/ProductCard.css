@@ -3,15 +3,13 @@
   flex-direction: column;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
 
-.product-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
-}
+/* Inicio: foto grande y sin marco; las opciones salen al elegir la prenda. */
+.product-card.es-plegable { border: 0; }
+.es-plegable .product-body { padding: 14px 0 0; gap: 12px; }
+.product-elegir { align-self: flex-start; padding: 14px 18px; }
+
 
 .product-media {
   position: relative;
@@ -24,17 +22,15 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease);
 }
 
-.product-card:hover .product-media img { transform: scale(1.05); }
 
 .product-badge {
   position: absolute;
   top: 14px;
   left: 14px;
   padding: 6px 12px;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.95);
   font-size: 0.75rem;
   font-weight: 700;
@@ -49,7 +45,7 @@
   flex: 1;
 }
 
-.product-name { font-size: 1.2rem; letter-spacing: -0.01em; }
+.product-name { font-size: 1.2rem; }
 .product-desc { font-size: 0.9rem; color: var(--muted); margin-top: -8px; }
 
 .product-field { display: flex; flex-direction: column; gap: 8px; }
@@ -59,9 +55,9 @@
 .swatches { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .swatch {
-  width: 26px;
-  height: 26px;
-  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
   border: 1px solid rgba(20, 23, 41, 0.2);
   box-shadow: 0 0 0 2px #fff;
   transition: box-shadow 0.15s;
@@ -73,9 +69,9 @@
 
 .size {
   min-width: 40px;
-  height: 34px;
+  height: 40px;
   padding: 0 8px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   border: 1.5px solid var(--line);
   font-size: 0.82rem;
   font-weight: 700;
@@ -89,7 +85,7 @@
   width: 100%;
   height: 42px;
   padding: 0 12px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   border: 1.5px solid var(--line);
   background: #fff;
   font-weight: 600;
@@ -107,9 +103,16 @@
 
 .product-actions .btn { padding: 14px 20px; font-size: 0.95rem; }
 
+.product-referencia { font-size: 0.85rem; color: var(--ink-soft); }
+
 .product-go-cart {
   text-align: center;
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--pink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (max-width: 560px) {
+  .es-plegable:not(.es-abierta) .product-desc { display: none; }
+  .product-elegir { padding: 14px 12px; font-size: 0.95rem; }
 }

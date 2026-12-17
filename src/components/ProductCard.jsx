@@ -2,15 +2,16 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { SIZES, TECHNIQUES, COLORS } from '../data/products';
+import { SIZES, TECHNIQUES, coloresDe } from '../data/products';
 import './ProductCard.css';
 
-const ProductCard = ({ product }) => {
+const ProductCard = ({ product, plegada = false }) => {
   const { addToCart } = useCart();
   const [size, setSize] = useState('M');
   const [technique, setTechnique] = useState(TECHNIQUES[1].value);
-  const [color, setColor] = useState(COLORS[0].name);
+  const [color, setColor] = useState(product.color.name);
   const [added, setAdded] = useState(false);
+  const [abierta, setAbierta] = useState(!plegada);
 
   const handleAdd = () => {
     addToCart(product, { Talla: size, Color: color, Técnica: technique }, 1);
@@ -19,20 +20,28 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <article className="product-card">
+    <article className={`product-card ${plegada ? 'es-plegable' : ''} ${plegada && abierta ? 'es-abierta' : ''}`}>
       <div className="product-media">
         <img src={product.img} alt={product.name} loading="lazy" />
-        <span className="product-badge">{product.category}</span>
+        {!plegada && <span className="product-badge">{product.category}</span>}
       </div>
 
       <div className="product-body">
         <h3 className="product-name">{product.name}</h3>
         <p className="product-desc">{product.description}</p>
 
+        {plegada && (
+          <button type="button" className="btn btn-outline product-elegir" aria-expanded={abierta} onClick={() => setAbierta((a) => !a)}>
+            {abierta ? 'Cerrar opciones' : 'Elegir opciones'}
+            <span className="sr-only"> de {product.name}</span>
+          </button>
+        )}
+
+        {abierta && <>
         <div className="product-field">
           <span className="product-label">Color: <strong>{color}</strong></span>
           <div className="swatches" role="radiogroup" aria-label="Color">
-            {COLORS.map((c) => (
+            {coloresDe(product).map((c) => (
               <button
                 key={c.name}
                 type="button"
@@ -46,6 +55,9 @@ const ProductCard = ({ product }) => {
               />
             ))}
           </div>
+          {color !== product.color.name && (
+            <p className="product-referencia" role="status">La foto es de referencia: muestra la prenda en {product.color.name.toLowerCase()}.</p>
+          )}
         </div>
 
         <div className="product-field">
@@ -75,11 +87,12 @@ const ProductCard = ({ product }) => {
         </label>
 
         <div className="product-actions">
-          <button className={`btn ${added ? 'btn-whatsapp' : 'btn-dark'} btn-block`} onClick={handleAdd}>
+          <button className={`btn ${added ? 'btn-outline' : 'btn-dark'} btn-block`} onClick={handleAdd}>
             {added ? <><Check size={18} /> Agregado</> : <><Plus size={18} /> Agregar a cotización</>}
           </button>
-          {added && <Link to="/carrito" className="product-go-cart">Ver mi cotización →</Link>}
+          {added && <Link to="/carrito" className="product-go-cart">Ver mi cotización</Link>}
         </div>
+        </>}
       </div>
     </article>
   );

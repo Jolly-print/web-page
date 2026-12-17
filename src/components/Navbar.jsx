@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ShoppingBag, Menu, X, Truck } from 'lucide-react';
+import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import StatesMenu from './StatesMenu';
 import ServicesMenu from './ServicesMenu';
 import './Navbar.css';
 
@@ -30,8 +29,7 @@ const Navbar = () => {
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="announce">
-        <Truck size={15} />
-        <span>Enviamos a los 32 estados de México<span className="announce-extra"> · Cotiza gratis por WhatsApp</span></span>
+        <span>Enviamos a los 32 estados de México<span className="announce-extra">. Cotiza gratis por WhatsApp.</span></span>
       </div>
       <nav className="navbar">
         <div className="container navbar-inner">
@@ -44,8 +42,6 @@ const Navbar = () => {
               <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">{l.label}</NavLink>
             ))}
             <ServicesMenu />
-            <StatesMenu />
-            <Link to="/catalogo" className="btn btn-primary nav-cta">Personalizar ahora</Link>
           </div>
 
           <div className="navbar-actions">

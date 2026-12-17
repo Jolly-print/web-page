@@ -72,11 +72,11 @@ const ServiceConfigurator = ({ service, reverse }) => {
               <button onClick={() => setQty((q) => q + 1)} aria-label="Más"><Plus size={16} /></button>
             </div>
           </div>
-          <button className={`btn btn-lg ${added ? 'btn-whatsapp' : 'btn-dark'} svc-add`} onClick={handleAdd}>
+          <button className={`btn btn-lg ${added ? 'btn-outline' : 'btn-dark'} svc-add`} onClick={handleAdd}>
             {added ? <><Check size={18} /> Agregado</> : <><Plus size={18} /> Agregar {formatQty(qty, service.unit)}</>}
           </button>
         </div>
-        {added && <Link to="/carrito" className="svc-go-cart">Ver mi cotización →</Link>}
+        {added && <Link to="/carrito" className="svc-go-cart">Ver mi cotización</Link>}
 
         <p className="svc-note"><Info size={16} /> {service.note}</p>
       </div>

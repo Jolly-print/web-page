@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { googleTagIds } from './config.js';
+import { buildCartMessage, filmMessage, googleTagIds, whatsappUrl } from './config.js';
 
 test('nothing configured: no tags, analytics stays off', () => {
   assert.deepEqual(googleTagIds(undefined, undefined), []);
@@ -16,4 +16,19 @@ test('Ads tag matching the conversion is configured once', () => {
 
 test('only a conversion still loads the Ads tag', () => {
   assert.deepEqual(googleTagIds('', 'AW-111/xyz'), ['AW-111']);
+});
+
+test('el mensaje de la calculadora lleva medida, cantidad, metros y pide el archivo', () => {
+  const mensaje = filmMessage({ ancho: 10, alto: 8.8, piezas: 24 }, 1);
+  for (const parte of ['Medida: 10 × 8.8 cm', 'Cantidad: 24 piezas', '1 metro (estimado)', 'Adjunto mi archivo']) assert.ok(mensaje.includes(parte), parte);
+  assert.ok(whatsappUrl(mensaje).startsWith('https://wa.me/528123955473?text='));
+});
+
+test('el mensaje del carrito conserva prendas, metros y estado', () => {
+  const cart = [
+    { name: 'Polo', unit: 'pzas', quantity: 2, options: { Talla: 'M', Color: 'Azul marino' } },
+    { name: 'DTF por metro', unit: 'm', quantity: 3, options: {} },
+  ];
+  const mensaje = buildCartMessage(cart, 'Jalisco');
+  for (const parte of ['1. *Polo* (2 piezas)', 'Talla: M | Color: Azul marino', 'Total de DTF: 3 metros', 'Envío a: Jalisco']) assert.ok(mensaje.includes(parte), parte);
 });

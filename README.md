@@ -33,6 +33,7 @@ npm run lint      # correr Oxlint
 public/               # imágenes de productos, logo, favicon
 src/
   components/          # Navbar, Hero, Footer, ProductCard, Sections (pasos, técnicas, FAQ, CTA)
+                       # FilmCalculator: calculadora de DTF del inicio; su cálculo está en utils/film.js
   context/CartContext.jsx  # carrito + estado de envío (React Context, persistido en localStorage)
   config.js            # WhatsApp, redes, dirección y armado del mensaje de cotización
   data/products.js     # catálogo de productos (estático)
@@ -60,3 +61,5 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 - El mensaje de WhatsApp siempre inicia con "Vi tu página en internet y quiero cotizar…" (ver `QUOTE_INTRO` en `src/config.js`).
 - El carrito no calcula precios finales: solo arma un mensaje de WhatsApp con los artículos y opciones seleccionadas para que el equipo de Jolly Print cotice manualmente (la personalización tiene un costo único de digitalización/ponchado que depende del diseño).
 - El catálogo de productos vive en `src/data/products.js`; para agregar o editar prendas se edita ese archivo y se colocan las imágenes correspondientes en `public/`.
+- Cada prenda lleva `color`: el de su foto. Es el color inicial; si eligen otro, la tarjeta avisa que la foto es de referencia.
+- Fotos del taller: guarda el archivo en `public/fotos/` con el nombre de `src/data/fotos.js` y cambia `lista` a `true`. Mientras tanto no se muestra nada.

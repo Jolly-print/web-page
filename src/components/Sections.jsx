@@ -1,29 +1,27 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Shirt, Palette, MessageCircle, PackageCheck, Image as ImageIcon, Scissors, Layers, ChevronDown, ArrowRight } from 'lucide-react';
+import { MessageCircle, Image as ImageIcon, Scissors, Layers, ChevronDown } from 'lucide-react';
 import { QUOTE_INTRO, whatsappUrl } from '../config';
 import './Sections.css';
 
 const steps = [
-  { icon: Shirt, title: 'Elige tus prendas', text: 'Playeras, sudaderas, gorras, polos o uniformes. Selecciona talla y color.' },
-  { icon: Palette, title: 'Escoge la técnica', text: 'DTF a todo color, bordado computarizado o sublimación según tu diseño.' },
-  { icon: MessageCircle, title: 'Cotiza por WhatsApp', text: 'Enviamos tu carrito a WhatsApp y te respondemos con precio final.' },
-  { icon: PackageCheck, title: 'Recibe tu pedido', text: 'Recoge en Monterrey o recíbelo por paquetería en cualquier estado.' },
+  { title: 'Elige tus prendas', text: 'Playeras, sudaderas, gorras, polos o uniformes. Selecciona talla y color.' },
+  { title: 'Escoge la técnica', text: 'DTF a todo color, bordado computarizado o sublimación según tu diseño.' },
+  { title: 'Cotiza por WhatsApp', text: 'Tu lista se abre en WhatsApp, la mandas y te respondemos con el precio final.' },
+  { title: 'Recibe tu pedido', text: 'Recoge en Monterrey o recíbelo por paquetería en cualquier estado.' },
 ];
 
-export const HowItWorks = ({ title = 'Personalizar es así de fácil' }) => (
+export const HowItWorks = ({ title = 'Cómo se pide', foto }) => (
   <section id="como-funciona" className="section">
-    <div className="container">
-      <div className="section-head">
-        <span className="eyebrow">Cómo funciona</span>
+    <div className="container steps-wrap">
+      <div>
         <h2 className="section-title">{title}</h2>
-        <p className="section-subtitle">Sin complicaciones ni pagos en línea: arma tu cotización y te atendemos personalmente.</p>
+        <p className="section-subtitle">No pagas en línea: armas tu cotización y te atendemos por WhatsApp.</p>
+        {foto}
       </div>
       <ol className="steps">
-        {steps.map(({ icon: Icon, title: t, text }, i) => (
-          <li key={t} className="step">
-            <span className="step-num">{i + 1}</span>
-            <div className="step-icon"><Icon size={26} /></div>
+        {steps.map(({ title: t, text }) => (
+          <li key={t}>
             <h3>{t}</h3>
             <p>{text}</p>
           </li>
@@ -36,7 +34,6 @@ export const HowItWorks = ({ title = 'Personalizar es así de fácil' }) => (
 const services = [
   {
     icon: ImageIcon,
-    tone: 'cyan',
     to: '/impresion-dtf',
     title: 'Impresión DTF',
     text: 'Colores vibrantes, degradados y detalle fino sobre algodón y poliéster, sin fondo ni bordes.',
@@ -44,15 +41,13 @@ const services = [
   },
   {
     icon: Scissors,
-    tone: 'pink',
     to: '/bordado-computarizado',
     title: 'Bordado computarizado',
-    text: 'Acabado premium con textura que dura años. La opción favorita para uniformes y gorras.',
+    text: 'Textura de hilo que dura años. La opción favorita para uniformes y gorras.',
     best: ['Uniformes empresariales', 'Gorras y polos', 'Imagen corporativa'],
   },
   {
     icon: Layers,
-    tone: 'orange',
     to: '/sublimacion',
     title: 'Sublimación',
     text: 'La tinta se funde con la tela: no se siente, no se cuartea y la prenda sigue respirando.',
@@ -69,15 +64,15 @@ export const Services = () => (
         <p className="section-subtitle">Te asesoramos para que tu prenda se vea increíble y dure.</p>
       </div>
       <div className="grid-3">
-        {services.map(({ icon: Icon, tone, to, title, text, best }) => (
-          <Link key={title} to={to} className={`service-card tone-${tone}`}>
+        {services.map(({ icon: Icon, to, title, text, best }) => (
+          <Link key={title} to={to} className="service-card">
             <div className="service-icon"><Icon size={28} /></div>
             <h3>{title}</h3>
             <p>{text}</p>
             <ul>
               {best.map((b) => <li key={b}>{b}</li>)}
             </ul>
-            <span className="service-more">Conocer más <ArrowRight size={16} /></span>
+            <span className="service-more">Conocer más</span>
           </Link>
         ))}
       </div>
@@ -91,7 +86,6 @@ export const Faq = ({ items, title = 'Preguntas frecuentes' }) => {
     <section id="preguntas" className="section">
       <div className="container faq-wrap">
         <div className="section-head">
-          <span className="eyebrow">Dudas</span>
           <h2 className="section-title">{title}</h2>
         </div>
         <div className="faq-list">
@@ -111,7 +105,7 @@ export const Faq = ({ items, title = 'Preguntas frecuentes' }) => {
 };
 
 export const CtaBand = ({ title, text, message }) => (
-  <section className="section cta-section">
+  <section className="section tapete cta-section">
     <div className="container">
       <div className="cta-band">
         <div>
@@ -120,9 +114,9 @@ export const CtaBand = ({ title, text, message }) => (
         </div>
         <div className="cta-actions">
           <Link to="/catalogo" className="btn btn-lg cta-light">
-            Armar mi cotización <ArrowRight size={18} />
+            Armar mi cotización
           </Link>
-          <a href={whatsappUrl(message || `${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-lg btn-whatsapp">
+          <a href={whatsappUrl(message || `${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-lg btn-primary">
             <MessageCircle size={18} /> Escríbenos
           </a>
         </div>

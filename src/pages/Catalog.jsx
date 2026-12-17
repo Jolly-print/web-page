@@ -46,7 +46,7 @@ const Catalog = () => {
           <p>
             El precio depende de la técnica, el tamaño del diseño y la cantidad. Toda personalización incluye un
             <strong> cobro único de digitalización o ponchado</strong> de tu diseño. ¿Ya tienes tus prendas o solo
-            necesitas DTF? <Link to="/servicios">Ve DTF por metro y servicios →</Link>
+            necesitas DTF? <Link to="/servicios">Ve DTF por metro y servicios</Link>
           </p>
         </div>
 

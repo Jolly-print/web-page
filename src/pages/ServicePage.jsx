@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, MessageCircle, BookOpen } from 'lucide-react';
+import { Check, MessageCircle, BookOpen } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ContentSections from '../components/ContentSections';
 import ServiceConfigurator from '../components/ServiceConfigurator';
@@ -37,17 +37,17 @@ const ServicePage = ({ page }) => {
             <div>
               <span className="eyebrow">{page.eyebrow}</span>
               <h1>
-                {page.h1[0]} <span className="text-gradient">{page.h1[1]}</span>
+                {page.h1[0]} {page.h1[1]}
               </h1>
               <p className="service-intro">{page.intro}</p>
               <div className="service-ctas">
-                <a href={whatsappUrl(message)} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-lg">
+                <a href={whatsappUrl(message)} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">
                   <MessageCircle size={18} /> Cotizar por WhatsApp
                 </a>
                 {configurator ? (
-                  <a href="#cotizar" className="btn btn-outline btn-lg">Cotizar en línea <ArrowRight size={18} /></a>
+                  <a href="#cotizar" className="btn btn-outline btn-lg">Cotizar en línea</a>
                 ) : (
-                  <Link to="/catalogo" className="btn btn-outline btn-lg">Ver prendas <ArrowRight size={18} /></Link>
+                  <Link to="/catalogo" className="btn btn-outline btn-lg">Ver prendas</Link>
                 )}
               </div>
               <ul className="service-bullets">
@@ -70,14 +70,14 @@ const ServicePage = ({ page }) => {
             <div className="aside-card">
               <h3>¿Listo para cotizar?</h3>
               <p>Mándanos tu diseño, la prenda y la cantidad. Te respondemos con precio y fecha de entrega.</p>
-              <a href={whatsappUrl(message)} target="_blank" rel="noreferrer" className="btn btn-whatsapp btn-block">
+              <a href={whatsappUrl(message)} target="_blank" rel="noreferrer" className="btn btn-primary btn-block">
                 <MessageCircle size={18} /> WhatsApp
               </a>
             </div>
             <div className="aside-card aside-links">
               <h3>Otros servicios</h3>
               {related.map((r) => (
-                <Link key={r.slug} to={`/${r.slug}`}>{r.nav} <ArrowRight size={15} /></Link>
+                <Link key={r.slug} to={`/${r.slug}`}>{r.nav}</Link>
               ))}
             </div>
             <div className="aside-card aside-links">
@@ -107,15 +107,13 @@ const ServicePage = ({ page }) => {
                 <div className="related-body">
                   <h3>{r.nav}</h3>
                   <p>{r.intro}</p>
-                  <span>Ver más <ArrowRight size={15} /></span>
+                  <span>Ver más</span>
                 </div>
               </Link>
             ))}
           </div>
         </div>
       </section>
-
-      <div className="section-spacer" />
 
       <CtaBand title={`Cotiza ${lowerFirst(page.nav)} hoy`} text="Te respondemos por WhatsApp con precio y fecha de entrega." message={message} />
     </div>
