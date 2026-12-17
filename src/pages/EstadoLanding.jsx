@@ -59,7 +59,7 @@ const buildContent = (estado) => {
       },
       {
         q: '¿Hay cobros adicionales?',
-        a: 'La personalización lleva un cobro único de digitalización o ponchado de tu diseño. Se incluye desde la cotización, sin sorpresas.',
+        a: 'La personalización lleva un cobro único de digitalización o ponchado de tu diseño. Se incluye desde la cotización. Los precios no incluyen IVA.',
       },
     ],
   };
