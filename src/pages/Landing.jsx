@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import FilmCalculator from '../components/FilmCalculator';
-import Foto from '../components/Foto';
 import ProductCard from '../components/ProductCard';
 import { HowItWorks, Faq } from '../components/Sections';
 import { productsData } from '../data/products';
 import { guias } from '../data/guias';
 import { faqGeneral } from '../data/faq';
-import { BUSINESS, QUOTE_INTRO, whatsappUrl } from '../config';
+import { BUSINESS, ENTREGA_TEXTO, PRECIO_METRO_TEXTO, QUOTE_INTRO, whatsappUrl } from '../config';
 import './Landing.css';
 
 const PRENDAS_INICIO = [7, 8, 9, 5, 4, 10].map((id) => productsData.find((p) => p.id === id));
@@ -56,12 +55,12 @@ const Landing = () => (
       <div className="container">
         <h2 className="section-title">¿Qué necesitas?</h2>
         <div className="camino camino-dtf">
+          <h3>DTF por metro</h3>
           <div>
-            <h3>DTF por metro</h3>
+            <p className="camino-precio">{PRECIO_METRO_TEXTO}</p>
             <p>Film impreso de 58 cm de ancho, listo para que lo planches en tu taller. Si no tienes tu hoja armada, te ayudamos a acomodar los diseños.</p>
             <Link to="/dtf-por-metro">Ver DTF por metro</Link>
           </div>
-          <Foto id="film" />
         </div>
         <div className="camino">
           <h3>Estampar o bordar mis prendas</h3>
@@ -70,7 +69,6 @@ const Landing = () => (
             <Link to="/impresion-dtf">Estampar con DTF</Link>
             <Link to="/bordado-computarizado">Bordar mi logo</Link>
           </div>
-          <Foto id="plancha" />
         </div>
         <div className="camino">
           <h3>Prendas ya personalizadas</h3>
@@ -109,7 +107,10 @@ const Landing = () => (
         <p className="tecnicas-guia">
           El bordado lleva un ponchado que se paga una sola vez por diseño. <Link to="/guias/dtf-vs-sublimacion-vs-serigrafia-vs-bordado">Lee la comparación completa</Link>
         </p>
-        <div className="fotos-par"><Foto id="bordadora" /><Foto id="puntada" /></div>
+        <p>
+          También hacemos DTF UV, que va en superficies rígidas como vasos y termos, no en tela.{' '}
+          <a href={whatsappUrl(`${QUOTE_INTRO} DTF UV.`)} target="_blank" rel="noreferrer">Preguntar por DTF UV en WhatsApp</a>
+        </p>
       </div>
     </section>
 
@@ -123,7 +124,10 @@ const Landing = () => (
       </div>
     </section>
 
-    <HowItWorks foto={<Foto id="pedido" />} />
+    <HowItWorks>
+      <p className="entrega">{ENTREGA_TEXTO}</p>
+      <a href={whatsappUrl(`${QUOTE_INTRO} un pedido urgente. Lo necesito para el día: `)} target="_blank" rel="noreferrer" className="btn btn-outline">Cotizar un urgente por WhatsApp</a>
+    </HowItWorks>
 
     <section className="section taller">
       <div className="container taller-grid">
@@ -138,7 +142,6 @@ const Landing = () => (
             <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">WhatsApp {BUSINESS.whatsappDisplay}</a>
           </div>
         </div>
-        <Foto id="fachada" />
       </div>
     </section>
 

@@ -29,6 +29,12 @@ const ProductCard = ({ product, plegada = false }) => {
       <div className="product-body">
         <h3 className="product-name">{product.name}</h3>
         <p className="product-desc">{product.description}</p>
+        {product.credito && (
+          <p className="product-credito">
+            Foto: <a href={product.credito.url} target="_blank" rel="noreferrer">{product.credito.autor}</a>,{' '}
+            <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noreferrer">CC BY 2.0</a>, recortada.
+          </p>
+        )}
 
         {plegada && (
           <button type="button" className="btn btn-outline product-elegir" aria-expanded={abierta} onClick={() => setAbierta((a) => !a)}>

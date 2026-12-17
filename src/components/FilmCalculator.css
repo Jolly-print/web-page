@@ -46,8 +46,9 @@
 .film-campo input[aria-invalid='true'] { border-color: var(--ink); text-decoration: underline wavy; }
 
 /* Alto fijo: el botón no brinca cuando cambia el texto. */
-.film-resultado { min-height: 104px; margin-bottom: 16px; font-size: 0.95rem; }
+.film-resultado { min-height: 132px; margin-bottom: 16px; font-size: 0.95rem; }
 .film-texto { font-size: 1.35rem; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+.film-precio { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
 .film-nota { margin-top: 10px; font-size: 0.95rem; }
 
 .film-otro {

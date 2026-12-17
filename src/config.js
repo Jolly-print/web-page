@@ -11,6 +11,12 @@ export const BUSINESS = {
 
 export const QUOTE_INTRO = 'Vi tu página en internet y quiero cotizar';
 
+export const PRECIO_METRO = 250;
+export const formatPesos = (n) => `$${n.toLocaleString('es-MX')} MXN`;
+export const PRECIO_METRO_TEXTO = `${formatPesos(PRECIO_METRO)} por metro, IVA incluido`;
+export const ENTREGA_TEXTO =
+  'La entrega normal es en 1 semana. Si te urge, también lo hacemos, pero lleva otro precio: dinos para qué día lo necesitas y te lo cotizamos aparte.';
+
 export const whatsappUrl = (message) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 

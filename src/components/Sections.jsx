@@ -11,13 +11,13 @@ const steps = [
   { title: 'Recibe tu pedido', text: 'Recoge en Monterrey o recíbelo por paquetería en cualquier estado.' },
 ];
 
-export const HowItWorks = ({ title = 'Cómo se pide', foto }) => (
+export const HowItWorks = ({ title = 'Cómo se pide', children }) => (
   <section id="como-funciona" className="section">
     <div className="container steps-wrap">
       <div>
         <h2 className="section-title">{title}</h2>
         <p className="section-subtitle">No pagas en línea: armas tu cotización y te atendemos por WhatsApp.</p>
-        {foto}
+        {children}
       </div>
       <ol className="steps">
         {steps.map(({ title: t, text }) => (

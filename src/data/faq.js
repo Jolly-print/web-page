@@ -1,6 +1,9 @@
+import { ENTREGA_TEXTO, PRECIO_METRO_TEXTO } from '../config';
+
 export const faqGeneral = [
   { q: '¿Cómo hago mi pedido?', a: 'Agrega las prendas al carrito eligiendo talla, color y técnica. Al dar clic en "Enviar cotización por WhatsApp" se abre un mensaje con todo tu pedido y te respondemos con el precio final.' },
-  { q: '¿Por qué no veo precios en la página?', a: 'El precio depende de la técnica, el tamaño del diseño y la cantidad de piezas. Por eso cotizamos cada pedido de forma personalizada para darte el mejor precio.' },
+  { q: '¿Cuánto cuesta?', a: `El DTF por metro cuesta ${PRECIO_METRO_TEXTO.replace(' por metro', '')}. En prendas personalizadas el precio depende de la técnica, el tamaño del diseño y la cantidad de piezas, así que cotizamos cada pedido.` },
+  { q: '¿En cuánto tiempo entregan? ¿Toman urgentes?', a: ENTREGA_TEXTO },
   { q: '¿Hay algún cargo adicional?', a: 'Toda personalización requiere un cobro único de digitalización o ponchado de tu diseño. Se incluye en la cotización y solo se paga una vez por diseño.' },
   { q: '¿Hacen envíos fuera de Monterrey?', a: 'Sí, enviamos a los 32 estados de la República por paquetería. También puedes recoger tu pedido en nuestro punto en el Centro de Monterrey.' },
   { q: '¿Qué técnica me conviene?', a: 'DTF para diseños a todo color, bordado para uniformes y gorras, y sublimación para prendas deportivas claras de poliéster. Te asesoramos sin costo.' },

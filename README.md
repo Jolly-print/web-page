@@ -62,4 +62,5 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 - El carrito no calcula precios finales: solo arma un mensaje de WhatsApp con los artículos y opciones seleccionadas para que el equipo de Jolly Print cotice manualmente (la personalización tiene un costo único de digitalización/ponchado que depende del diseño).
 - El catálogo de productos vive en `src/data/products.js`; para agregar o editar prendas se edita ese archivo y se colocan las imágenes correspondientes en `public/`.
 - Cada prenda lleva `color`: el de su foto. Es el color inicial; si eligen otro, la tarjeta avisa que la foto es de referencia.
-- Fotos del taller: guarda el archivo en `public/fotos/` con el nombre de `src/data/fotos.js` y cambia `lista` a `true`. Mientras tanto no se muestra nada.
+- Precio por metro y texto de entrega: `PRECIO_METRO` y `ENTREGA_TEXTO` en `src/config.js`.
+- `public/playera_cuello_v.webp` es CC BY 2.0: si se usa, se conserva el crédito (`credito` en `products.js`).

@@ -195,6 +195,7 @@ button { border: none; background: none; cursor: pointer; }
 @media (max-width: 560px) {
   .container { padding: 0 16px; }
   .btn-lg { padding: 16px 24px; }
+  .btn { white-space: normal; line-height: 1.2; }
 }
 
 @media (prefers-reduced-motion: reduce) {

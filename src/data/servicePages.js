@@ -1,3 +1,5 @@
+import { ENTREGA_TEXTO, PRECIO_METRO_TEXTO } from '../config';
+
 // Dedicated SEO landing pages, one per service / search intent.
 export const servicePages = [
   {
@@ -65,7 +67,7 @@ export const servicePages = [
       { q: '¿Cuántas piezas tengo que pedir?', a: 'Cotizamos pedidos chicos y grandes. El precio por pieza mejora conforme aumenta la cantidad, y el ponchado se paga una sola vez por diseño.' },
       { q: '¿Puedo llevar mis propias prendas?', a: 'Sí. Con el servicio de bordado en tu prenda tú pones las playeras, polos o gorras y nosotros bordamos tu logo.' },
       { q: '¿Qué archivo necesito?', a: 'Tu logo en la mejor calidad que tengas: PNG o JPG grande, PDF o vectorial. A partir de ahí hacemos el ponchado.' },
-      { q: '¿Cuánto tarda mi pedido?', a: 'Depende de la cantidad de piezas y del diseño. Te damos la fecha de entrega en tu cotización.' },
+      { q: '¿Cuánto tarda mi pedido?', a: ENTREGA_TEXTO },
     ],
     related: ['gorras-personalizadas', 'uniformes-empresariales', 'impresion-dtf'],
   },
@@ -136,7 +138,7 @@ export const servicePages = [
     h1: ['DTF por metro de', '58 cm de ancho'],
     intro:
       'Vendemos film DTF impreso por metro lineal, con 58 cm de ancho, listo para que lo planches en tu taller o negocio. Ideal para emprendedores, talleres de personalización y marcas que estampan sus propias prendas.',
-    bullets: ['58 cm de ancho', 'Te ayudamos a armar tu hoja', 'Envíos a todo México'],
+    bullets: [PRECIO_METRO_TEXTO, '58 cm de ancho', 'Te ayudamos a armar tu hoja', 'Envíos a todo México'],
     img: '/servicios/dtf-metro.svg',
     imgAlt: 'Rollo de film DTF de 58 cm de ancho con varios diseños impresos',
     waTopic: 'DTF por metro',
@@ -172,6 +174,7 @@ export const servicePages = [
       },
     ],
     faq: [
+      { q: '¿Cuánto cuesta el metro?', a: `${PRECIO_METRO_TEXTO}.` },
       { q: '¿Qué medida tiene el DTF por metro?', a: '58 cm de ancho por metro lineal. Puedes pedir varios metros en el mismo pedido.' },
       { q: '¿Manejan medidas especiales?', a: 'Pregúntanos por WhatsApp y te cotizamos la medida que necesites.' },
       { q: '¿Lo puedo aplicar con plancha doméstica?', a: 'Recomendamos plancha térmica para que la temperatura y la presión sean parejas en todo el diseño.' },
@@ -190,7 +193,7 @@ export const servicePages = [
     intro:
       'La sublimación convierte la tinta en gas para que se integre a las fibras del poliéster: el diseño no se siente, no se cuartea y la prenda sigue respirando. Es la técnica ideal para jerseys deportivos y prendas claras de poliéster.',
     bullets: ['No se siente al tacto', 'No se cuartea', 'Ideal para deportes'],
-    img: 'https://images.unsplash.com/photo-1581655353564-df123a1eb820?auto=format&fit=crop&w=900&q=70',
+    img: '/playera_dryfit.webp',
     imgAlt: 'Playera deportiva dry-fit para sublimar',
     waTopic: 'sublimación',
     sections: [

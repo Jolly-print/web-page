@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { coloresDe, productsData } from './products.js';
 
 test('cada prenda empieza en el color de su foto y no repite colores', () => {
@@ -14,4 +15,8 @@ test('la sudadera negra y el polo azul marino ya no empiezan en blanco', () => {
   const color = (id) => productsData.find((p) => p.id === id).color.name;
   assert.equal(color(8), 'Negro');
   assert.equal(color(5), 'Azul marino');
+});
+
+test('todas las fotos del catálogo están en el proyecto', () => {
+  for (const p of productsData) assert.ok(existsSync(new URL(`../../public${p.img}`, import.meta.url)), p.img);
 });

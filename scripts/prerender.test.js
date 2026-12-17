@@ -1,8 +1,7 @@
 // Checks the prerendered output in dist/ (npm test builds first).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { FOTOS } from '../src/data/fotos.js';
+import { readFileSync } from 'node:fs';
 
 const html = (path) => readFileSync(new URL(`../dist${path}/index.html`, import.meta.url), 'utf8');
 const robots = (path) => html(path).match(/<meta name="robots" content="([^"]*)"/)[1];
@@ -37,11 +36,4 @@ test('home keeps the Monterrey WhatsApp, structured data and every internal link
   assert.match(home, /"@type":"LocalBusiness"/);
   const links = new Set([...home.matchAll(/href="(\/[^"#?.]*)["#?]/g)].map((m) => m[1].replace(/\/$/, '')));
   for (const path of links) assert.ok(html(path), path);
-});
-
-test('a workshop photo is shown only once it is marked as ready and its file exists', () => {
-  for (const { archivo, lista } of Object.values(FOTOS)) {
-    assert.equal(html('').includes(`/fotos/${archivo}`), lista, archivo);
-    if (lista) assert.ok(existsSync(new URL(`../dist/fotos/${archivo}`, import.meta.url)), archivo);
-  }
 });
