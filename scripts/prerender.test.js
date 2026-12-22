@@ -2,6 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { estados } from '../src/data/estados.js';
+import { ciudades } from '../src/data/ciudades.js';
+import { piezasPorMetro } from '../src/data/ciudadPages.js';
 
 const html = (path) => readFileSync(new URL(`../dist${path}/index.html`, import.meta.url), 'utf8');
 const robots = (path) => html(path).match(/<meta name="robots" content="([^"]*)"/)[1];
@@ -13,13 +16,40 @@ test('home targets bordados, DTF, DTF UV and sublimación', () => {
   assert.match(home, /<h1[^>]*>Bordados, DTF, DTF UV y sublimación en Monterrey<\/h1>/);
 });
 
-test('only the local state page is indexed and listed in the sitemap', () => {
-  assert.equal(robots('/estados/nuevo-leon'), 'index, follow');
-  assert.ok(sitemap.includes('/estados/nuevo-leon<'));
-  for (const slug of ['jalisco', 'ciudad-de-mexico', 'zacatecas']) {
-    assert.equal(robots(`/estados/${slug}`), 'noindex');
-    assert.ok(!sitemap.includes(`/estados/${slug}<`));
+test('all 32 state pages are indexed and listed in the sitemap', () => {
+  assert.equal(estados.length, 32);
+  for (const { slug } of estados) {
+    assert.equal(robots(`/estados/${slug}`), 'index, follow', slug);
+    assert.ok(sitemap.includes(`/estados/${slug}<`), slug);
   }
+});
+
+test('every city page has its own title, h1, image, price table and FAQ', () => {
+  const titles = new Set();
+  for (const { path, lugar } of ciudades) {
+    const page = html(path);
+    const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
+    const title = page.match(/<title>(.*?)<\/title>/)[1];
+    assert.equal(title, `Venta De Uniformes Con Impresión DTF En ${lugar} Precio`);
+    assert.equal(main.match(/<h1[^>]*>(.*?)<\/h1>/)[1], title);
+    assert.ok(!titles.has(title), title);
+    titles.add(title);
+    assert.equal(robots(path), 'index, follow', path);
+    assert.ok(sitemap.includes(`${path}<`), path);
+    assert.ok([...main.matchAll(/<img[^>]* alt="([^"]*)"/g)].some((m) => m[1].includes(lugar)), path);
+    assert.match(main, /<h2/);
+    assert.match(main, /<h3/);
+    assert.match(main, /<table>.*\$250 MXN \+ IVA.*<\/table>/s);
+    const preguntas = [...main.matchAll(/class="faq-q"[^>]*><span>(.*?)<\/span>/g)].map((m) => m[1]);
+    assert.ok(preguntas.length >= 4 && new Set(preguntas).size === preguntas.length, path);
+  }
+  assert.equal(ciudades.length, new Set(ciudades.map((c) => c.path)).size);
+});
+
+test('designs that fit in one metre of film', () => {
+  assert.equal(piezasPorMetro(10, 10), 45);
+  assert.equal(piezasPorMetro(21.5, 28), 8);
+  assert.equal(piezasPorMetro(28, 43), 4);
 });
 
 test('service pages stay indexed and in the sitemap', () => {

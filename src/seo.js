@@ -1,4 +1,6 @@
 import { estados, findEstado } from './data/estados';
+import { ciudades, findCiudad } from './data/ciudades';
+import { tituloCiudad, descripcionCiudad } from './data/ciudadPages';
 import { servicePages, findServicePage } from './data/servicePages';
 import { guias, findGuia, GUIAS_PUBLISHED } from './data/guias';
 import { BUSINESS } from './config';
@@ -47,8 +49,6 @@ const estadoMeta = (estado) => {
   const isLocal = estado.slug === 'nuevo-leon';
   const near = isLocal ? 'Recolección en Monterrey' : `Envíos a ${estado.cities.slice(0, 3).join(', ')}`;
   return {
-    // shortcut: 31 of 32 state pages are near-duplicates, so only the local one is indexed; index each once it has unique content.
-    noindex: !isLocal,
     title: `Playeras personalizadas en ${estado.name} | Jolly Print`,
     description: `Playeras, sudaderas, gorras y uniformes personalizados con DTF, bordado y sublimación en ${estado.name}. DTF por metro de 58 cm. ${near} y todo el estado. Cotiza gratis por WhatsApp.`,
   };
@@ -129,6 +129,30 @@ export const routeMeta = (pathname) => {
       jsonLd: [breadcrumbs([['Inicio', '/'], ['Envíos por estado', '/estados'], [estado.name, path]])],
     };
   }
+
+  const ciudadMatch = path.match(/^\/estados\/([^/]+)\/([^/]+)$/);
+  const ciudad = ciudadMatch && findCiudad(ciudadMatch[1], ciudadMatch[2]);
+  if (ciudad) {
+    const description = descripcionCiudad(ciudad);
+    return {
+      title: tituloCiudad(ciudad),
+      description,
+      path,
+      jsonLd: [
+        breadcrumbs([['Inicio', '/'], ['Envíos por estado', '/estados'], [ciudad.estado.name, `/estados/${ciudad.estado.slug}`], [ciudad.name, path]]),
+        {
+          '@context': 'https://schema.org',
+          '@type': 'Service',
+          name: `Uniformes con impresión DTF en ${ciudad.lugar}`,
+          serviceType: 'Uniformes con impresión DTF',
+          description,
+          provider,
+          areaServed: { '@type': 'City', name: ciudad.name },
+          url: SITE_URL + path,
+        },
+      ],
+    };
+  }
   return { ...NOT_FOUND, path, notFound: true };
 };
 
@@ -137,6 +161,7 @@ export const PRERENDER_PATHS = [
   ...servicePages.map((p) => `/${p.slug}`),
   ...guias.map((g) => `/guias/${g.slug}`),
   ...estados.map((e) => `/estados/${e.slug}`),
+  ...ciudades.map((c) => c.path),
 ];
 
 

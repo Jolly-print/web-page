@@ -76,3 +76,6 @@
 .prose-table tbody th { font-weight: 700; color: var(--ink); background: var(--bg-soft); }
 .prose-table td { color: var(--ink-soft); }
 .prose-table tr:last-child th, .prose-table tr:last-child td { border-bottom: none; }
+
+.prose h3 { font-size: 1.15rem; margin: 20px 0 6px; }
+.prose-table + p { margin-top: 14px; }

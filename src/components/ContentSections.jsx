@@ -19,6 +19,12 @@ const ContentSections = ({ sections }) => (
               {s.list.map((t) => <li key={t}>{t}</li>)}
             </ul>
           )}
+          {s.items?.map((it) => (
+            <div key={it.h3}>
+              <h3>{it.h3}</h3>
+              <p>{it.p}</p>
+            </div>
+          ))}
           {s.table && (
             <div className="prose-table">
               <table>
@@ -35,6 +41,7 @@ const ContentSections = ({ sections }) => (
               </table>
             </div>
           )}
+          {s.nota && <p>{s.nota}</p>}
           {s.catalog && (
             <Link className="prose-link" to={typeof s.catalog === 'string' ? `/catalogo?categoria=${s.catalog}` : '/catalogo'}>
               Ver modelos en el catálogo

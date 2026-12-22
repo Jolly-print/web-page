@@ -8,6 +8,7 @@ import ProductCard from '../components/ProductCard';
 import { HowItWorks, Services, Faq, CtaBand } from '../components/Sections';
 import NotFound from './NotFound';
 import { findEstado, estados } from '../data/estados';
+import { ciudadesDe } from '../data/ciudades';
 import { productsData } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { QUOTE_INTRO } from '../config';
@@ -101,9 +102,9 @@ const EstadoLanding = () => {
             </p>
           </div>
           <div className="city-card">
-            <h3><MapPin size={18} /> Principales ciudades</h3>
+            <h3><MapPin size={18} /> Uniformes por ciudad</h3>
             <ul>
-              {estado.cities.map((c) => <li key={c}>{c}</li>)}
+              {ciudadesDe(estado.slug).map((c) => <li key={c.slug}><Link to={c.path}>{c.name}</Link></li>)}
               <li className="city-more">y todo {estado.name}</li>
             </ul>
           </div>

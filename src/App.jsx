@@ -9,6 +9,7 @@ import Cart from './pages/Cart';
 import Servicios from './pages/Servicios';
 import Estados from './pages/Estados';
 import EstadoLanding from './pages/EstadoLanding';
+import CiudadLanding from './pages/CiudadLanding';
 import AvisoPrivacidad from './pages/AvisoPrivacidad';
 import ServicePage from './pages/ServicePage';
 import Guias from './pages/Guias';
@@ -38,6 +39,7 @@ function App() {
             <Route path="/carrito" element={<Cart />} />
             <Route path="/estados" element={<Estados />} />
             <Route path="/estados/:slug" element={<EstadoLanding />} />
+            <Route path="/estados/:slug/:ciudad" element={<CiudadLanding />} />
             <Route path="/aviso-de-privacidad" element={<AvisoPrivacidad />} />
             {servicePages.map((p) => (
               <Route key={p.slug} path={`/${p.slug}`} element={<ServicePage key={p.slug} page={p} />} />

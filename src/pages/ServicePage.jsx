@@ -11,7 +11,7 @@ import { QUOTE_INTRO, whatsappUrl } from '../config';
 import './ServicePage.css';
 import { lowerFirst } from '../utils/text';
 
-const ServicePage = ({ page }) => {
+const ServicePage = ({ page, children }) => {
   const message = `${QUOTE_INTRO} ${page.waTopic}.`;
   const configurator = page.configurator && SERVICES.find((s) => s.id === page.configurator);
   const related = page.related.map(findServicePage).filter(Boolean);
@@ -32,12 +32,12 @@ const ServicePage = ({ page }) => {
     <div className="service-page">
       <header className="service-hero">
         <div className="container">
-          <Breadcrumbs items={[{ label: 'Inicio', to: '/' }, { label: 'Servicios', to: '/servicios' }, { label: page.nav }]} />
+          <Breadcrumbs items={page.breadcrumbs || [{ label: 'Inicio', to: '/' }, { label: 'Servicios', to: '/servicios' }, { label: page.nav }]} />
           <div className="service-hero-grid">
             <div>
               <span className="eyebrow">{page.eyebrow}</span>
               <h1>
-                {page.h1[0]} {page.h1[1]}
+                {[page.h1].flat().join(' ')}
               </h1>
               <p className="service-intro">{page.intro}</p>
               <div className="service-ctas">
@@ -92,7 +92,7 @@ const ServicePage = ({ page }) => {
 
       {!page.configuratorFirst && configuratorBlock}
 
-      <Faq items={page.faq} title={`Preguntas sobre ${lowerFirst(page.nav)}`} />
+      <Faq items={page.faq} title={page.faqTitulo || `Preguntas sobre ${lowerFirst(page.nav)}`} />
 
       <section className="section section-soft">
         <div className="container">
@@ -114,6 +114,8 @@ const ServicePage = ({ page }) => {
           </div>
         </div>
       </section>
+
+      {children}
 
       <CtaBand title={`Cotiza ${lowerFirst(page.nav)} hoy`} text="Te respondemos por WhatsApp con precio y fecha de entrega." message={message} />
     </div>

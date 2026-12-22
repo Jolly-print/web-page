@@ -96,7 +96,7 @@
 @media (max-width: 960px) {
   .service-hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .service-hero-img { max-width: 460px; width: 100%; margin: 0 auto; }
-  .service-body { grid-template-columns: 1fr; gap: 40px; }
+  .service-body { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .service-aside { position: static; }
 }
 
