@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import FilmCalculator from '../components/FilmCalculator';
+import Mayoreo from '../components/Mayoreo';
 import ProductCard from '../components/ProductCard';
 import { HowItWorks, Faq } from '../components/Sections';
 import { productsData } from '../data/products';
@@ -117,6 +118,7 @@ const Landing = () => (
     <section className="section prendas">
       <div className="container">
         <h2 className="section-title">Prendas para personalizar</h2>
+        <Mayoreo />
         <div className="prendas-grid">
           {PRENDAS_INICIO.map((p) => <ProductCard key={p.id} product={p} plegada />)}
         </div>

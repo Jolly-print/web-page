@@ -1,0 +1,6 @@
+.mayoreo { padding: 18px 20px; margin-bottom: 28px; background: var(--amarillo); color: var(--ink); }
+.mayoreo-titulo { font-size: 1.15rem; font-weight: 800; line-height: 1.25; margin-bottom: 4px; }
+.mayoreo ol { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 14px; }
+.mayoreo li { padding-top: 6px; border-top: 6px solid rgba(28, 27, 25, 0.2); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mayoreo li.is-listo { border-top-color: var(--ink); }
+.mayoreo li[aria-current] { font-weight: 800; }

@@ -2,7 +2,7 @@
 
 Sitio web de catálogo para Jolly Print, un taller de personalización textil (impresión DTF, bordado computarizado y sublimación) ubicado en Monterrey, N.L., México.
 
-Los usuarios exploran el catálogo, configuran talla / técnica / color por prenda, arman una "cotización" en el carrito y la envían por WhatsApp para recibir un precio final — no hay checkout ni pagos en línea, ya que los costos de personalización varían por diseño y cantidad.
+Los usuarios exploran el catálogo, configuran talla / técnica / color por prenda, arman una "cotización" en el carrito y la envían por WhatsApp para confirmar el precio final — no hay checkout ni pagos en línea.
 
 ## Stack
 
@@ -59,8 +59,8 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 ## Notas
 
 - El mensaje de WhatsApp siempre inicia con "Vi tu página en internet y quiero cotizar…" (ver `QUOTE_INTRO` en `src/config.js`).
-- El carrito no calcula precios finales: solo arma un mensaje de WhatsApp con los artículos y opciones seleccionadas para que el equipo de Jolly Print cotice manualmente (la personalización tiene un costo único de digitalización/ponchado que depende del diseño).
+- Precios: cada prenda lleva `precio` y `minimo` en `src/data/products.js`; los escalones de mayoreo (piezas totales en el carrito) están en `src/utils/precios.js`. El carrito da un total estimado; bordado, prendas lisas y servicios se cotizan por WhatsApp.
 - El catálogo de productos vive en `src/data/products.js`; para agregar o editar prendas se edita ese archivo y se colocan las imágenes correspondientes en `public/`.
-- Cada prenda lleva `color`: el de su foto. Es el color inicial; si eligen otro, la tarjeta avisa que la foto es de referencia.
+- Cada prenda lleva `color`: el de su foto. Es el color inicial; si eligen otro, se pinta la foto con `public/tinta/<foto>.webp` (640 × 640, solo la tela en blanco y el resto transparente). Una prenda nueva necesita su capa.
 - Precio por metro y texto de entrega: `PRECIO_METRO` y `ENTREGA_TEXTO` en `src/config.js`.
 - `public/playera_cuello_v.webp` es CC BY 2.0: si se usa, se conserva el crédito (`credito` en `products.js`).

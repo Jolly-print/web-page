@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { estados } from '../src/data/estados.js';
 import { ciudades } from '../src/data/ciudades.js';
+import { productsData } from '../src/data/products.js';
 import { piezasPorMetro } from '../src/data/ciudadPages.js';
 
 const html = (path) => readFileSync(new URL(`../dist${path}/index.html`, import.meta.url), 'utf8');
@@ -44,6 +45,14 @@ test('every city page has its own title, h1, image, price table and FAQ', () => 
     assert.ok(preguntas.length >= 4 && new Set(preguntas).size === preguntas.length, path);
   }
   assert.equal(ciudades.length, new Set(ciudades.map((c) => c.path)).size);
+});
+
+test('every state and city page lists the price of every product', () => {
+  const paths = [...estados.map((e) => `/estados/${e.slug}`), ...ciudades.map((c) => c.path)];
+  for (const path of paths) {
+    const page = html(path);
+    for (const p of productsData) assert.ok(page.includes(`<th scope="row">${p.name}</th><td>$${p.precio}</td>`), `${path} ${p.name}`);
+  }
 });
 
 test('designs that fit in one metre of film', () => {

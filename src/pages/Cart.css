@@ -86,6 +86,15 @@
   border-bottom: 1px solid var(--line);
 }
 
+.summary-row { gap: 16px; }
+.summary-row strong { white-space: nowrap; }
+.summary-ahorro { color: var(--tapete); font-weight: 600; }
+.summary-total { font-weight: 600; }
+.summary-total strong { font-size: 1.35rem; }
+
+.cart-item-precio { margin-top: 8px; }
+.cart-item-precio s { color: var(--muted); }
+
 .summary-field { display: grid; gap: 6px; font-size: 0.88rem; font-weight: 600; color: var(--ink-soft); }
 
 .summary-field select {

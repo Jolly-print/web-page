@@ -6,13 +6,18 @@ import StateSwitcher from '../components/StateSwitcher';
 import ServiceCards from '../components/ServiceCards';
 import ProductCard from '../components/ProductCard';
 import { HowItWorks, Services, Faq, CtaBand } from '../components/Sections';
+import ContentSections from '../components/ContentSections';
 import NotFound from './NotFound';
 import { findEstado, estados } from '../data/estados';
 import { ciudadesDe } from '../data/ciudades';
 import { productsData } from '../data/products';
+import { seccionPrecios } from '../utils/precios';
+import Mayoreo from '../components/Mayoreo';
 import { useCart } from '../context/CartContext';
-import { QUOTE_INTRO } from '../config';
+import { PRECIO_METRO, QUOTE_INTRO, formatPesos } from '../config';
 import './EstadoLanding.css';
+
+const PRECIO_DTF = `DTF a ${formatPesos(PRECIO_METRO)} por metro + IVA`;
 
 const useCaseIcons = [Briefcase, PartyPopper, GraduationCap, Trophy, Store, Building2];
 
@@ -28,8 +33,8 @@ const buildContent = (estado) => {
       ? `Personalizamos desde el Centro de Monterrey para todo ${name}: ${cityList}. Recoge en nuestro punto o recíbelo en tu domicilio.`
       : `Personalizamos tus prendas en Monterrey y las enviamos por paquetería a ${cityList} y cualquier municipio de ${name}.`,
     bullets: isLocal
-      ? ['Recolección en Monterrey', 'Precio por WhatsApp', 'DTF · Bordado · Sublimación']
-      : [`Envíos a todo ${name}`, 'Precio por WhatsApp', 'DTF · Bordado · Sublimación'],
+      ? ['Recolección en Monterrey', PRECIO_DTF, 'DTF · Bordado · Sublimación']
+      : [`Envíos a todo ${name}`, PRECIO_DTF, 'DTF · Bordado · Sublimación'],
     waMessage: `${QUOTE_INTRO} playeras personalizadas para ${name}.`,
     useCases: [
       { title: 'Uniformes para empresas', text: `Polos, camisas y chalecos bordados para negocios de ${mainCity} y todo ${name}.` },
@@ -52,7 +57,7 @@ const buildContent = (estado) => {
       },
       {
         q: '¿Puedo pedir pocas piezas?',
-        a: 'Cotizamos pedidos de todos los tamaños. Mientras más piezas, mejor precio por unidad. Escríbenos y te asesoramos según tu presupuesto.',
+        a: 'Sí, desde una pieza. El precio por prenda baja a partir de 6 piezas y vuelve a bajar en 12, 25, 50 y 100, aunque combines prendas distintas.',
       },
       {
         q: '¿Qué necesito para mandar mi diseño?',
@@ -111,6 +116,12 @@ const EstadoLanding = () => {
         </div>
       </section>
 
+      <section className="section estado-precios">
+        <div className="container">
+          <ContentSections sections={[seccionPrecios(estado.name)]} />
+        </div>
+      </section>
+
       <section className="section section-warm">
         <div className="container">
           <div className="section-head">
@@ -118,6 +129,7 @@ const EstadoLanding = () => {
             <h2 className="section-title">Lo más pedido en {estado.name}</h2>
             <p className="section-subtitle">Elige color, talla y técnica y agrégalo al carrito.</p>
           </div>
+          <Mayoreo />
           <div className="products-grid">
             {productsData.slice(0, 8).map((p) => <ProductCard key={p.id} product={p} />)}
           </div>

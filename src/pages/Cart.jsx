@@ -2,8 +2,12 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, AlertCircle, ChevronDown } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { buildCartMessage, cartTotals, formatQty, whatsappUrl } from '../config';
+import { buildCartMessage, cartTotals, formatPesos, formatQty, whatsappUrl } from '../config';
 import { estados } from '../data/estados';
+import { productsData } from '../data/products';
+import { cotizarCarrito } from '../utils/precios';
+import Mayoreo from '../components/Mayoreo';
+import PrendaFoto from '../components/PrendaFoto';
 import './Cart.css';
 
 const Cart = () => {
@@ -11,7 +15,8 @@ const Cart = () => {
   const totals = cartTotals(cart);
   const [showPreview, setShowPreview] = useState(false);
 
-  const message = buildCartMessage(cart, estado);
+  const cotizacion = cotizarCarrito(cart);
+  const message = buildCartMessage(cart, estado, cotizacion);
 
   if (cart.length === 0) {
     return (
@@ -33,12 +38,17 @@ const Cart = () => {
     <div className="cart container">
       <Link to="/catalogo" className="cart-back"><ArrowLeft size={18} /> Seguir agregando prendas</Link>
       <h1 className="cart-title">Carrito</h1>
+      <Mayoreo />
 
       <div className="cart-layout">
         <ul className="cart-items">
-          {cart.map((item, index) => (
+          {cart.map((item, index) => {
+            const prenda = productsData.find((p) => p.id === item.id);
+            return (
             <li key={item.key} className="cart-item">
-              <img src={item.img} alt={item.name} className="cart-item-img" />
+              {prenda
+                ? <PrendaFoto product={prenda} color={item.options.Color} className="cart-item-img" />
+                : <img src={item.img} alt={item.name} className="cart-item-img" />}
               <div className="cart-item-info">
                 <h3>{item.name}</h3>
                 <div className="cart-item-tags">
@@ -48,6 +58,14 @@ const Cart = () => {
                     </span>
                   ))}
                 </div>
+                <p className="cart-item-precio">
+                  {cotizacion.unitarios[index] ? (
+                    <>
+                      {cotizacion.unitarios[index] < prenda?.precio && <><span className="sr-only">Antes </span><s>${prenda.precio}</s> </>}
+                      ${cotizacion.unitarios[index]} {item.unit === 'm' ? 'por metro' : 'c/u'} · <strong>{formatPesos(cotizacion.unitarios[index] * item.quantity)}</strong>
+                    </>
+                  ) : 'Precio por cotizar'}
+                </p>
                 <span className="cart-item-unit">{item.unit === 'm' ? 'Cantidad en metros' : 'Cantidad en piezas'}</span>
               </div>
               <div className="qty" aria-label="Cantidad">
@@ -66,7 +84,8 @@ const Cart = () => {
                 <Trash2 size={18} />
               </button>
             </li>
-          ))}
+            );
+          })}
         </ul>
 
         <aside className="cart-summary">
@@ -85,6 +104,19 @@ const Cart = () => {
             <div className="summary-row">
               <span>DTF por metro</span>
               <strong>{formatQty(totals.metros, 'm')}</strong>
+            </div>
+          )}
+
+          {cotizacion.ahorro > 0 && (
+            <div className="summary-row summary-ahorro">
+              <span>Ahorras por mayoreo</span>
+              <strong>{formatPesos(cotizacion.ahorro)}</strong>
+            </div>
+          )}
+          {cotizacion.total > 0 && (
+            <div className="summary-row summary-total">
+              <span>Total estimado, más IVA{cotizacion.porCotizar && ' y lo que falta cotizar'}</span>
+              <strong>{formatPesos(cotizacion.total)}</strong>
             </div>
           )}
 

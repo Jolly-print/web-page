@@ -1,0 +1,12 @@
+.prenda-foto { position: relative; display: block; overflow: hidden; }
+.prenda-foto img { width: 100%; height: 100%; object-fit: cover; }
+
+.prenda-tinta {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-blend-mode: multiply;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  mask-mode: alpha;
+}

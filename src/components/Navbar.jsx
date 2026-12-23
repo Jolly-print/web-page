@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { ShoppingBag, Menu, X } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import ServicesMenu from './ServicesMenu';
+import StatesMenu from './StatesMenu';
 import './Navbar.css';
 
 const links = [
@@ -42,6 +43,7 @@ const Navbar = () => {
               <NavLink key={l.to} to={l.to} end={l.end} className="nav-link">{l.label}</NavLink>
             ))}
             <ServicesMenu />
+            <StatesMenu />
           </div>
 
           <div className="navbar-actions">

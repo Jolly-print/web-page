@@ -28,22 +28,25 @@ export const cartTotals = (cart) => ({
   metros: cart.filter((i) => i.unit === 'm').reduce((sum, i) => sum + i.quantity, 0),
 });
 
-export const buildCartMessage = (cart, estado) => {
+// cotizacion: la de cotizarCarrito (utils/precios.js).
+export const buildCartMessage = (cart, estado, { unitarios, total, porCotizar }) => {
   const lines = [`${QUOTE_INTRO} lo siguiente:`, ''];
   cart.forEach((item, i) => {
     lines.push(`${i + 1}. *${item.name}* (${formatQty(item.quantity, item.unit)})`);
     const opts = Object.entries(item.options).map(([k, v]) => `${k}: ${v}`).join(' | ');
     if (opts) lines.push(`   ${opts}`);
+    lines.push(unitarios[i] ? `   ${formatPesos(unitarios[i])} c/u = ${formatPesos(unitarios[i] * item.quantity)}` : '   Precio por cotizar');
   });
   const { piezas, metros } = cartTotals(cart);
   lines.push('');
   if (piezas) lines.push(`Total de piezas: ${piezas}`);
   if (metros) lines.push(`Total de DTF: ${formatQty(metros, 'm')}`);
+  if (total) lines.push(`Total estimado: ${formatPesos(total)} + IVA${porCotizar ? ', más lo que falta cotizar' : ''}`);
   if (estado) lines.push(`Envío a: ${estado}`);
   lines.push(
     '',
     'Entiendo que la personalización lleva un cobro único de digitalización / ponchado del diseño.',
-    'Quedo atento(a) al precio. ¡Gracias!'
+    'Quedo atento(a) al precio final. ¡Gracias!'
   );
   return lines.join('\n');
 };

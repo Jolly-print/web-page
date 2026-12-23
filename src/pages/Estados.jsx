@@ -2,16 +2,16 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, MapPin } from 'lucide-react';
 import { estados, REGIONES } from '../data/estados';
+import { ciudadesDe } from '../data/ciudades';
+import { normalize } from '../utils/text';
 import { CtaBand } from '../components/Sections';
 import './Estados.css';
-
-const normalize = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 const Estados = () => {
   const [query, setQuery] = useState('');
 
   const q = normalize(query.trim());
-  const matches = (e) => !q || normalize(`${e.name} ${e.capital} ${e.cities.join(' ')}`).includes(q);
+  const matches = (e) => !q || normalize(`${e.name} ${e.capital} ${ciudadesDe(e.slug).map((c) => c.name).join(' ')}`).includes(q);
   const visible = estados.filter(matches);
 
   return (

@@ -135,7 +135,7 @@ const FilmCalculator = ({ title }) => {
 
         <div className="film-mesa">
           <div
-            className={`film-tapete ${largo > 100 ? 'es-largo' : ''}`}
+            className="film-tapete"
             style={{ '--largo': largo }}
             role="img"
             aria-label={`Film de ${ANCHO_FILM} cm de ancho: ${textoResultado(dibujo, film)}`}

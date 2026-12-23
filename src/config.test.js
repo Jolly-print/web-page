@@ -29,6 +29,6 @@ test('el mensaje del carrito conserva prendas, metros y estado', () => {
     { name: 'Polo', unit: 'pzas', quantity: 2, options: { Talla: 'M', Color: 'Azul marino' } },
     { name: 'DTF por metro', unit: 'm', quantity: 3, options: {} },
   ];
-  const mensaje = buildCartMessage(cart, 'Jalisco');
-  for (const parte of ['1. *Polo* (2 piezas)', 'Talla: M | Color: Azul marino', 'Total de DTF: 3 metros', 'Envío a: Jalisco']) assert.ok(mensaje.includes(parte), parte);
+  const mensaje = buildCartMessage(cart, 'Jalisco', { unitarios: [null, 250], total: 750, porCotizar: true });
+  for (const parte of ['1. *Polo* (2 piezas)', 'Talla: M | Color: Azul marino', 'Total de DTF: 3 metros', 'Envío a: Jalisco', 'Precio por cotizar', '$250 MXN c/u = $750 MXN', 'Total estimado: $750 MXN + IVA, más lo que falta cotizar']) assert.ok(mensaje.includes(parte), parte);
 });
