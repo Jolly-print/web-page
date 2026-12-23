@@ -4,6 +4,7 @@ import { findServicePage } from '../data/servicePages';
 import { findGuia } from '../data/guias';
 import './ContentSections.css';
 import { lowerFirst } from '../utils/text';
+import { BUSINESS, QUOTE_INTRO, whatsappUrl } from '../config';
 
 const ContentSections = ({ sections }) => (
   <div className="prose">
@@ -17,6 +18,12 @@ const ContentSections = ({ sections }) => (
           {s.list && (
             <ul>
               {s.list.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          )}
+          {s.contacto && (
+            <ul>
+              <li>Llamadas: <a href={`tel:+${BUSINESS.telefono}`}>{BUSINESS.telefonoDisplay}</a></li>
+              <li>WhatsApp: <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer">{BUSINESS.whatsappDisplay}</a></li>
             </ul>
           )}
           {s.items?.map((it) => (

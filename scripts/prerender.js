@@ -30,7 +30,7 @@ const page = (path) => {
   let html = template;
   html = setTag(html, /<title>.*?<\/title>/, `<title>${title}</title>`);
   html = setTag(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`);
-  html = setTag(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${meta.noindex ? 'noindex' : 'index, follow'}" />`);
+  html = setTag(html, /<meta name="robots" content="[^"]*" \/>/, `<meta name="robots" content="${meta.noindex ? 'noindex, follow' : 'index, follow'}" />`);
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${url}" />`);
   html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`);
   html = setTag(html, /<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${description}" />`);

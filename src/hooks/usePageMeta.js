@@ -19,6 +19,6 @@ export const useRouteMeta = () => {
     setMeta('meta[property="og:description"]', 'content', meta.description);
     setMeta('meta[property="og:url"]', 'content', url);
     setMeta('link[rel="canonical"]', 'href', url);
-    setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex' : 'index, follow');
+    setMeta('meta[name="robots"]', 'content', meta.noindex ? 'noindex, follow' : 'index, follow');
   }, [pathname]);
 };

@@ -37,6 +37,9 @@ const MAS_CIUDADES = {
   zacatecas: ['Río Grande', 'Sombrerete', 'Jalpa', 'Nochistlán', 'Ojocaliente'],
 };
 
+// Únicos municipios que se muestran en Google: Monterrey y su zona metropolitana. El resto lleva noindex.
+const INDEXADAS = ['monterrey', 'san-pedro-garza-garcia', 'san-nicolas-de-los-garza', 'guadalupe', 'apodaca', 'santa-catarina', 'escobedo', 'juarez', 'garcia', 'cadereyta', 'santiago', 'cienega-de-flores'];
+
 const slugify = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
 
 const lista = estados.flatMap((estado) =>
@@ -49,6 +52,7 @@ export const ciudades = lista.map((c) => {
   return {
     ...c,
     path,
+    indexar: c.estado.slug === 'nuevo-leon' && INDEXADAS.includes(c.slug),
     // Hay dos Guadalupe, dos Cuauhtémoc…: con el estado, cada título es único.
     lugar: repetida ? `${c.name}, ${c.estado.name}` : c.name,
     busquedas: busquedas[path] || [],

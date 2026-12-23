@@ -151,6 +151,7 @@ export const routeMeta = (pathname) => {
     const description = descripcionCiudad(ciudad);
     return {
       title: tituloCiudad(ciudad),
+      noindex: !ciudad.indexar,
       description,
       path,
       jsonLd: [

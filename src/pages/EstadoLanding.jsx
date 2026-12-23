@@ -30,7 +30,7 @@ const buildContent = (estado) => {
   return {
     isLocal,
     subtitle: isLocal
-      ? `Personalizamos desde el Centro de Monterrey para todo ${name}: ${cityList}. Recoge en nuestro punto o recíbelo en tu domicilio.`
+      ? `Personalizamos desde el Centro de Monterrey para todo ${name}: ${cityList}. Recoge en nuestro punto o recíbelo por paquetería.`
       : `Personalizamos tus prendas en Monterrey y las enviamos por paquetería a ${cityList} y cualquier municipio de ${name}.`,
     bullets: isLocal
       ? ['Recolección en Monterrey', PRECIO_DTF, 'DTF · Bordado · Sublimación']
@@ -126,7 +126,7 @@ const EstadoLanding = () => {
         <div className="container">
           <div className="section-head">
             <span className="eyebrow">Catálogo</span>
-            <h2 className="section-title">Lo más pedido en {estado.name}</h2>
+            <h2 className="section-title">Prendas para personalizar</h2>
             <p className="section-subtitle">Elige color, talla y técnica y agrégalo al carrito.</p>
           </div>
           <Mayoreo />

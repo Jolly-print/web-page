@@ -1,4 +1,4 @@
-import { ENTREGA_TEXTO, PRECIO_METRO, PRECIO_METRO_TEXTO, VOLUMEN_METRO_TEXTO, formatPesos } from '../config.js';
+import { BUSINESS, ENTREGA_TEXTO, PRECIO_METRO, PRECIO_METRO_TEXTO, VOLUMEN_METRO_TEXTO, formatPesos } from '../config.js';
 import { precioPieza, seccionPrecios } from '../utils/precios.js';
 import { productsData } from './products.js';
 import { calcularFilm } from '../utils/film.js';
@@ -8,10 +8,12 @@ const PLAYERA = productsData.find((p) => p.id === 7);
 export const tituloCiudad = ({ lugar }) => `Venta De Uniformes Con Impresión DTF En ${lugar} Precio`;
 
 const esLocal = (c) => c.estado.slug === 'nuevo-leon';
+// Las indexadas solo ofrecen recolección: todavía no hay datos de entrega a domicilio.
+const oEnvio = (c, texto) => (c.indexar ? '' : texto);
 const conEstado = ({ name, estado }) => (name === estado.name ? name : `${name}, ${estado.name}`);
 
 export const descripcionCiudad = (c) =>
-  `Uniformes con impresión DTF en ${conEstado(c)}: DTF por metro a ${formatPesos(PRECIO_METRO)} más IVA, tabla de precios por diseño y tela, bordado y sublimación. ${esLocal(c) ? 'Recoge en Monterrey o pide envío' : 'Envío por paquetería'}.`;
+  `Uniformes con impresión DTF en ${conEstado(c)}: DTF por metro a ${formatPesos(PRECIO_METRO)} más IVA, tabla de precios por diseño y tela, bordado y sublimación. ${esLocal(c) ? `Recoge en Monterrey${oEnvio(c, ' o pide envío')}` : 'Envío por paquetería'}.`;
 
 export const piezasPorMetro = (ancho, alto) => {
   let piezas = 0;
@@ -68,7 +70,7 @@ const RESPUESTAS = {
     q: `¿Tienen uniformes industriales para empresas de ${c.lugar}?`,
     a: 'Sí: chalecos de seguridad, camisas, polos, playeras y gorras con el logo de tu empresa. El bordado es lo más usado en polos y camisas, y el DTF conviene en logos con muchos colores.',
   }),
-  urgentes: (c) => ({ q: `¿Hacen uniformes express o urgentes para ${c.lugar}?`, a: `${ENTREGA_TEXTO}${c.name === 'Monterrey' ? '' : ' El tiempo de envío es aparte.'}` }),
+  urgentes: (c) => ({ q: `¿Hacen uniformes express o urgentes para ${c.lugar}?`, a: `${ENTREGA_TEXTO}${oEnvio(c, ' El tiempo de envío es aparte.')}` }),
   uv: (c) => ({
     q: `¿Tienen DTF UV en ${c.lugar}?`,
     a: 'Sí. El DTF UV es para superficies rígidas, como vasos y termos, no para tela. Para uniformes se usa DTF textil. El DTF UV se cotiza por WhatsApp.',
@@ -78,7 +80,7 @@ const RESPUESTAS = {
     a:
       c.name === 'Monterrey'
         ? 'Sí, nuestro punto de recolección está en Julián Villagrán 469, Col. Centro, Monterrey.'
-        : `No tenemos local en ${c.lugar}. Nuestro taller está en el Centro de Monterrey: cotizas por WhatsApp y ${esLocal(c) ? 'recoges ahí o te lo enviamos' : 'te enviamos el pedido por paquetería'}.`,
+        : `No tenemos local en ${c.lugar}. Nuestro taller está en el Centro de Monterrey: cotizas por WhatsApp y ${esLocal(c) ? `recoges ahí${oEnvio(c, ' o te lo enviamos')}` : 'te enviamos el pedido por paquetería'}.`,
   }),
   playeras: (c) => ({
     q: `¿Dónde hacer playeras personalizadas en ${c.lugar}?`,
@@ -106,16 +108,22 @@ const faqCiudad = (c) => {
     {
       q: `¿Cómo recibo mi pedido en ${c.lugar}?`,
       a: esLocal(c)
-        ? 'Lo recoges en nuestro punto en el Centro de Monterrey o te lo enviamos a domicilio.'
+        ? `Lo recoges en nuestro punto en el Centro de Monterrey${oEnvio(c, ' o te lo enviamos a domicilio')}.`
         : 'Por paquetería, en tu negocio o casa. Junto con el precio te decimos el costo y el tiempo de envío.',
     },
   ];
 };
 
+const RECOLECCION = {
+  h2: 'Recoge tu pedido en el taller',
+  list: [`Dirección: ${BUSINESS.address.join(', ')}`, `Horario: ${BUSINESS.horario}`],
+  contacto: true,
+};
+
 // Página con la forma que espera ServicePage.
 export const ciudadPage = (c, indice) => {
   const [img, alt] = IMAGENES[indice % IMAGENES.length];
-  const entrega = esLocal(c) ? 'Recoge en Monterrey o pide envío' : `Envío a ${c.name}`;
+  const entrega = esLocal(c) ? `Recoge en Monterrey${oEnvio(c, ' o pide envío')}` : `Envío a ${c.name}`;
   return {
     nav: `Uniformes con impresión DTF en ${c.lugar}`,
     breadcrumbs: [
@@ -137,6 +145,7 @@ export const ciudadPage = (c, indice) => {
     waTopic: `uniformes con impresión DTF en ${conEstado(c)}`,
     sections: [
       seccionPrecios(c.lugar),
+      ...(c.indexar ? [RECOLECCION] : []),
       {
         h2: `Precio de la impresión DTF por metro en ${c.lugar}`,
         p: [`El metro de film DTF cuesta lo mismo sin importar cuántos colores lleve tu diseño o la tela. ${VOLUMEN_METRO_TEXTO} También cuenta cuántos diseños caben: mientras más chicos, menos cuesta cada uno.`],
