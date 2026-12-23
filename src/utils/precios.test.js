@@ -7,7 +7,7 @@ const prenda = (id) => productsData.find((p) => p.id === id);
 const linea = (id, quantity, Técnica = 'DTF') => ({ id, quantity, options: { Técnica } });
 
 test('precios y mínimos que dio el taller', () => {
-  for (const [id, precio, minimo] of [[7, 250, 120], [8, 450, 320], [3, 450, 320], [9, 210, 120]]) {
+  for (const [id, precio, minimo] of [[7, 250, 120], [8, 450, 320], [3, 450, 320], [9, 210, 120], [13, 350, 350]]) {
     assert.equal(precioPieza(prenda(id), 1), precio);
     assert.equal(precioPieza(prenda(id), 100), minimo);
     assert.equal(precioPieza(prenda(id), 100000), minimo);
@@ -17,7 +17,7 @@ test('precios y mínimos que dio el taller', () => {
 test('en cada escalón baja el precio de todas las prendas, sin pasar del mínimo', () => {
   for (const p of productsData) {
     const precios = ESCALONES.map((e) => precioPieza(p, e.desde));
-    precios.forEach((n, i) => assert.ok(n >= p.minimo && (i === 0 || n < precios[i - 1]), `${p.name} ${precios}`));
+    precios.forEach((n, i) => assert.ok(n >= p.minimo && (i === 0 || n < precios[i - 1] || p.minimo === p.precio), `${p.name} ${precios}`));
   }
 });
 

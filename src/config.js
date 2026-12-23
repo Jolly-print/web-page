@@ -31,6 +31,8 @@ export const ENTREGA_TEXTO =
 export const whatsappUrl = (message) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;
 
+export const envioMessage = (producto, cp) => `${QUOTE_INTRO} ${producto} con envío al código postal ${cp}.`;
+
 export const formatQty = (quantity, unit) =>
   unit === 'm' ? `${quantity} ${quantity === 1 ? 'metro' : 'metros'}` : `${quantity} ${quantity === 1 ? 'pieza' : 'piezas'}`;
 

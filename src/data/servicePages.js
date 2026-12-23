@@ -73,22 +73,22 @@ export const servicePages = [
   },
   {
     slug: 'impresion-dtf',
-    nav: 'Impresión DTF',
-    title: 'Impresión DTF en playeras en Monterrey | Estampado a todo color | Jolly Print',
+    nav: 'Estampado DTF en prendas',
+    title: 'Estampado DTF en Playeras, Sudaderas y Gorras en Monterrey | Jolly Print',
     description:
-      'Estampado DTF a todo color en playeras, sudaderas y gorras: algodón, poliéster, prendas claras y oscuras. Desde una pieza, también en tus propias prendas. Envíos a todo México.',
-    eyebrow: 'Impresión DTF',
-    h1: ['Impresión DTF en playeras en', 'Monterrey'],
+      'Estampamos tu diseño a todo color en playeras, sudaderas y gorras, nuestras o tuyas. Algodón, poliéster y mezclas, claras u oscuras. Desde una pieza. Cotiza por WhatsApp.',
+    eyebrow: 'Estampado en prendas',
+    h1: 'Estampado DTF en playeras, sudaderas y gorras en Monterrey',
     intro:
-      'DTF (Direct to Film) es la técnica para estampar diseños a todo color, con degradados y detalle fino, sobre algodón, poliéster y mezclas, en prendas claras u oscuras. Estampamos en nuestras prendas o en las que tú nos traes.',
+      'Recibes la prenda ya estampada: imprimimos tu diseño a todo color y lo planchamos en nuestras prendas o en las que tú nos traes. Funciona en algodón, poliéster y mezclas, claras u oscuras.',
     bullets: ['Colores ilimitados', 'Desde una pieza', 'Prendas claras y oscuras'],
     img: '/servicios/estampado-dtf.svg',
     imgAlt: 'Playera con un diseño a color estampado con plancha térmica',
-    waTopic: 'impresión DTF en playeras',
+    waTopic: 'estampado DTF en prendas',
     configurator: 'estampado-dtf-tu-prenda',
     sections: [
       {
-        h2: '¿Cómo funciona la impresión DTF?',
+        h2: 'Cómo estampamos tu prenda',
         p: [
           'Tu diseño se imprime con tintas textiles sobre una película especial (film), se le aplica un polvo adhesivo y se cura con calor. Después se transfiere a la prenda con una plancha térmica.',
           'El resultado es un estampado flexible y de colores vivos que se adapta a casi cualquier tela.',
@@ -119,32 +119,55 @@ export const servicePages = [
         ],
         guide: 'dtf-vs-sublimacion-vs-serigrafia-vs-bordado',
       },
+      {
+        h2: '¿Tienes plancha y solo necesitas el film?',
+        p: ['Si vas a estampar en tu propio taller, compra el film impreso y lo planchas tú.'],
+        enlace: { to: '/dtf-por-metro', texto: 'Ver DTF por metro con envío a todo México' },
+      },
     ],
     faq: [
       { q: '¿El DTF se cuartea o se despega?', a: 'Bien aplicado y con los cuidados de lavado adecuados, el DTF es flexible y resistente. Te compartimos las recomendaciones para que tu prenda dure.' },
       { q: '¿Sirve en playeras negras o de color?', a: 'Sí. El DTF lleva una base de tinta blanca, por eso los colores se ven vivos incluso en prendas oscuras.' },
       { q: '¿Desde cuántas piezas puedo pedir?', a: 'Desde una pieza, porque el DTF no necesita pantallas ni moldes. En volumen el precio por pieza mejora.' },
-      { q: '¿Puedo comprar solo el DTF y plancharlo yo?', a: 'Sí, vendemos DTF por metro de 58 cm de ancho para que lo apliques en tu taller.' },
     ],
-    related: ['dtf-por-metro', 'sublimacion', 'gorras-personalizadas'],
+    related: ['gorras-personalizadas', 'uniformes-empresariales', 'sublimacion'],
   },
   {
     slug: 'dtf-por-metro',
     nav: 'DTF por metro',
-    title: 'DTF por metro 58 cm en Monterrey | Film DTF listo para planchar | Jolly Print',
-    description:
-      'Venta de DTF por metro de 58 cm de ancho en Monterrey. Film DTF impreso listo para planchar en algodón, poliéster y mezclas. Te ayudamos a armar tu hoja. Envíos a todo México.',
+    title: 'DTF por Metro con Envío a Todo México | Jolly Print',
+    description: `DTF por metro de 58 cm, impreso en Monterrey y enviado por paquetería a los 32 estados. ${formatPesos(ESCALONES_METRO[0].precio)} + IVA el metro y baja desde ${ESCALONES_METRO[1].desde}. Cotiza tu envío por WhatsApp.`,
     eyebrow: 'DTF por metro',
-    h1: ['DTF por metro de', '58 cm de ancho'],
+    h1: 'DTF por metro con envío a todo México',
     intro:
-      'Vendemos film DTF impreso por metro lineal, con 58 cm de ancho, listo para que lo planches en tu taller o negocio. Ideal para emprendedores, talleres de personalización y marcas que estampan sus propias prendas.',
-    bullets: [PRECIO_METRO_TEXTO, '58 cm de ancho', 'Te ayudamos a armar tu hoja', 'Envíos a todo México'],
+      'Imprimimos tu DTF en Monterrey y te lo mandamos por paquetería a cualquiera de los 32 estados, listo para planchar en tu taller. Pagas el producto, más IVA, más el envío a tu código postal.',
+    resumen: 'Film DTF impreso de 58 cm de ancho, listo para planchar en tu taller, con envío por paquetería a los 32 estados.',
+    bullets: [PRECIO_METRO_TEXTO, '58 cm de ancho', 'Te ayudamos a armar tu hoja', 'Envío a los 32 estados'],
     img: '/servicios/dtf-metro.svg',
     imgAlt: 'Rollo de film DTF de 58 cm de ancho con varios diseños impresos',
     waTopic: 'DTF por metro',
     configurator: 'dtf-por-metro',
     configuratorFirst: true,
     sections: [
+      {
+        h2: 'Qué pagas: producto + IVA + envío',
+        list: [
+          `Producto: ${PRECIO_METRO_TEXTO.replace(', más IVA', '')}. ${VOLUMEN_METRO_TEXTO}`,
+          'IVA: se suma al precio del producto.',
+          'Envío: se cotiza aparte según tu código postal y los metros que pidas.',
+        ],
+        enlace: { to: '/estados#cotizar-envio', texto: 'Cotizar el envío a mi código postal' },
+      },
+      {
+        h2: 'Cómo pedir desde cualquier estado',
+        list: [
+          'Calcula tus metros y mándanos tus diseños por WhatsApp, con tu código postal.',
+          'Revisamos los metros y, si no tienes tu hoja armada, te ayudamos a acomodar los diseños.',
+          'Te respondemos con el precio del producto, el IVA y el costo de envío.',
+          'Imprimimos en Monterrey y sale por paquetería a tu dirección.',
+        ],
+        enlace: { to: '/', texto: 'Calcular cuántos metros necesito' },
+      },
       {
         h2: 'Aprovecha cada metro',
         p: [
@@ -169,8 +192,8 @@ export const servicePages = [
         ],
       },
       {
-        h2: 'Recolección o envío',
-        p: ['Recoge tu pedido en nuestro punto en el Centro de Monterrey o recíbelo por paquetería en cualquiera de los 32 estados.'],
+        h2: '¿Estás en Monterrey?',
+        p: ['Puedes recoger tu pedido en nuestro punto en el Centro de Monterrey, sin pagar envío.'],
       },
       {
         h2: 'Precio por volumen',
@@ -187,6 +210,8 @@ export const servicePages = [
     ],
     faq: [
       { q: '¿Cuánto cuesta el metro?', a: `${PRECIO_METRO_TEXTO}. ${VOLUMEN_METRO_TEXTO}` },
+      { q: '¿Cuánto cuesta el envío?', a: 'Depende de tu código postal y de los metros que pidas. Mándanos los dos datos por WhatsApp y te lo cotizamos junto con tu pedido.' },
+      { q: '¿A qué estados envían?', a: 'A los 32 estados de la República, por paquetería.' },
       { q: '¿Qué medida tiene el DTF por metro?', a: '58 cm de ancho por metro lineal. Puedes pedir varios metros en el mismo pedido.' },
       { q: '¿Manejan medidas especiales?', a: 'Pregúntanos por WhatsApp y te cotizamos la medida que necesites.' },
       { q: '¿Lo puedo aplicar con plancha doméstica?', a: 'Recomendamos plancha térmica para que la temperatura y la presión sean parejas en todo el diseño.' },
@@ -241,9 +266,9 @@ export const servicePages = [
     nav: 'Uniformes empresariales',
     title: 'Uniformes empresariales bordados en Monterrey | Polos y camisas con logo | Jolly Print',
     description:
-      'Uniformes para empresas con tu logo bordado o estampado: polos, camisas, playeras, chalecos, gorras y sudaderas. Tallas para todo tu equipo y reposiciones con el mismo diseño.',
+      'Uniformes para empresas en Monterrey con tu logo bordado o estampado: polos, camisas, playeras, chalecos y gorras. Tallas para todo tu equipo y reposiciones con el mismo diseño.',
     eyebrow: 'Uniformes',
-    h1: ['Uniformes empresariales con', 'tu logo'],
+    h1: 'Uniformes empresariales con tu logo en Monterrey',
     intro:
       'Polos, camisas, playeras, chalecos, gorras y sudaderas con el logo de tu empresa, bordado o estampado. Dale a todo tu equipo una imagen profesional y uniforme.',
     bullets: ['Bordado o DTF', 'Todas las tallas', 'Reposiciones fáciles'],

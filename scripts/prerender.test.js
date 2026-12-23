@@ -106,6 +106,33 @@ test('Google listing linked in the workshop section and the footer', () => {
   }
 });
 
+const texto = (path) => { const p = html(path); return p.slice(p.indexOf('<main'), p.indexOf('</main>')); };
+const titulo = (path) => html(path).match(/<title>(.*?)<\/title>/)[1];
+const h1 = (path) => texto(path).match(/<h1[^>]*>(.*?)<\/h1>/)[1];
+const datos = (path) => [...html(path).matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+
+test('DTF por metro is the national page and does not compete with estampado', () => {
+  assert.equal(titulo('/dtf-por-metro'), 'DTF por Metro con Envío a Todo México | Jolly Print');
+  assert.equal(h1('/dtf-por-metro'), 'DTF por metro con envío a todo México');
+  assert.match(texto('/dtf-por-metro'), /Imprimimos tu DTF en Monterrey.*paquetería.*más IVA, más el envío/);
+  assert.doesNotMatch(titulo('/impresion-dtf') + h1('/impresion-dtf'), /por metro|México/i);
+  assert.ok(texto('/impresion-dtf').includes('href="/dtf-por-metro"'));
+  const area = (path) => JSON.stringify(datos(path).find((d) => d['@type'] === 'Service').areaServed);
+  assert.doesNotMatch(area('/dtf-por-metro'), /Monterrey/);
+  for (const path of ['', '/bordado-computarizado', '/uniformes-empresariales']) assert.match(titulo(path), /Monterrey/, path);
+  for (const path of ['/bordado-computarizado', '/uniformes-empresariales']) assert.match(area(path), /Monterrey/, path);
+});
+
+test('the states page lists every state with its main cities and the postal code form', () => {
+  const page = texto('/estados');
+  for (const e of estados) {
+    assert.ok(new RegExp(`href="/estados/${e.slug}"[^>]*>${e.name}</a>`).test(page), e.name);
+    for (const c of e.cities) assert.ok(page.includes(c), c);
+  }
+  assert.match(page, /id="cotizar-envio"/);
+  assert.equal(datos('/estados').find((d) => d['@type'] === 'Service').areaServed.length, 32);
+});
+
 test('service pages stay indexed and in the sitemap', () => {
   for (const slug of ['bordado-computarizado', 'impresion-dtf', 'sublimacion', 'dtf-por-metro']) {
     assert.equal(robots(`/${slug}`), 'index, follow');

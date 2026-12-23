@@ -108,7 +108,7 @@ const ServicePage = ({ page, children }) => {
                 <div className="related-img"><img src={r.img} alt={r.imgAlt} loading="lazy" /></div>
                 <div className="related-body">
                   <h3>{r.nav}</h3>
-                  <p>{r.intro}</p>
+                  <p>{r.resumen || r.intro}</p>
                   <span>Ver más</span>
                 </div>
               </Link>

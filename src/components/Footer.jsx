@@ -67,7 +67,7 @@ const Footer = () => (
       </div>
 
       <div className="footer-states">
-        <h4>Playeras personalizadas en todo México</h4>
+        <h4><Link to="/estados">Envíos a los 32 estados</Link></h4>
         <div className="footer-states-list">
           {estados.map((e) => (
             <Link key={e.slug} to={`/estados/${e.slug}`}>{e.name}</Link>

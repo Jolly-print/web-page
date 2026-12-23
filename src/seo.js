@@ -26,8 +26,8 @@ const STATIC = {
     description: 'Venta de DTF por metro de 58 cm de ancho y personalización de tus propias prendas con estampado DTF o bordado. Cotiza por WhatsApp, envíos a todo México.',
   },
   '/estados': {
-    title: 'Playeras personalizadas en los 32 estados de México | Jolly Print',
-    description: 'Personalizamos playeras, sudaderas, gorras y uniformes con envío a los 32 estados de México. Encuentra tu estado y cotiza por WhatsApp.',
+    title: 'Envíos a los 32 Estados: DTF, Playeras y Uniformes | Jolly Print',
+    description: 'Imprimimos en Monterrey y enviamos por paquetería a los 32 estados. Busca tu ciudad, conoce cómo funciona el envío y cotízalo por WhatsApp con tu código postal.',
   },
   '/carrito': {
     title: 'Carrito | Jolly Print',
@@ -66,7 +66,25 @@ const breadcrumbs = (items) => ({
   })),
 });
 
+const MEXICO = { '@type': 'Country', name: 'México' };
+// Servicios enfocados en Monterrey; los demás se anuncian para todo el país.
+const LOCALES = ['bordado-computarizado', 'uniformes-empresariales', 'impresion-dtf'];
+
 const provider = { '@type': 'LocalBusiness', name: BUSINESS.name, url: SITE_URL };
+
+const estadosJsonLd = () => [
+  breadcrumbs([['Inicio', '/'], ['Envíos por estado', '/estados']]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Envío de DTF por metro y ropa personalizada',
+    serviceType: 'Impresión DTF y personalización textil con envío por paquetería',
+    description: STATIC['/estados'].description,
+    provider,
+    areaServed: estados.map((e) => ({ '@type': 'State', name: e.name, containedInPlace: MEXICO })),
+    url: `${SITE_URL}/estados`,
+  },
+];
 
 const ofertasMetro = ESCALONES_METRO.map(({ desde, precio }) => ({
   '@type': 'Offer',
@@ -85,6 +103,7 @@ const ofertasMetro = ESCALONES_METRO.map(({ desde, precio }) => ({
 export const routeMeta = (pathname) => {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (path === '/') return { ...STATIC['/'], path, jsonLd: [localBusinessJsonLd()] };
+  if (path === '/estados') return { ...STATIC[path], path, jsonLd: estadosJsonLd() };
   if (STATIC[path]) return { ...STATIC[path], path };
 
   const service = findServicePage(path.slice(1));
@@ -102,7 +121,7 @@ export const routeMeta = (pathname) => {
           serviceType: service.nav,
           description: service.description,
           provider,
-          areaServed: { '@type': 'Country', name: 'México' },
+          areaServed: LOCALES.includes(service.slug) ? [{ '@type': 'City', name: 'Monterrey' }, MEXICO] : MEXICO,
           url: SITE_URL + path,
           ...(service.slug === 'dtf-por-metro' && { offers: ofertasMetro }),
         },

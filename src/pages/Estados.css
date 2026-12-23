@@ -8,6 +8,7 @@
 
 .estados-search {
   max-width: 560px;
+  margin: 20px 0 40px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -31,11 +32,45 @@
 
 .estados-search:focus-within { border-color: var(--ink); }
 
+.estados-hero-grid { display: grid; grid-template-columns: 1fr 400px; gap: 56px; align-items: center; }
+
+.envio-form { display: grid; gap: 14px; padding: 28px; background: var(--bg-soft); scroll-margin-top: 110px; }
+.envio-form h2 { font-size: 1.4rem; }
+.envio-form label { display: grid; gap: 6px; font-weight: 600; }
+.envio-form input, .envio-form select {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+}
+.envio-form input[aria-invalid='true'] { border-color: #b3261e; }
+.envio-form p { margin: 0; font-size: 0.95rem; }
+.envio-form p.es-error { color: #b3261e; font-weight: 600; }
+
+.envio-pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin: 28px 0; padding: 0; list-style: none; counter-reset: paso; }
+.envio-pasos li { counter-increment: paso; }
+.envio-pasos h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.envio-pasos h3::before { content: counter(paso) '. '; }
+
+@media (max-width: 900px) {
+  .estados-hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  .envio-pasos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .envio-pasos { grid-template-columns: 1fr; }
+  .envio-form { padding: 20px; }
+}
+
 .estados-list { padding-top: 32px; }
 
 .region + .region { margin-top: 48px; }
 
-.region h2 {
+.region h3 {
   font-size: 1.5rem;
   margin-bottom: 18px;
   display: flex;
@@ -43,7 +78,7 @@
   gap: 12px;
 }
 
-.region h2::after {
+.region h3::after {
   content: '';
   flex: 1;
   height: 1px;
@@ -57,24 +92,15 @@
 }
 
 .estado-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
   padding: 20px 22px;
   border: 1px solid var(--line);
   background: #fff;
 }
 
-.estado-card strong { display: block; font-size: 1.08rem; }
-.estado-card span { font-size: 0.85rem; color: var(--muted); }
-.estado-card svg { flex-shrink: 0; color: var(--muted); }
-
-.estado-card:hover {
-  border-color: var(--ink);
-}
-
-.estado-card:hover svg { color: var(--ink); }
+.estado-card h4 { font-size: 1.08rem; margin-bottom: 4px; }
+.estado-card p { font-size: 0.95rem; color: var(--ink-soft); }
+.estado-card p a, .estados-hero p a { text-decoration: underline; text-underline-offset: 3px; }
+.estado-card h4 a:hover { text-decoration: underline; }
 
 .estados-empty { text-align: center; color: var(--muted); }
 .estados-empty a { color: var(--ink); font-weight: 700; }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildCartMessage, filmMessage, googleTagIds, whatsappUrl } from './config.js';
+import { buildCartMessage, envioMessage, filmMessage, googleTagIds, whatsappUrl } from './config.js';
 
 test('nothing configured: no tags, analytics stays off', () => {
   assert.deepEqual(googleTagIds(undefined, undefined), []);
@@ -31,4 +31,8 @@ test('el mensaje del carrito conserva prendas, metros y estado', () => {
   ];
   const mensaje = buildCartMessage(cart, 'Jalisco', { unitarios: [null, 250], total: 750, porCotizar: true });
   for (const parte of ['1. *Polo* (2 piezas)', 'Talla: M | Color: Azul marino', 'Total de DTF: 3 metros', 'Envío a: Jalisco', 'Precio por cotizar', '$250 MXN c/u = $750 MXN', 'Total estimado: $750 MXN + IVA, más lo que falta cotizar']) assert.ok(mensaje.includes(parte), parte);
+});
+
+test('el mensaje de envío lleva el producto y el código postal', () => {
+  assert.equal(envioMessage('DTF por metro', '44100'), 'Vi tu página en internet y quiero cotizar DTF por metro con envío al código postal 44100.');
 });

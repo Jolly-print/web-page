@@ -59,6 +59,7 @@ const ContentSections = ({ sections }) => (
               <BookOpen size={18} /> <span>Guía: {guide.h1}</span>
             </Link>
           )}
+          {s.enlace && <Link className="prose-link" to={s.enlace.to}>{s.enlace.texto}</Link>}
           {service && (
             <Link className="prose-link" to={`/${service.slug}`}>
               Conoce nuestro servicio de {lowerFirst(service.nav)}

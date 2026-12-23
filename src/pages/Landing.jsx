@@ -59,7 +59,7 @@ const Landing = () => (
             <p className="camino-precio">{PRECIO_METRO_TEXTO}</p>
             <p>{VOLUMEN_METRO_TEXTO}</p>
             <p>Film impreso de 58 cm de ancho, listo para que lo planches en tu taller. Si no tienes tu hoja armada, te ayudamos a acomodar los diseños.</p>
-            <Link to="/dtf-por-metro">Ver DTF por metro</Link>
+            <Link to="/dtf-por-metro">DTF por metro con envío a todo México</Link>
           </div>
         </div>
         <div className="camino">
@@ -137,7 +137,7 @@ const Landing = () => (
           <address>
             {BUSINESS.address.map((linea) => <span key={linea}>{linea}</span>)}
           </address>
-          <p>Aquí recoges tu pedido. Si estás fuera de Monterrey, te lo mandamos por paquetería.</p>
+          <p>Aquí recoges tu pedido. Si estás fuera de Monterrey, te lo mandamos por paquetería. <Link to="/estados">Ver envíos por estado</Link></p>
           <div className="taller-links">
             <a href={BUSINESS.fichaGoogle} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Ver Jolly Print en Google Maps</a>
             <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">WhatsApp {BUSINESS.whatsappDisplay}</a>

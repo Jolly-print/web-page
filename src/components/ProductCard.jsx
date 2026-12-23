@@ -38,15 +38,9 @@ const ProductCard = ({ product, plegada = false }) => {
         <p className="product-precio">
           {precio < product.precio && <><span className="sr-only">Antes </span><s>${product.precio}</s> </>}
           <strong>${precio}</strong> + IVA, con impresión
-          <span>{precio > product.minimo ? `Baja hasta $${product.minimo} en mayoreo` : 'Ya es precio de mayoreo'}</span>
+          {product.minimo < product.precio && <span>{precio > product.minimo ? `Baja hasta $${product.minimo} en mayoreo` : 'Ya es precio de mayoreo'}</span>}
         </p>
         <p className="product-desc">{product.description}</p>
-        {product.credito && (
-          <p className="product-credito">
-            Foto: <a href={product.credito.url} target="_blank" rel="noreferrer">{product.credito.autor}</a>,{' '}
-            <a href="https://creativecommons.org/licenses/by/2.0/deed.es" target="_blank" rel="noreferrer">CC BY 2.0</a>, recortada.
-          </p>
-        )}
 
         <div className="product-field">
           <span className="product-label">Color: <strong>{color}</strong></span>

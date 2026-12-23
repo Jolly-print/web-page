@@ -124,8 +124,6 @@
 
 .product-actions .btn { padding: 14px 20px; font-size: 0.95rem; }
 
-.product-credito { font-size: 0.8rem; color: var(--muted); }
-.product-credito a { text-decoration: underline; }
 .product-referencia { font-size: 0.85rem; color: var(--ink-soft); }
 
 .product-go-cart {
