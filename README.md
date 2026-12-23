@@ -62,5 +62,5 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 - Precios: cada prenda lleva `precio` y `minimo` en `src/data/products.js`; los escalones de mayoreo (piezas totales en el carrito) están en `src/utils/precios.js`. El carrito da un total estimado; bordado, prendas lisas y servicios se cotizan por WhatsApp.
 - El catálogo de productos vive en `src/data/products.js`; para agregar o editar prendas se edita ese archivo y se colocan las imágenes correspondientes en `public/`.
 - Cada prenda lleva `color`: el de su foto. Es el color inicial; si eligen otro, se pinta la foto con `public/tinta/<foto>.webp` (640 × 640, solo la tela en blanco y el resto transparente). Una prenda nueva necesita su capa.
-- Precio por metro y texto de entrega: `PRECIO_METRO` y `ENTREGA_TEXTO` en `src/config.js`.
+- Precio por metro (por escalón de metros) y texto de entrega: `ESCALONES_METRO` y `ENTREGA_TEXTO` en `src/config.js`.
 - `public/playera_cuello_v.webp` es CC BY 2.0: si se usa, se conserva el crédito (`credito` en `products.js`).

@@ -11,11 +11,18 @@ export const BUSINESS = {
 
 export const QUOTE_INTRO = 'Vi tu página en internet y quiero cotizar';
 
-export const PRECIO_METRO = 250;
+// DTF por metro (58 × 100 cm), en pesos y sin IVA. Cada escalón vale desde esos metros hasta el siguiente.
+export const ESCALONES_METRO = [
+  { desde: 1, precio: 200 },
+  { desde: 5, precio: 180 },
+  { desde: 10, precio: 150 },
+];
+export const PRECIO_METRO = ESCALONES_METRO[0].precio;
 export const formatPesos = (n) => `$${n.toLocaleString('es-MX')} MXN`;
 export const PRECIO_METRO_TEXTO = `${formatPesos(PRECIO_METRO)} por metro, más IVA`;
+export const VOLUMEN_METRO_TEXTO = `Baja a ${ESCALONES_METRO.slice(1).map((e) => `${formatPesos(e.precio)} por metro desde ${e.desde} metros`).join(' y a ')}.`;
 export const ENTREGA_TEXTO =
-  'La entrega normal es en 1 semana. Si te urge, también lo hacemos, pero lleva otro precio: dinos para qué día lo necesitas y te lo cotizamos aparte.';
+  'La entrega normal de prendas y bordado es en 1 semana. Si te urge, también lo hacemos, pero lleva otro precio: dinos para qué día lo necesitas y te lo cotizamos aparte.';
 
 export const whatsappUrl = (message) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`;

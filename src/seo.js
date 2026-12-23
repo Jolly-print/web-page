@@ -3,7 +3,7 @@ import { ciudades, findCiudad } from './data/ciudades';
 import { tituloCiudad, descripcionCiudad } from './data/ciudadPages';
 import { servicePages, findServicePage } from './data/servicePages';
 import { guias, findGuia, GUIAS_PUBLISHED } from './data/guias';
-import { BUSINESS } from './config';
+import { BUSINESS, ESCALONES_METRO } from './config';
 
 // Change this single value when the custom domain is connected.
 export const SITE_URL = 'https://jollyprint.com.mx';
@@ -67,6 +67,20 @@ const breadcrumbs = (items) => ({
 
 const provider = { '@type': 'LocalBusiness', name: BUSINESS.name, url: SITE_URL };
 
+const ofertasMetro = ESCALONES_METRO.map(({ desde, precio }) => ({
+  '@type': 'Offer',
+  price: precio,
+  priceCurrency: 'MXN',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price: precio,
+    priceCurrency: 'MXN',
+    unitCode: 'MTR',
+    valueAddedTaxIncluded: false,
+    eligibleQuantity: { '@type': 'QuantitativeValue', minValue: desde, unitCode: 'MTR' },
+  },
+}));
+
 export const routeMeta = (pathname) => {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
   if (path === '/') return { ...STATIC['/'], path, jsonLd: [localBusinessJsonLd()] };
@@ -89,6 +103,7 @@ export const routeMeta = (pathname) => {
           provider,
           areaServed: { '@type': 'Country', name: 'México' },
           url: SITE_URL + path,
+          ...(service.slug === 'dtf-por-metro' && { offers: ofertasMetro }),
         },
       ],
     };

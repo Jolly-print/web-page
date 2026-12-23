@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { filmMessage, formatPesos, PRECIO_METRO, PRECIO_METRO_TEXTO, QUOTE_INTRO, whatsappUrl } from '../config';
+import { filmMessage, formatPesos, QUOTE_INTRO, whatsappUrl } from '../config';
 import { ANCHO_FILM, METROS_DIBUJADOS, acomodar, calcularFilm, leerNumero, textoResultado } from '../utils/film';
+import { avisoMetros, precioMetro } from '../utils/precios';
 import './FilmCalculator.css';
 
 const TIPOS = ['image/png', 'image/jpeg', 'image/webp'];
@@ -115,8 +116,9 @@ const FilmCalculator = ({ title }) => {
             ) : (
               <>
                 <p className="film-texto">{textoResultado(datos, resultado)}</p>
-                <p className="film-precio">{formatPesos(resultado.metros * PRECIO_METRO)} más IVA, estimado</p>
-                <p>{resultado.girado && 'Van girados 90° para gastar menos film. '}{PRECIO_METRO_TEXTO}. El taller te confirma los metros.</p>
+                <p className="film-precio">{formatPesos(resultado.metros * precioMetro(resultado.metros))} más IVA, estimado</p>
+                <p>{resultado.girado && 'Van girados 90° para gastar menos film. '}{formatPesos(precioMetro(resultado.metros))} por metro, más IVA. El taller te confirma los metros.</p>
+                {avisoMetros(resultado.metros) && <p><strong>{avisoMetros(resultado.metros)}</strong></p>}
               </>
             )}
           </div>

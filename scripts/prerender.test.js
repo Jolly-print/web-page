@@ -40,7 +40,7 @@ test('every city page has its own title, h1, image, price table and FAQ', () => 
     assert.ok([...main.matchAll(/<img[^>]* alt="([^"]*)"/g)].some((m) => m[1].includes(lugar)), path);
     assert.match(main, /<h2/);
     assert.match(main, /<h3/);
-    assert.match(main, /<table>.*\$250 MXN \+ IVA.*<\/table>/s);
+    assert.match(main, /<table>.*\$200 MXN \+ IVA.*<\/table>/s);
     const preguntas = [...main.matchAll(/class="faq-q"[^>]*><span>(.*?)<\/span>/g)].map((m) => m[1]);
     assert.ok(preguntas.length >= 4 && new Set(preguntas).size === preguntas.length, path);
   }
@@ -59,6 +59,13 @@ test('designs that fit in one metre of film', () => {
   assert.equal(piezasPorMetro(10, 10), 45);
   assert.equal(piezasPorMetro(21.5, 28), 8);
   assert.equal(piezasPorMetro(28, 43), 4);
+});
+
+test('the DTF price in structured data is the one shown on the page', () => {
+  const page = html('/dtf-por-metro');
+  const offers = JSON.parse(page.match(/"offers":(\[.*?\}\])/)[1]);
+  assert.deepEqual(offers.map((o) => o.price), [200, 180, 150]);
+  for (const { price } of offers) assert.ok(page.slice(page.indexOf('<main')).includes(`<td>$${price} MXN + IVA</td>`), price);
 });
 
 test('service pages stay indexed and in the sitemap', () => {

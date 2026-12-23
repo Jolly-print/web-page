@@ -1,4 +1,4 @@
-import { ENTREGA_TEXTO, PRECIO_METRO_TEXTO } from '../config';
+import { ENTREGA_TEXTO, ESCALONES_METRO, PRECIO_METRO_TEXTO, VOLUMEN_METRO_TEXTO, formatPesos } from '../config';
 
 // Dedicated SEO landing pages, one per service / search intent.
 export const servicePages = [
@@ -172,9 +172,21 @@ export const servicePages = [
         h2: 'Recolección o envío',
         p: ['Recoge tu pedido en nuestro punto en el Centro de Monterrey o recíbelo por paquetería en cualquiera de los 32 estados.'],
       },
+      {
+        h2: 'Precio por volumen',
+        p: ['Mientras más metros llevas en el mismo pedido, menos pagas por todos.'],
+        table: {
+          head: ['Metros', 'Precio por metro'],
+          rows: ESCALONES_METRO.map(({ desde, precio }, i) => {
+            const siguiente = ESCALONES_METRO[i + 1];
+            return [siguiente ? `${desde} a ${siguiente.desde - 1} metros` : `${desde} metros o más`, `${formatPesos(precio)} + IVA`];
+          }),
+        },
+        nota: 'Cada metro mide 58 × 100 cm.',
+      },
     ],
     faq: [
-      { q: '¿Cuánto cuesta el metro?', a: `${PRECIO_METRO_TEXTO}.` },
+      { q: '¿Cuánto cuesta el metro?', a: `${PRECIO_METRO_TEXTO}. ${VOLUMEN_METRO_TEXTO}` },
       { q: '¿Qué medida tiene el DTF por metro?', a: '58 cm de ancho por metro lineal. Puedes pedir varios metros en el mismo pedido.' },
       { q: '¿Manejan medidas especiales?', a: 'Pregúntanos por WhatsApp y te cotizamos la medida que necesites.' },
       { q: '¿Lo puedo aplicar con plancha doméstica?', a: 'Recomendamos plancha térmica para que la temperatura y la presión sean parejas en todo el diseño.' },

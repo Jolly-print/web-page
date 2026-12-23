@@ -1,4 +1,4 @@
-import { ENTREGA_TEXTO, PRECIO_METRO, PRECIO_METRO_TEXTO, formatPesos } from '../config.js';
+import { ENTREGA_TEXTO, PRECIO_METRO, PRECIO_METRO_TEXTO, VOLUMEN_METRO_TEXTO, formatPesos } from '../config.js';
 import { precioPieza, seccionPrecios } from '../utils/precios.js';
 import { productsData } from './products.js';
 import { calcularFilm } from '../utils/film.js';
@@ -90,7 +90,7 @@ const RESPUESTAS = {
   }),
   dtf: (c) => ({
     q: `¿Cuánto cuesta la impresión DTF por metro en ${c.lugar}?`,
-    a: `${PRECIO_METRO_TEXTO}. El film mide 58 cm de ancho y puedes acomodar varios diseños en el mismo metro. ${esLocal(c) ? 'Puedes recogerlo en Monterrey.' : 'El envío se cotiza aparte.'}`,
+    a: `${PRECIO_METRO_TEXTO}. ${VOLUMEN_METRO_TEXTO} El film mide 58 cm de ancho y puedes acomodar varios diseños en el mismo metro. ${esLocal(c) ? 'Puedes recogerlo en Monterrey.' : 'El envío se cotiza aparte.'}`,
   }),
 };
 
@@ -100,7 +100,7 @@ const faqCiudad = (c) => {
   return [
     {
       q: `¿Qué precio tienen los uniformes con impresión DTF en ${c.lugar}?`,
-      a: `Con impresión, la playera de cuello redondo cuesta ${formatPesos(precioPieza(PLAYERA, 1))} más IVA por una pieza y baja hasta ${formatPesos(PLAYERA.minimo)} en 100 o más. La tabla de esta página trae todas las prendas. Si solo necesitas el film para plancharlo tú, cuesta ${PRECIO_METRO_TEXTO}.`,
+      a: `Con impresión, la playera de cuello redondo cuesta ${formatPesos(precioPieza(PLAYERA, 1))} más IVA por una pieza y baja hasta ${formatPesos(PLAYERA.minimo)} en 100 o más. La tabla de esta página trae todas las prendas. Si solo necesitas el film para plancharlo tú, cuesta ${PRECIO_METRO_TEXTO}. ${VOLUMEN_METRO_TEXTO}`,
     },
     ...temas.map((t) => RESPUESTAS[t](c)),
     {
@@ -139,9 +139,9 @@ export const ciudadPage = (c, indice) => {
       seccionPrecios(c.lugar),
       {
         h2: `Precio de la impresión DTF por metro en ${c.lugar}`,
-        p: ['El metro de film DTF cuesta lo mismo sin importar cuántos colores lleve tu diseño o la tela. Lo que cambia es cuántos diseños caben: mientras más chicos, menos cuesta cada uno.'],
+        p: [`El metro de film DTF cuesta lo mismo sin importar cuántos colores lleve tu diseño o la tela. ${VOLUMEN_METRO_TEXTO} También cuenta cuántos diseños caben: mientras más chicos, menos cuesta cada uno.`],
         table: TABLA,
-        nota: 'El costo por diseño es aproximado, con 1 cm de separación, y corresponde solo al film impreso: no incluye la prenda, el planchado ni el envío.',
+        nota: 'Tabla calculada con el precio de 1 metro. El costo por diseño es aproximado, con 1 cm de separación, y corresponde solo al film impreso: no incluye la prenda, el planchado ni el envío.',
       },
       {
         h2: `Uniformes que personalizamos para ${c.lugar}`,

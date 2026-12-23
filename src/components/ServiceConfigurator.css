@@ -123,3 +123,4 @@
   .svc-features { grid-template-columns: 1fr; }
   .svc-add { min-width: 100%; }
 }
+.svc-precio { margin-top: 18px; }

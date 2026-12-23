@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Minus, Check, Info } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { formatQty } from '../config';
+import { formatPesos, formatQty } from '../config';
+import { avisoMetros, precioMetro } from '../utils/precios';
 import './ServiceConfigurator.css';
 
 const ServiceConfigurator = ({ service, reverse }) => {
@@ -55,6 +56,12 @@ const ServiceConfigurator = ({ service, reverse }) => {
             </div>
           </div>
         ))}
+
+        {service.unit === 'm' && (
+          <p className="svc-precio" role="status">
+            <strong>{formatPesos(qty * precioMetro(qty))} más IVA</strong> por {formatQty(qty, 'm')}, a {formatPesos(precioMetro(qty))} el metro. {avisoMetros(qty)}
+          </p>
+        )}
 
         <div className="svc-buy">
           <div className="svc-qty">

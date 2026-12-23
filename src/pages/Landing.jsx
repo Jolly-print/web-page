@@ -6,7 +6,7 @@ import { HowItWorks, Faq } from '../components/Sections';
 import { productsData } from '../data/products';
 import { guias } from '../data/guias';
 import { faqGeneral } from '../data/faq';
-import { BUSINESS, ENTREGA_TEXTO, PRECIO_METRO_TEXTO, QUOTE_INTRO, whatsappUrl } from '../config';
+import { BUSINESS, ENTREGA_TEXTO, PRECIO_METRO_TEXTO, VOLUMEN_METRO_TEXTO, QUOTE_INTRO, whatsappUrl } from '../config';
 import './Landing.css';
 
 const PRENDAS_INICIO = [7, 8, 9, 5, 4, 10].map((id) => productsData.find((p) => p.id === id));
@@ -59,6 +59,7 @@ const Landing = () => (
           <h3>DTF por metro</h3>
           <div>
             <p className="camino-precio">{PRECIO_METRO_TEXTO}</p>
+            <p>{VOLUMEN_METRO_TEXTO}</p>
             <p>Film impreso de 58 cm de ancho, listo para que lo planches en tu taller. Si no tienes tu hoja armada, te ayudamos a acomodar los diseños.</p>
             <Link to="/dtf-por-metro">Ver DTF por metro</Link>
           </div>
