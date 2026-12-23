@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, Image as ImageIcon, Scissors, Layers, ChevronDown } from 'lucide-react';
-import { QUOTE_INTRO, whatsappUrl } from '../config';
+import { MessageCircle, Image as ImageIcon, Scissors, Layers, ChevronDown, Phone } from 'lucide-react';
+import { BUSINESS, QUOTE_INTRO, whatsappUrl } from '../config';
 import './Sections.css';
 
 const steps = [
@@ -104,7 +104,13 @@ export const Faq = ({ items, title = 'Preguntas frecuentes' }) => {
   );
 };
 
-export const CtaBand = ({ title, text, message }) => (
+export const Llamar = ({ className = 'btn btn-outline btn-lg' }) => (
+  <a href={`tel:+${BUSINESS.telefono}`} className={className}>
+    <Phone size={18} /> Llamadas: {BUSINESS.telefonoDisplay}
+  </a>
+);
+
+export const CtaBand = ({ title, text, message, llamar }) => (
   <section className="section tapete cta-section">
     <div className="container">
       <div className="cta-band">
@@ -119,6 +125,7 @@ export const CtaBand = ({ title, text, message }) => (
           <a href={whatsappUrl(message || `${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-lg btn-primary">
             <MessageCircle size={18} /> Escríbenos
           </a>
+          {llamar && <Llamar className="btn btn-lg cta-light" />}
         </div>
       </div>
     </div>

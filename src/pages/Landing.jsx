@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import FilmCalculator from '../components/FilmCalculator';
 import Mayoreo from '../components/Mayoreo';
 import ProductCard from '../components/ProductCard';
-import { HowItWorks, Faq } from '../components/Sections';
+import { HowItWorks, Faq, Llamar } from '../components/Sections';
 import { productsData } from '../data/products';
 import { guias } from '../data/guias';
 import { faqGeneral } from '../data/faq';
@@ -142,7 +142,8 @@ const Landing = () => (
           <p>Aquí recoges tu pedido. Si estás fuera de Monterrey, te lo mandamos por paquetería.</p>
           <div className="taller-links">
             <a href={mapa} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Abrir en Google Maps</a>
-            <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">WhatsApp {BUSINESS.whatsappDisplay}</a>
+            <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">WhatsApp {BUSINESS.whatsappDisplay}</a>
+            <Llamar />
           </div>
         </div>
       </div>

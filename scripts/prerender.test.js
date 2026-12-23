@@ -80,6 +80,21 @@ test('the DTF price in structured data is the one shown on the page', () => {
   for (const { price } of offers) assert.ok(page.slice(page.indexOf('<main')).includes(`<td>$${price} MXN + IVA</td>`), price);
 });
 
+test('call button on the key pages, in every footer and in LocalBusiness', () => {
+  const llamar = 'href="tel:+528119901732"';
+  for (const path of ['', '/dtf-por-metro', '/servicios', '/carrito']) {
+    const page = html(path);
+    assert.ok(page.slice(page.indexOf('<main'), page.indexOf('</main>')).includes(llamar), path);
+  }
+  for (const path of ['', '/catalogo', '/guias', '/estados/jalisco', '/estados/jalisco/zapopan', '/aviso-de-privacidad']) {
+    const page = html(path);
+    assert.ok(page.slice(page.indexOf('<footer')).includes(llamar), path);
+  }
+  const negocio = [...html('').matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1])).find((d) => d['@type'] === 'LocalBusiness');
+  assert.equal(negocio.telephone, '+528119901732');
+  assert.equal(negocio.contactPoint.telephone, '+528123955473');
+});
+
 test('service pages stay indexed and in the sitemap', () => {
   for (const slug of ['bordado-computarizado', 'impresion-dtf', 'sublimacion', 'dtf-por-metro']) {
     assert.equal(robots(`/${slug}`), 'index, follow');

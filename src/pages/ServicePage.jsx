@@ -3,7 +3,7 @@ import { Check, MessageCircle, BookOpen } from 'lucide-react';
 import Breadcrumbs from '../components/Breadcrumbs';
 import ContentSections from '../components/ContentSections';
 import ServiceConfigurator from '../components/ServiceConfigurator';
-import { Faq, CtaBand } from '../components/Sections';
+import { Faq, CtaBand, Llamar } from '../components/Sections';
 import { findServicePage } from '../data/servicePages';
 import { SERVICES } from '../data/services';
 import { guias } from '../data/guias';
@@ -49,6 +49,8 @@ const ServicePage = ({ page, children }) => {
                 ) : (
                   <Link to="/catalogo" className="btn btn-outline btn-lg">Ver prendas</Link>
                 )}
+                {/* Solo servicios: las páginas de ciudad traen children y ya muestran el número aparte. */}
+                {!children && <Llamar />}
               </div>
               <ul className="service-bullets">
                 {page.bullets.map((b) => <li key={b}><Check size={16} strokeWidth={3} /> {b}</li>)}

@@ -52,6 +52,7 @@ const Servicios = () => {
         title="¿Tienes un pedido especial?"
         text="Cuéntanos qué necesitas y te damos el precio."
         message={`${QUOTE_INTRO} DTF por metro.`}
+        llamar
       />
     </div>
   );

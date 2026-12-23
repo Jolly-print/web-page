@@ -56,6 +56,7 @@ const Footer = () => (
                 WhatsApp {BUSINESS.whatsappDisplay}
               </a>
             </li>
+            <li><a href={`tel:+${BUSINESS.telefono}`}>Llamadas: {BUSINESS.telefonoDisplay}</a></li>
             <li className="footer-address">
               <MapPin size={16} />
               <span>Punto de recolección:<br />{BUSINESS.address[0]}<br />{BUSINESS.address[1]}</span>

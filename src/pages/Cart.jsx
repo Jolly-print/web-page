@@ -7,6 +7,7 @@ import { estados } from '../data/estados';
 import { productsData } from '../data/products';
 import { cotizarCarrito } from '../utils/precios';
 import Mayoreo from '../components/Mayoreo';
+import { Llamar } from '../components/Sections';
 import PrendaFoto from '../components/PrendaFoto';
 import './Cart.css';
 
@@ -28,6 +29,7 @@ const Cart = () => {
           <div className="cart-empty-actions">
             <Link to="/catalogo" className="btn btn-primary btn-lg">Ver prendas</Link>
             <Link to="/servicios" className="btn btn-outline btn-lg">DTF y servicios</Link>
+            <Llamar />
           </div>
         </div>
       </div>
@@ -144,6 +146,7 @@ const Cart = () => {
             Enviar carrito por WhatsApp
           </a>
           <p className="summary-hint">Se abrirá WhatsApp con tu pedido listo para enviar.</p>
+          <Llamar className="btn btn-outline btn-block" />
 
           <button className="preview-toggle" onClick={() => setShowPreview((s) => !s)} aria-expanded={showPreview}>
             {showPreview ? 'Ocultar' : 'Ver'} mensaje <ChevronDown size={16} className={showPreview ? 'rot' : ''} />

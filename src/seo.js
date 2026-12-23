@@ -190,7 +190,8 @@ const localBusinessJsonLd = () => ({
   url: SITE_URL,
   image: `${SITE_URL}/og-image.jpg`,
   logo: `${SITE_URL}/logo.png`,
-  telephone: `+${BUSINESS.whatsapp}`,
+  telephone: `+${BUSINESS.telefono}`,
+  contactPoint: { '@type': 'ContactPoint', name: 'WhatsApp', contactType: 'customer service', telephone: `+${BUSINESS.whatsapp}`, url: `https://wa.me/${BUSINESS.whatsapp}` },
   description: DEFAULT.description,
   address: {
     '@type': 'PostalAddress',

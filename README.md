@@ -54,7 +54,7 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 
 - `npm run build` compila el sitio, genera el HTML de cada ruta (`scripts/prerender.js` + `src/entry-server.jsx`), `sitemap.xml`, `robots.txt` y `404.html`.
 - Títulos, descripciones y la lista de rutas viven en `src/seo.js`. Dominio oficial: `https://jollyprint.com.mx` (`SITE_URL` en `src/seo.js` y `canonical`/`og:url` en `index.html`).
-- Google Ads / Analytics: define `VITE_GOOGLE_TAG_ID` y `VITE_GOOGLE_ADS_CONVERSION` en las variables de entorno de Vercel; cada clic a WhatsApp se registra como lead (`src/analytics.js`).
+- Google Ads / Analytics: define `VITE_GOOGLE_TAG_ID` y `VITE_GOOGLE_ADS_CONVERSION` en las variables de entorno de Vercel; cada clic a WhatsApp se registra como lead (`src/analytics.js`). Los clics de llamada no envían nada hasta definir `VITE_GOOGLE_ADS_CONVERSION_LLAMADA`.
 
 ### Páginas de estados y municipios
 
