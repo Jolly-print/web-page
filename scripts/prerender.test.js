@@ -95,6 +95,17 @@ test('call button on the key pages, in every footer and in LocalBusiness', () =>
   assert.equal(negocio.contactPoint.telephone, '+528123955473');
 });
 
+test('Google listing linked in the workshop section and the footer', () => {
+  const ficha = 'href="https://www.google.com/maps/place/?q=place_id:ChIJ33rfRSm_YoYRdwXw4XzZDYg"';
+  const home = html('');
+  assert.ok(home.slice(home.indexOf('<main'), home.indexOf('</main>')).includes(ficha));
+  assert.doesNotMatch(home, /maps\/search/);
+  for (const path of ['', '/dtf-por-metro', '/estados/jalisco']) {
+    const page = html(path);
+    assert.ok(page.slice(page.indexOf('<footer')).includes(ficha), path);
+  }
+});
+
 test('service pages stay indexed and in the sitemap', () => {
   for (const slug of ['bordado-computarizado', 'impresion-dtf', 'sublimacion', 'dtf-por-metro']) {
     assert.equal(robots(`/${slug}`), 'index, follow');

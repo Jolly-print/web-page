@@ -61,6 +61,7 @@ const Footer = () => (
               <MapPin size={16} />
               <span>Punto de recolección:<br />{BUSINESS.address[0]}<br />{BUSINESS.address[1]}</span>
             </li>
+            <li><a href={BUSINESS.fichaGoogle} target="_blank" rel="noreferrer">Ver Jolly Print en Google Maps</a></li>
           </ul>
         </div>
       </div>

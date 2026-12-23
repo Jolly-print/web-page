@@ -7,6 +7,7 @@ export const BUSINESS = {
   telefono: '528119901732',
   telefonoDisplay: '81 1990 1732',
   horario: 'lunes a viernes de 9:00 a 18:00 y sábado de 10:00 a 15:00',
+  fichaGoogle: 'https://www.google.com/maps/place/?q=place_id:ChIJ33rfRSm_YoYRdwXw4XzZDYg',
   facebook: 'https://www.facebook.com/JollyPrintDTF',
   instagram: 'https://www.instagram.com/jolly_print/',
   address: ['Julián Villagrán 469, Col. Centro', 'Monterrey, N.L., México. C.P. 64000'],

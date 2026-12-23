@@ -46,8 +46,6 @@ const tecnicas = [
   },
 ];
 
-const mapa = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(BUSINESS.address.join(', '))}`;
-
 const Landing = () => (
   <div className="landing">
     <FilmCalculator title="Bordados, DTF, DTF UV y sublimación en Monterrey" />
@@ -141,7 +139,7 @@ const Landing = () => (
           </address>
           <p>Aquí recoges tu pedido. Si estás fuera de Monterrey, te lo mandamos por paquetería.</p>
           <div className="taller-links">
-            <a href={mapa} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Abrir en Google Maps</a>
+            <a href={BUSINESS.fichaGoogle} target="_blank" rel="noreferrer" className="btn btn-outline btn-lg">Ver Jolly Print en Google Maps</a>
             <a href={whatsappUrl(`${QUOTE_INTRO}.`)} target="_blank" rel="noreferrer" className="btn btn-primary btn-lg">WhatsApp {BUSINESS.whatsappDisplay}</a>
             <Llamar />
           </div>
