@@ -17,6 +17,12 @@ test('la sudadera negra y el polo azul marino ya no empiezan en blanco', () => {
   assert.equal(color(5), 'Azul marino');
 });
 
+test('la gorra trucker siempre lleva el frente blanco', () => {
+  const nombres = coloresDe(productsData.find((p) => p.id === 9)).map((c) => c.name);
+  assert.equal(nombres.length, 9);
+  assert.ok(nombres.every((n) => n.startsWith('Blanco con ') && n !== 'Blanco con blanco'), nombres.join());
+});
+
 test('todas las fotos del catálogo están en el proyecto', () => {
   for (const p of productsData) assert.ok(existsSync(new URL(`../../public${p.img}`, import.meta.url)), p.img);
 });

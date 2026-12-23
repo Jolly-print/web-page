@@ -22,14 +22,19 @@ export const COLORS = [
 ];
 
 const color = (nombre) => COLORS.find((c) => c.name === nombre);
-const BLANCO_CON_NEGRO = { name: 'Blanco con negro', hex: 'linear-gradient(90deg, #ffffff 50%, #16171d 50%)' };
+// Gorra trucker: el frente siempre es blanco y el color va en malla y visera.
+const conFrenteBlanco = ({ name, hex, tinte = hex }) => ({
+  name: `Blanco con ${name.toLowerCase()}`,
+  hex: `linear-gradient(90deg, #ffffff 50%, ${hex} 50%)`,
+  tinte,
+});
 
 // color: el de la foto. Es el color inicial de cada prenda.
 // precio: por pieza con impresión, en pesos y sin IVA. minimo: el de mayoreo; nunca se vende por debajo (ver utils/precios.js).
 export const productsData = [
   { id: 7, name: 'Playera Cuello Redondo', category: 'Playeras', precio: 250, minimo: 120, description: 'La básica que nunca falla, ideal para eventos y marcas.', img: '/playera_basica.png', color: color('Blanco') },
   { id: 8, name: 'Sudadera con Capucha', category: 'Sudaderas', precio: 450, minimo: 320, description: 'Felpa suave con capucha, perfecta para bordado o DTF.', img: '/sudadera_capucha.png', color: color('Negro') },
-  { id: 9, name: 'Gorra Trucker (Malla)', category: 'Gorras', precio: 210, minimo: 120, description: 'Frente sólido para tu logo bordado o en parche.', img: '/gorra_trucker.png', color: BLANCO_CON_NEGRO },
+  { id: 9, name: 'Gorra Trucker (Malla)', category: 'Gorras', precio: 210, minimo: 120, description: 'Frente blanco para tu logo bordado o en parche; malla y visera en el color que elijas.', img: '/gorra_trucker.png', color: conFrenteBlanco(color('Negro')), colores: COLORS.filter((c) => c.name !== 'Blanco').map(conFrenteBlanco) },
   { id: 5, name: 'Polo Piqué Corporativo', category: 'Camisas', precio: 320, minimo: 220, description: 'Imagen profesional para uniformes de empresa.', img: '/polo_pique.png', color: color('Azul marino') },
   { id: 1, name: 'Playera Básica Cuello V', category: 'Playeras', precio: 250, minimo: 120, description: 'Corte moderno y cómodo para uso diario.', img: '/playera_cuello_v.webp', color: color('Rojo'), credito: { autor: 'Spreadshirt', url: 'https://commons.wikimedia.org/wiki/File:Woman_in_a_V-Neck_T-Shirt.jpg' } },
   { id: 6, name: 'Playera Deportiva Dry-Fit', category: 'Playeras', precio: 250, minimo: 120, description: 'Tela transpirable ideal para sublimación y equipos.', img: '/playera_dryfit.webp', color: color('Blanco') },
@@ -43,7 +48,7 @@ export const productsData = [
 export const CATEGORIES = ['Todos', ...new Set(productsData.map((p) => p.category))];
 
 // Colores que se pueden elegir: primero el de la foto.
-export const coloresDe = (product) => [product.color, ...COLORS.filter((c) => c.name !== product.color.name)];
+export const coloresDe = (product) => [product.color, ...(product.colores || COLORS).filter((c) => c.name !== product.color.name)];
 
 // Capa con solo la tela en blanco: se tiñe encima de la foto.
 export const tintaDe = (img) => img.replace(/^\/(.+)\.\w+$/, '/tinta/$1.webp');

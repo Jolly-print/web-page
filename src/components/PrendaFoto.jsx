@@ -1,9 +1,10 @@
-import { COLORS, tintaDe } from '../data/products';
+import { COLORS, coloresDe, tintaDe } from '../data/products';
 import './PrendaFoto.css';
 
 // Foto de la prenda en el color elegido; si es el de la foto, no se pinta nada.
 const PrendaFoto = ({ product, color, className = '' }) => {
-  const tono = color !== product.color.name && COLORS.find((c) => c.name === color);
+  // COLORS al final: carritos guardados con el nombre anterior de la gorra trucker ("Rojo").
+  const tono = color !== product.color.name && [...coloresDe(product), ...COLORS].find((c) => c.name === color);
   const capa = `url(${tintaDe(product.img)})`;
   return (
     <span className={`prenda-foto ${className}`}>
