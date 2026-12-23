@@ -56,6 +56,13 @@ vercel.json            # rewrite SPA para que funcionen las rutas profundas en V
 - Títulos, descripciones y la lista de rutas viven en `src/seo.js`. Dominio oficial: `https://jollyprint.com.mx` (`SITE_URL` en `src/seo.js` y `canonical`/`og:url` en `index.html`).
 - Google Ads / Analytics: define `VITE_GOOGLE_TAG_ID` y `VITE_GOOGLE_ADS_CONVERSION` en las variables de entorno de Vercel; cada clic a WhatsApp se registra como lead (`src/analytics.js`).
 
+### Páginas de estados y municipios
+
+- Todas llevan `noindex, follow` y quedan fuera del sitemap, salvo las de `src/data/indexables.js`: son la misma plantilla con otro nombre, y Google puede tratarlas como spam.
+- **Regla:** una página de estado o municipio solo vuelve a Google si tiene datos propios y reales, como costo y tiempo de envío o pedidos entregados ahí. Cambiar el nombre del lugar o agregar texto de relleno no cuenta.
+- Para reactivar una: publica esos datos en la página y agrega su ruta a `src/data/indexables.js` con el motivo y la fecha de aprobación. Los tests fallan si una página queda indexable sin estar en esa lista o sin motivo.
+- No las bloquees en `robots.txt`: Google necesita leer el `noindex`.
+
 ## Notas
 
 - El mensaje de WhatsApp siempre inicia con "Vi tu página en internet y quiero cotizar…" (ver `QUOTE_INTRO` en `src/config.js`).

@@ -3,6 +3,7 @@ import { ciudades, findCiudad } from './data/ciudades';
 import { tituloCiudad, descripcionCiudad } from './data/ciudadPages';
 import { servicePages, findServicePage } from './data/servicePages';
 import { guias, findGuia, GUIAS_PUBLISHED } from './data/guias';
+import { INDEXABLES } from './data/indexables';
 import { BUSINESS, ESCALONES_METRO } from './config';
 
 // Change this single value when the custom domain is connected.
@@ -141,6 +142,7 @@ export const routeMeta = (pathname) => {
     return {
       ...estadoMeta(estado),
       path,
+      noindex: !(path in INDEXABLES),
       jsonLd: [breadcrumbs([['Inicio', '/'], ['Envíos por estado', '/estados'], [estado.name, path]])],
     };
   }

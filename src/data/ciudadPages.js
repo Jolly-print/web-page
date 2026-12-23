@@ -8,8 +8,9 @@ const PLAYERA = productsData.find((p) => p.id === 7);
 export const tituloCiudad = ({ lugar }) => `Venta De Uniformes Con Impresión DTF En ${lugar} Precio`;
 
 const esLocal = (c) => c.estado.slug === 'nuevo-leon';
-// Las indexadas solo ofrecen recolección: todavía no hay datos de entrega a domicilio.
-const oEnvio = (c, texto) => (c.indexar ? '' : texto);
+// Las indexadas de Nuevo León solo ofrecen recolección: todavía no hay datos de entrega a domicilio.
+const soloRecoge = (c) => c.indexar && esLocal(c);
+const oEnvio = (c, texto) => (soloRecoge(c) ? '' : texto);
 const conEstado = ({ name, estado }) => (name === estado.name ? name : `${name}, ${estado.name}`);
 
 export const descripcionCiudad = (c) =>
@@ -145,7 +146,7 @@ export const ciudadPage = (c, indice) => {
     waTopic: `uniformes con impresión DTF en ${conEstado(c)}`,
     sections: [
       seccionPrecios(c.lugar),
-      ...(c.indexar ? [RECOLECCION] : []),
+      ...(soloRecoge(c) ? [RECOLECCION] : []),
       {
         h2: `Precio de la impresión DTF por metro en ${c.lugar}`,
         p: [`El metro de film DTF cuesta lo mismo sin importar cuántos colores lleve tu diseño o la tela. ${VOLUMEN_METRO_TEXTO} También cuenta cuántos diseños caben: mientras más chicos, menos cuesta cada uno.`],

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { estados } from '../src/data/estados.js';
 import { ciudades } from '../src/data/ciudades.js';
+import { INDEXABLES } from '../src/data/indexables.js';
 import { productsData } from '../src/data/products.js';
 import { piezasPorMetro } from '../src/data/ciudadPages.js';
 
@@ -17,17 +18,28 @@ test('home targets bordados, DTF, DTF UV and sublimación', () => {
   assert.match(home, /<h1[^>]*>Bordados, DTF, DTF UV y sublimación en Monterrey<\/h1>/);
 });
 
-test('all 32 state pages are indexed and listed in the sitemap', () => {
+test('only approved state and city pages are indexable, each with its reason', () => {
   assert.equal(estados.length, 32);
-  for (const { slug } of estados) {
-    assert.equal(robots(`/estados/${slug}`), 'index, follow', slug);
-    assert.ok(sitemap.includes(`/estados/${slug}<`), slug);
+  assert.equal(ciudades.filter((c) => c.indexar && c.estado.slug === 'nuevo-leon').length, 12);
+  const paths = [...estados.map((e) => `/estados/${e.slug}`), ...ciudades.map((c) => c.path)];
+  for (const path of paths) {
+    const aprobada = path in INDEXABLES;
+    assert.equal(robots(path), aprobada ? 'index, follow' : 'noindex, follow', `${path}: ver "Páginas de estados y municipios" en README.md`);
+    assert.equal(sitemap.includes(`${path}<`), aprobada, path);
   }
+  for (const [path, motivo] of Object.entries(INDEXABLES)) {
+    assert.ok(paths.includes(path), `${path} no existe`);
+    assert.ok(motivo?.trim(), `${path} no tiene motivo`);
+  }
+  assert.equal(robots('/estados'), 'index, follow');
+  assert.ok(sitemap.includes('/estados<'));
+  assert.doesNotMatch(readFileSync(new URL('../dist/robots.txt', import.meta.url), 'utf8'), /Disallow: \/estados/);
 });
 
 test('every city page has its own title, h1, image, price table and FAQ', () => {
   const titles = new Set();
-  for (const { path, lugar, indexar } of ciudades) {
+  for (const { path, lugar, indexar, estado } of ciudades) {
+    const soloRecoge = indexar && estado.slug === 'nuevo-leon';
     const page = html(path);
     const main = page.slice(page.indexOf('<main'), page.indexOf('</main>'));
     const title = page.match(/<title>(.*?)<\/title>/)[1];
@@ -35,10 +47,8 @@ test('every city page has its own title, h1, image, price table and FAQ', () => 
     assert.equal(main.match(/<h1[^>]*>(.*?)<\/h1>/)[1], title);
     assert.ok(!titles.has(title), title);
     titles.add(title);
-    assert.equal(robots(path), indexar ? 'index, follow' : 'noindex, follow', path);
-    assert.equal(sitemap.includes(`${path}<`), indexar, path);
-    assert.equal(main.includes('lunes a viernes de 9:00 a 18:00 y sábado de 10:00 a 15:00'), indexar, path);
-    if (indexar) assert.doesNotMatch(main, /domicilio|pide envío|te lo enviamos/, path);
+    assert.equal(main.includes('lunes a viernes de 9:00 a 18:00 y sábado de 10:00 a 15:00'), soloRecoge, path);
+    if (soloRecoge) assert.doesNotMatch(main, /domicilio|pide envío|te lo enviamos/, path);
     assert.ok([...main.matchAll(/<img[^>]* alt="([^"]*)"/g)].some((m) => m[1].includes(lugar)), path);
     assert.match(main, /<h2/);
     assert.match(main, /<h3/);
@@ -46,7 +56,6 @@ test('every city page has its own title, h1, image, price table and FAQ', () => 
     const preguntas = [...main.matchAll(/class="faq-q"[^>]*><span>(.*?)<\/span>/g)].map((m) => m[1]);
     assert.ok(preguntas.length >= 4 && new Set(preguntas).size === preguntas.length, path);
   }
-  assert.equal(ciudades.filter((c) => c.indexar).length, 12);
   assert.equal(ciudades.length, new Set(ciudades.map((c) => c.path)).size);
 });
 
