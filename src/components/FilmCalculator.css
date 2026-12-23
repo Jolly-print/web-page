@@ -48,7 +48,8 @@
 /* Alto fijo: el botón no brinca cuando cambia el texto. */
 .film-resultado { min-height: 132px; margin-bottom: 16px; font-size: 0.95rem; }
 .film-texto { font-size: 1.35rem; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
-.film-precio { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.film-precio { font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem); font-weight: 800; line-height: 1.1; margin: 10px 0; }
+.film-precio span { font-size: 0.6em; white-space: nowrap; }
 .film-nota { margin-top: 10px; font-size: 0.95rem; }
 
 .film-otro {

@@ -23,6 +23,13 @@ test('la gorra trucker siempre lleva el frente blanco', () => {
   assert.ok(nombres.every((n) => n.startsWith('Blanco con ') && n !== 'Blanco con blanco'), nombres.join());
 });
 
+test('cada prenda tiene su logo de muestra dentro de la foto', () => {
+  for (const { name, logo } of productsData) {
+    const [x, y, ancho] = logo;
+    assert.ok(ancho > 0 && [x, y].every((c) => c - ancho / 2 > 0 && c + ancho / 2 < 100), name);
+  }
+});
+
 test('todas las fotos del catálogo están en el proyecto', () => {
   for (const p of productsData) assert.ok(existsSync(new URL(`../../public${p.img}`, import.meta.url)), p.img);
 });

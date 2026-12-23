@@ -26,7 +26,7 @@ const ProductCard = ({ product, plegada = false }) => {
   return (
     <article className={`product-card ${plegada ? 'es-plegable' : ''} ${plegada && abierta ? 'es-abierta' : ''}`}>
       <div className="product-media">
-        <PrendaFoto product={product} color={color} className="product-foto" />
+        <PrendaFoto product={product} color={color} conLogo={technique !== TECHNIQUES[0].value} className="product-foto" />
         {!plegada && <span className="product-badge">{product.category}</span>}
       </div>
 

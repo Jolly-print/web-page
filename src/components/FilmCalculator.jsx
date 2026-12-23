@@ -116,7 +116,7 @@ const FilmCalculator = ({ title }) => {
             ) : (
               <>
                 <p className="film-texto">{textoResultado(datos, resultado)}</p>
-                <p className="film-precio">{formatPesos(resultado.metros * precioMetro(resultado.metros))} más IVA, estimado</p>
+                <p className="film-precio">Total: {formatPesos(resultado.metros * precioMetro(resultado.metros))} <span>+ IVA</span></p>
                 <p>{resultado.girado && 'Van girados 90° para gastar menos film. '}{formatPesos(precioMetro(resultado.metros))} por metro, más IVA. El taller te confirma los metros.</p>
                 {avisoMetros(resultado.metros) && <p><strong>{avisoMetros(resultado.metros)}</strong></p>}
               </>
