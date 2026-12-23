@@ -1,4 +1,4 @@
-import { COLORS, coloresDe, tintaDe } from '../data/products';
+import { COLORS, coloresDe, estampadoDe, tintaDe } from '../data/products';
 import './PrendaFoto.css';
 
 // Foto de la prenda en el color elegido; si es el de la foto, no se pinta nada.
@@ -6,7 +6,6 @@ import './PrendaFoto.css';
 const PrendaFoto = ({ product, color, conLogo = false, className = '' }) => {
   // COLORS al final: carritos guardados con el nombre anterior de la gorra trucker ("Rojo").
   const tono = color !== product.color.name && [...coloresDe(product), ...COLORS].find((c) => c.name === color);
-  const [x, y, ancho, giro] = product.logo;
   const capa = `url(${tintaDe(product.img)})`;
   return (
     <span className={`prenda-foto ${className}`}>
@@ -18,18 +17,7 @@ const PrendaFoto = ({ product, color, conLogo = false, className = '' }) => {
           style={{ backgroundColor: tono.tinte || tono.hex, backgroundImage: capa, maskImage: capa, WebkitMaskImage: capa }}
         />
       )}
-      {conLogo && (
-        <>
-          <img
-            src="/logo.webp"
-            alt=""
-            loading="lazy"
-            className="prenda-logo"
-            style={{ left: `${x}%`, top: `${y}%`, width: `${ancho}%`, transform: `translate(-50%, -50%) rotate(${giro}deg)` }}
-          />
-          <span className="prenda-ejemplo">Aquí va tu logo</span>
-        </>
-      )}
+      {conLogo && <img src={estampadoDe(product.img)} alt="" loading="lazy" className="prenda-logo" />}
     </span>
   );
 };

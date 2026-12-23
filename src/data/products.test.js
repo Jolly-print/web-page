@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { coloresDe, productsData, tintaDe } from './products.js';
+import { coloresDe, estampadoDe, productsData, tintaDe } from './products.js';
 
 test('cada prenda empieza en el color de su foto y no repite colores', () => {
   for (const p of productsData) {
@@ -23,11 +23,8 @@ test('la gorra trucker siempre lleva el frente blanco', () => {
   assert.ok(nombres.every((n) => n.startsWith('Blanco con ') && n !== 'Blanco con blanco'), nombres.join());
 });
 
-test('cada prenda tiene su logo de muestra dentro de la foto', () => {
-  for (const { name, logo } of productsData) {
-    const [x, y, ancho] = logo;
-    assert.ok(ancho > 0 && [x, y].every((c) => c - ancho / 2 > 0 && c + ancho / 2 < 100), name);
-  }
+test('cada prenda tiene su capa con el logo estampado', () => {
+  for (const p of productsData) assert.ok(existsSync(new URL(`../../public${estampadoDe(p.img)}`, import.meta.url)), estampadoDe(p.img));
 });
 
 test('todas las fotos del catálogo están en el proyecto', () => {

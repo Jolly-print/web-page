@@ -20,6 +20,20 @@
 
 .product-foto { height: 100%; }
 
+.product-ejemplo {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.95);
+  color: #1d1c1a;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 
 .product-badge {
   position: absolute;

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import { SIZES, TECHNIQUES, coloresDe } from '../data/products';
+import { SIN_PERSONALIZAR, SIZES, TECHNIQUES, coloresDe } from '../data/products';
 import { CON_PRECIO, ESCALONES, escalonDe, piezasMayoreo, precioPieza } from '../utils/precios';
 import PrendaFoto from './PrendaFoto';
 import './ProductCard.css';
@@ -17,6 +17,8 @@ const ProductCard = ({ product, plegada = false }) => {
   const [added, setAdded] = useState(false);
   const [abierta, setAbierta] = useState(!plegada);
 
+  const conLogo = technique !== SIN_PERSONALIZAR;
+
   const handleAdd = () => {
     addToCart(product, { Talla: size, Color: color, Técnica: technique }, 1);
     setAdded(true);
@@ -26,7 +28,8 @@ const ProductCard = ({ product, plegada = false }) => {
   return (
     <article className={`product-card ${plegada ? 'es-plegable' : ''} ${plegada && abierta ? 'es-abierta' : ''}`}>
       <div className="product-media">
-        <PrendaFoto product={product} color={color} conLogo={technique !== TECHNIQUES[0].value} className="product-foto" />
+        <PrendaFoto product={product} color={color} conLogo={conLogo} className="product-foto" />
+        {conLogo && <span className="product-ejemplo">Aquí va tu logo</span>}
         {!plegada && <span className="product-badge">{product.category}</span>}
       </div>
 

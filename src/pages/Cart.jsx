@@ -4,7 +4,7 @@ import { Trash2, Minus, Plus, ShoppingBag, ArrowLeft, AlertCircle, ChevronDown }
 import { useCart } from '../context/CartContext';
 import { buildCartMessage, cartTotals, formatPesos, formatQty, whatsappUrl } from '../config';
 import { estados } from '../data/estados';
-import { productsData } from '../data/products';
+import { SIN_PERSONALIZAR, productsData } from '../data/products';
 import { cotizarCarrito } from '../utils/precios';
 import Mayoreo from '../components/Mayoreo';
 import { Llamar } from '../components/Sections';
@@ -49,7 +49,7 @@ const Cart = () => {
             return (
             <li key={item.key} className="cart-item">
               {prenda
-                ? <PrendaFoto product={prenda} color={item.options.Color} className="cart-item-img" />
+                ? <PrendaFoto product={prenda} color={item.options.Color} conLogo={item.options.Técnica !== SIN_PERSONALIZAR} className="cart-item-img" />
                 : <img src={item.img} alt={item.name} className="cart-item-img" />}
               <div className="cart-item-info">
                 <h3>{item.name}</h3>
