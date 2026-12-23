@@ -16,7 +16,7 @@ const AvisoPrivacidad = () => (
     <h2>Datos que recabamos</h2>
     <ul>
       <li>Los que nos compartes por WhatsApp para cotizar o hacer un pedido: nombre, teléfono, dirección de envío y los diseños o logotipos que nos envías.</li>
-      <li>Datos de navegación de este sitio, como páginas visitadas y clics, mediante herramientas de medición de Google (Google Analytics / Google Ads), cuando están activas.</li>
+      <li>Datos de navegación de este sitio, como páginas visitadas y clics, mediante herramientas de medición de Google (Google Analytics / Google Ads) y de Vercel (Web Analytics), cuando están activas.</li>
     </ul>
     <p>No recabamos datos personales sensibles ni datos financieros a través de este sitio.</p>
 
